@@ -9,7 +9,10 @@
 - **Tiêu chí nội dung (Topic-Driven thay vì Chat-Log):**
   - **CẤM xé nhỏ kiến thức thành từng mẩu vụn:** Không tạo file cho từng câu hỏi/câu trả lời lẻ tẻ trong đoạn hội thoại.
   - **Gom tri thức theo CHUYÊN ĐỀ HOÀN CHỈNH:** Mọi câu hỏi phát sinh, trao đổi chi tiết, mẹo thao tác, lỗi thường gặp thuộc cùng một vấn đề/chủ đề PHẢI được cập nhật, bổ sung trực tiếp vào **DUY NHẤT một tài liệu chuyên đề chuyên sâu** (`CD-xxx` hoặc `KN-xxx` theo chủ đề).
-  - *Viết tự nhiên, thực tế (Anti-AI Slop):* Không dùng văn phong AI sáo rỗng ("Let's dive in", "It's not just about X, it's Y", "That is the real win"). Đi thẳng vào sự thật, số liệu, quy trình, bảng biểu và lệnh thực tế.
+- **Tiêu chuẩn viết theo repo `humanizer` (Anti-AI Slop):**
+  - **Tiêu đề cực ngắn gọn, tự nhiên:** Không đặt tiêu đề giật gân, đao to búa lớn kiểu "Cẩm Nang Thực Chiến Toàn Diện Từ A-Z", "Bản Chất Sống Còn", "Chìa Khóa Vàng". Chỉ dùng tên trực diện: `Google Ads Cho Traveloka & Trip.com`, `Google Ads Cho Shopee Affiliate`.
+  - **Bỏ văn phong quảng cáo / AI:** Cấm dùng các mẫu câu "Not X but Y" ("Không chỉ là X mà còn là Y"), câu chốt một dòng kịch tính ("Đó mới là thắng lợi thực sự"), hoặc câu dạo đầu rườm rà ("Hãy cùng đi sâu vào...").
+  - **Vào thẳng việc:** Nêu thẳng tình huống, số liệu, bảng cột và các bước thao tác thực tế. Viết như một kỹ sư ghi chép cho chính mình.
   - *Phân loại thư mục:*
     - [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/): Cẩm nang chuyên đề thực chiến, quy trình chuẩn, hướng dẫn toàn diện (Playbooks, Deep Dives).
     - [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/): Nhật ký xử lý lỗi thực tế, nguyên nhân gốc rễ (Root cause), kịch bản tái hiện tối thiểu, cách khắc phục, checklist phòng ngừa.
