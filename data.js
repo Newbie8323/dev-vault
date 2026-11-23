@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-010",
+    category: "kinh-nghiem",
+    title: "Hướng Dẫn Từng Bước Thiết Lập 5 Cột Tùy Chỉnh Trên Giao Diện Google Ads",
+    date: "2026-11-23",
+    tags: ["google-ads", "custom-columns", "step-by-step", "ui-guide", "formulas", "kinh-nghiem"],
+    summary: "Hướng dẫn thao tác trực quan từng bước: nhập tên vào ô nào, chọn định dạng tiền tệ/phần trăm/văn bản ra sao, cách chọn bộ lọc phân đoạn bên phải và cách lưu bộ preset.",
+    path: "kinh-nghiem/kn-010-huong-dan-thao-tac-tao-5-cot-tuy-chinh-google-ads.md",
+    content: `# [KN-010] Hướng Dẫn Từng Bước Tạo 5 Cột Tùy Chỉnh\\n\\n### 1. Bản đồ ô nhập:\\n- Ô 1: Tên (ngắn gọn dưới 40 ký tự)\\n- Ô 2: Mô tả\\n- Ô 3: Định dạng dữ liệu (Tiền tệ / Số phần trăm / Số / Văn bản)\\n- Khung 4: Khung trắng gõ công thức hoặc bấm nút + Cột, + Chức năng\\n- Nút 5: Nút Lưu ở góc dưới phải.\\n\\n### 2. Thao tác 5 cột cốt lõi:\\n- Cột 1 (CPA Cuộc gọi): Chi phí / Lượt chuyển đổi (bảng phải tích chọn hành động Cuộc gọi) -> Định dạng: Tiền tệ.\\n- Cột 2 (CVR Mobile): Lượt chuyển đổi (Mobile) / Lượt nhấp (Mobile) -> Định dạng: Số phần trăm.\\n- Cột 3 (Chi phí / Ngày): Chi phí / report_days_count() -> Định dạng: Tiền tệ.\\n- Cột 4 (Tổng mất hiển thị): Search lost IS (budget) + Search lost IS (rank) -> Định dạng: Số phần trăm.\\n- Cột 5 (Cảnh báo CPA): if(Chi phí / Lượt chuyển đổi > 150000, 'CẦN TỐI ƯU', 'HIỆU QUẢ') -> Định dạng: Văn bản.`
+  },
+  {
     id: "KN-009",
     category: "kinh-nghiem",
     title: "Bộ Cột Tùy Chỉnh Chuyên Biệt Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web",
