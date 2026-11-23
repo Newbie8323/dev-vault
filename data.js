@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-005",
+    category: "kinh-nghiem",
+    title: "Bảng Cột Google Ads Khi Đo Chuyển Đổi Bằng Phần Mềm Thứ Ba",
+    date: "2026-11-23",
+    tags: ["google-ads", "custom-columns", "3rd-party-tracker", "cost-control"],
+    summary: "Bộ 10 cột thực chiến tập trung vào kiểm soát chi phí (Cost), chất lượng click (Avg. CPC, CTR) và thị phần hiển thị khi dữ liệu chuyển đổi được đo hoàn toàn bằng phần mềm thứ ba.",
+    path: "kinh-nghiem/kn-005-bang-cot-google-ads-khi-do-chuyen-doi-bang-phan-mem-ngoai.md",
+    content: `# [KN-005] Bảng Cột Google Ads Khi Đo Chuyển Đổi Bằng Phần Mềm Thứ Ba\n\n### 1. Tên cột đề xuất:\n\`[External-Tracker] Traffic & Cost Control\`\n\n### 2. 10 chỉ số cốt lõi:\n1. Campaign / Ad group (Chiến dịch / Nhóm)\n2. Status (Trạng thái)\n3. Cost (Chi phí - Dùng chia cho chuyển đổi ngoài để tính Real CPA)\n4. Clicks (Lượt nhấp - Đối soát với traffic ghi nhận ở phần mềm ngoài)\n5. Avg. CPC (CPC trung bình)\n6. CTR (Tỷ lệ nhấp)\n7. Impressions (Lượt hiển thị)\n8. Search Impr. share (Thị phần hiển thị)\n9. Search lost IS (budget) (Mất do ngân sách)\n10. Search lost IS (rank) (Mất do thứ hạng)\n\n### 3. Công thức đối soát:\n- Real CPA = Cost (Google Ads) / Conversions (Phần mềm ngoài)\n- Tỷ lệ thất thoát click thông thường cho phép: 5% - 12%. Nếu lệch > 20% cần kiểm tra server/click tặc.`
+  },
+  {
     id: "KN-004",
     category: "kinh-nghiem",
     title: "Thiết Lập Bảng Cột Google Ads Chuyên Dụng Khi Không Thể Can Thiệp Website",
