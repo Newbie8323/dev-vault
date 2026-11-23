@@ -1,0 +1,93 @@
+/**
+ * BUILD SCRIPT: Tự động quét toàn bộ file Markdown (.md) và sinh ra data.js chuẩn xác
+ * Chạy: node build-data.js
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT_DIR = __dirname;
+const FOLDERS = [
+  { dir: 'kinh-nghiem', category: 'kinh-nghiem', label: 'Kinh nghiệm' },
+  { dir: 'sua-loi', category: 'sua-loi', label: 'Sửa lỗi' },
+  { dir: 'hoc-hoi', category: 'hoc-hoi', label: 'Học hỏi' }
+];
+
+console.log('🔄 Đang quét các chuyên đề và tài liệu...');
+
+const articles = [];
+
+FOLDERS.forEach(({ dir, category }) => {
+  const fullPath = path.join(ROOT_DIR, dir);
+  if (!fs.existsSync(fullPath)) return;
+
+  const files = fs.readdirSync(fullPath);
+  files.forEach(file => {
+    if (!file.endsWith('.md')) return;
+
+    const filePath = path.join(fullPath, file);
+    const content = fs.readFileSync(filePath, 'utf8');
+
+    // Parse thông tin
+    let id = file.replace('.md', '').toUpperCase();
+    const idMatch = content.match(/Mã tài liệu:\*\*\s*`?([A-Z0-9-]+)`?/i) || file.match(/^([a-z0-9-]+)/i);
+    if (idMatch) id = idMatch[1].toUpperCase();
+
+    // Tiêu đề
+    let title = file.replace('.md', '');
+    const titleMatch = content.match(/^#\s+(.+)$/m);
+    if (titleMatch) title = titleMatch[1].trim();
+
+    // Ngày tạo / cập nhật
+    let date = '2026-11-23';
+    const dateMatch = content.match(/Ngày ghi:\*\*\s*([0-9-]+)/i) || content.match(/Ngày tìm hiểu:\*\*\s*([0-9-]+)/i);
+    if (dateMatch) date = dateMatch[1].trim();
+
+    // Tags
+    let tags = [category];
+    const tagsMatch = content.match(/Tags:\*\*\s*(.+)$/m) || content.match(/#([a-z0-9-]+)/gi);
+    if (tagsMatch) {
+      if (typeof tagsMatch[1] === 'string') {
+        tags = tagsMatch[1].split(',').map(t => t.trim().replace(/^`|`$/g, '').replace(/^#/, ''));
+      }
+    }
+
+    // Tóm tắt ngắn
+    let summary = '';
+    const summaryMatch = content.match(/>\s+\*\*Đối tượng & Ngữ cảnh:\*\*\s*(.+)/i) || 
+                         content.match(/###\s+1\.\s+Bối cảnh[^\n]*\n+([\s\S]*?)(?=\n###|\n---|$)/i) ||
+                         content.match(/###\s+1\.\s+Nó là gì[^\n]*\n+([\s\S]*?)(?=\n###|\n---|$)/i);
+    if (summaryMatch) {
+      summary = summaryMatch[1].replace(/\n/g, ' ').replace(/\*/g, '').trim().slice(0, 200) + '...';
+    } else {
+      summary = title;
+    }
+
+    articles.push({
+      id,
+      category,
+      title,
+      date,
+      tags: Array.from(new Set(tags)).filter(Boolean),
+      summary,
+      path: `${dir}/${file}`,
+      content
+    });
+  });
+});
+
+// Sắp xếp CD lên trước, sau đó KN, SL, HH
+articles.sort((a, b) => {
+  if (a.id.startsWith('CD-') && !b.id.startsWith('CD-')) return -1;
+  if (!a.id.startsWith('CD-') && b.id.startsWith('CD-')) return 1;
+  return a.id.localeCompare(b.id);
+});
+
+const outputContent = `/**
+ * CƠ SỞ DỮ LIỆU GHI CHÉP (Tự động sinh bởi build-data.js)
+ * Cập nhật lúc: ${new Date().toISOString()}
+ */
+window.ARTICLES_DATABASE = ${JSON.stringify(articles, null, 2)};
+`;
+
+fs.writeFileSync(path.join(ROOT_DIR, 'data.js'), outputContent, 'utf8');
+console.log(`✅ Đã đồng bộ thành công ${articles.length} bài viết vào data.js!`);

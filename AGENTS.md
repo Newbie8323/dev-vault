@@ -26,11 +26,12 @@
      - *Ví dụ xấu:* `cd-001-cam-nang-thuc-chien-google-ads-khi-khong-can-thiep-website.md` (quá dài, khó nhớ, khó gõ).
      - *Ví dụ chuẩn:* `cd-001-google-ads-blackbox.md` hoặc `cd-002-facebook-ads-pixel.md`.
 
-### 3. Đồng Bộ Tra Cứu (Dual-Sync Protocol)
+### 3. Đồng Bộ Tra Cứu Tự Động (Automated Dual-Sync Protocol)
 Mỗi khi có cập nhật hoặc tạo mới chuyên đề:
 1. Cập nhật [`README.md`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/README.md) làm bảng mục lục tra cứu nhanh trong VS Code / Git.
-2. Cập nhật [`data.js`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/data.js) để người dùng mở [`index.html`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/index.html) tra cứu trực quan trên trình duyệt (Search bar, lọc tag, xem nội dung tức thì).
-3. Commit Git với thông điệp rõ ràng theo chuẩn Conventional Commits.
+2. **Tự động hóa 100% bằng script:** Chạy `node build-data.js` để tự động quét toàn bộ file markdown và đồng bộ vào [`data.js`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/data.js), tuyệt đối không gõ thủ công payload vào `data.js`.
+3. Khởi chạy xem trên trình duyệt qua `start.bat` hoặc `node server.js` (`http://localhost:3000`).
+4. Commit Git với thông điệp rõ ràng theo chuẩn Conventional Commits.
 
 ### 4. Kỷ Luật Thao Tác & Biên Tập (Content & File Safety)
 - **Target chuẩn xác khi edit:** Chuỗi target edit bắt buộc kèm 3-5 dòng ngữ cảnh bao quanh; cấm dùng target ngắn hoặc mơ hồ để tránh ghi đè nhầm nội dung.

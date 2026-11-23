@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cẩm Nang Làm Việc - Playbooks & Knowledge Hub</title>
+  <title>Cẩm Nang Làm Việc - Knowledge Hub</title>
   
-  <!-- Premium Google Fonts theo chuẩn UI-UX Pro Max (Space Grotesk cho heading, Archivo cho body, JetBrains Mono cho code) -->
+  <!-- Premium Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -21,16 +21,6 @@
             heading: ['Space Grotesk', 'sans-serif'],
             body: ['Archivo', 'sans-serif'],
             mono: ['JetBrains Mono', 'Consolas', 'monospace'],
-          },
-          colors: {
-            brand: {
-              primary: '#3B82F6',
-              secondary: '#6366F1',
-              accent: '#8B5CF6',
-              surface: '#0F172A',
-              card: '#1E293B',
-              border: '#334155',
-            }
           }
         }
       }
@@ -45,26 +35,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
-    /* Custom Scrollbar - Tinh tế, không thô */
+    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
 
-    /* Gradient Brand Text */
-    .gradient-text {
-      background: linear-gradient(135deg, #60A5FA, #A78BFA);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Active Glow Effect */
-    .card-glow:hover {
-      box-shadow: 0 0 25px rgba(59, 130, 246, 0.12);
-    }
-
-    /* Typography theo chuẩn Impeccable (Sạch sẽ, chống AI-slop, line-height thoáng mắt) */
+    /* Reading Typography (Notion/Stripe Docs Standard) */
     .doc-content {
       font-family: 'Archivo', sans-serif;
       font-size: 15.5px;
@@ -96,11 +73,12 @@
       font-size: 1.4rem;
       font-weight: 700;
       color: #1E293B;
-      margin-top: 2.25rem;
+      margin-top: 2.5rem;
       margin-bottom: 1rem;
       padding-bottom: 0.4rem;
       border-bottom: 1px solid #F1F5F9;
       letter-spacing: -0.015em;
+      scroll-margin-top: 5rem;
     }
     .dark .doc-content h2 {
       color: #F1F5F9;
@@ -114,6 +92,7 @@
       color: #334155;
       margin-top: 1.75rem;
       margin-bottom: 0.6rem;
+      scroll-margin-top: 5rem;
     }
     .dark .doc-content h3 {
       color: #E2E8F0;
@@ -140,7 +119,7 @@
     .doc-content pre {
       background: #0B0F19;
       color: #F1F5F9;
-      padding: 1.2rem 1.4rem;
+      padding: 1.25rem;
       border-radius: 0.85rem;
       overflow-x: auto;
       margin: 1.5rem 0;
@@ -148,6 +127,7 @@
       font-size: 13.5px;
       line-height: 1.65;
       border: 1px solid #1E293B;
+      position: relative;
     }
 
     .doc-content :not(pre) > code {
@@ -224,35 +204,40 @@
     .dark .doc-content tr:hover td {
       background: #1E293B/60;
     }
-    .doc-content a {
-      color: #2563EB;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .dark .doc-content a {
-      color: #60A5FA;
+
+    /* Active Toc item */
+    .toc-item.active {
+      color: #3B82F6;
+      font-weight: 600;
+      border-left-color: #3B82F6;
     }
   </style>
 </head>
 <body class="h-full bg-[#F8FAFC] dark:bg-[#0B0F19] font-body text-[#1E293B] dark:text-[#F1F5F9] transition-colors duration-200 flex flex-col antialiased">
 
-  <!-- Floating Nav Header (Lấy cảm hứng từ ui-ux-repo SaaSify & Portfolio-dark) -->
-  <header class="h-16 border-b border-slate-200 dark:border-slate-800/80 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-xl sticky top-0 z-40 px-6 flex items-center justify-between shadow-sm">
-    <div class="flex items-center gap-3.5">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
-        <i class="fa-solid fa-layer-group text-lg"></i>
-      </div>
-      <div>
-        <div class="flex items-center gap-2.5">
-          <h1 class="font-heading font-bold text-lg tracking-tight">Cẩm Nang Làm Việc</h1>
-          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 font-mono">Topic-Driven</span>
+  <!-- Top Floating Nav Header -->
+  <header class="h-16 border-b border-slate-200 dark:border-slate-800/80 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-xl sticky top-0 z-40 px-5 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-3">
+      <!-- Toggle Sidebar Button -->
+      <button onclick="toggleSidebar()" id="sidebarToggleBtn" title="Đóng / Mở danh mục bên trái" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-500 hover:border-blue-400 flex items-center justify-center transition-all shadow-sm">
+        <i class="fa-solid fa-bars-staggered text-sm"></i>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <i class="fa-solid fa-layer-group text-sm"></i>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Kho cẩm nang chuyên đề thực chiến, giải pháp sự cố & tra cứu nhanh</p>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-heading font-bold text-base tracking-tight">Cẩm Nang Làm Việc</h1>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20 font-mono">Topic-Driven Hub</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- Actions & Stats -->
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5">
       <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span id="stat-total" class="font-bold text-slate-900 dark:text-white">0</span>
@@ -260,27 +245,27 @@
       </div>
 
       <!-- Theme Toggle Button -->
-      <button onclick="toggleTheme()" id="themeBtn" title="Chuyển đổi sáng / tối" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 flex items-center justify-center transition-all shadow-sm">
-        <i id="themeIcon" class="fa-regular fa-sun"></i>
+      <button onclick="toggleTheme()" id="themeBtn" title="Chuyển đổi sáng / tối" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-500 hover:border-blue-400 flex items-center justify-center transition-all shadow-sm">
+        <i id="themeIcon" class="fa-regular fa-sun text-sm"></i>
       </button>
     </div>
   </header>
 
-  <!-- Main Body Layout -->
-  <div class="flex-1 flex overflow-hidden w-full">
+  <!-- Main Workspace -->
+  <div class="flex-1 flex overflow-hidden w-full relative">
     
     <!-- Left Navigation Sidebar -->
-    <aside class="w-full md:w-[380px] lg:w-[410px] shrink-0 border-r border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-[#0F172A]/50 flex flex-col h-[calc(100vh-64px)] z-20">
+    <aside id="sidebar" class="w-[360px] lg:w-[390px] shrink-0 border-r border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0F172A] flex flex-col h-[calc(100vh-64px)] z-20 transition-all duration-300">
       
-      <!-- Search Input Area -->
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800/80 space-y-3 bg-white dark:bg-[#0F172A]">
+      <!-- Search Box -->
+      <div class="p-3.5 border-b border-slate-200 dark:border-slate-800/80 space-y-2.5">
         <div class="relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
           <input 
             type="text" 
             id="searchInput" 
-            placeholder="Tìm theo mã CD-xxx, từ khóa, tag..." 
-            class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-100 dark:bg-slate-800/70 border border-transparent focus:border-blue-500 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none transition-all shadow-inner font-body"
+            placeholder="Tìm theo CD-xxx, từ khóa..." 
+            class="w-full pl-9 pr-8 py-2 text-xs bg-slate-100 dark:bg-slate-800/70 border border-transparent focus:border-blue-500 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none transition-all shadow-inner font-body"
             oninput="renderList()"
           />
           <button onclick="clearSearch()" id="clearBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs">
@@ -288,50 +273,65 @@
           </button>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl text-xs font-medium">
-          <button onclick="setFilter('all')" id="tab-all" class="flex-1 py-1.5 rounded-lg transition-all text-center bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm font-semibold">
+        <!-- Filter Tabs -->
+        <div class="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl text-xs font-medium">
+          <button onclick="setFilter('all')" id="tab-all" class="flex-1 py-1 rounded-lg transition-all text-center bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm font-semibold text-[11px]">
             Tất cả
           </button>
-          <button onclick="setFilter('kinh-nghiem')" id="tab-kinh-nghiem" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <button onclick="setFilter('kinh-nghiem')" id="tab-kinh-nghiem" class="flex-1 py-1 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px]">
             Kinh nghiệm
           </button>
-          <button onclick="setFilter('sua-loi')" id="tab-sua-loi" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <button onclick="setFilter('sua-loi')" id="tab-sua-loi" class="flex-1 py-1 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px]">
             Sửa lỗi
           </button>
-          <button onclick="setFilter('hoc-hoi')" id="tab-hoc-hoi" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <button onclick="setFilter('hoc-hoi')" id="tab-hoc-hoi" class="flex-1 py-1 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px]">
             Học hỏi
           </button>
         </div>
       </div>
 
       <!-- Articles Item List -->
-      <div id="articleList" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+      <div id="articleList" class="flex-1 overflow-y-auto p-3 space-y-2">
         <!-- Rendered by JS -->
       </div>
     </aside>
 
-    <!-- Right Reading & Preview Panel -->
-    <main class="flex-1 flex flex-col h-[calc(100vh-64px)] overflow-hidden bg-white dark:bg-[#0B0F19]">
+    <!-- Center & Right Panel: Content Area + Outline TOC -->
+    <main class="flex-1 flex h-[calc(100vh-64px)] overflow-hidden bg-white dark:bg-[#0B0F19]">
       
-      <!-- Article Top Header Bar -->
-      <div id="previewHeader" class="h-14 px-8 border-b border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-[#0F172A]/70 backdrop-blur flex items-center justify-between shrink-0 hidden">
-        <div class="flex items-center gap-3">
-          <span id="previewId" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20"></span>
-          <span id="previewCategory" class="text-xs font-semibold px-2 py-0.5 rounded"></span>
-          <span id="previewDate" class="text-xs text-slate-400 font-mono"></span>
+      <!-- Center: Reading Area -->
+      <div id="readingArea" class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- Breadcrumb & Doc Metadata Bar -->
+        <div id="previewHeader" class="h-12 px-8 border-b border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-[#0F172A]/70 backdrop-blur flex items-center justify-between shrink-0 hidden">
+          <div class="flex items-center gap-2.5">
+            <span id="previewId" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20"></span>
+            <span id="previewCategory" class="text-xs font-semibold px-2 py-0.5 rounded"></span>
+            <span id="previewDate" class="text-xs text-slate-400 font-mono"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="previewFilePath" class="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700/60"></span>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="previewFilePath" class="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700/60"></span>
+
+        <!-- Scrollable Content Box -->
+        <div id="previewContainer" class="flex-1 overflow-y-auto px-6 py-8 md:px-12 lg:px-16 scroll-smooth">
+          <div id="previewContent" class="max-w-4xl mx-auto doc-content pb-24">
+            <!-- Rendered Markdown -->
+          </div>
         </div>
       </div>
 
-      <!-- Article Content Box -->
-      <div id="previewContainer" class="flex-1 overflow-y-auto px-6 py-8 md:px-12 lg:px-16">
-        <div id="previewContent" class="max-w-4xl mx-auto doc-content">
-          <!-- Rendered Markdown Content -->
+      <!-- Right: Table of Contents / Outline Panel -->
+      <aside id="tocSidebar" class="hidden xl:block w-72 shrink-0 border-l border-slate-200 dark:border-slate-800/80 bg-slate-50/50 dark:bg-[#0B0F19]/50 p-6 overflow-y-auto h-full">
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4 font-heading">
+          <i class="fa-solid fa-list-ul"></i>
+          <span>Mục Lục Điều Hướng</span>
         </div>
-      </div>
+        <nav id="tocNav" class="space-y-1.5 text-xs">
+          <!-- Rendered TOC by JS -->
+        </nav>
+      </aside>
 
     </main>
   </div>
@@ -342,6 +342,18 @@
   <script>
     let currentFilter = 'all';
     let selectedId = null;
+    let isSidebarOpen = true;
+
+    // Toggle Sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      isSidebarOpen = !isSidebarOpen;
+      if (isSidebarOpen) {
+        sidebar.classList.remove('-ml-[360px]', 'lg:-ml-[390px]');
+      } else {
+        sidebar.classList.add('-ml-[360px]', 'lg:-ml-[390px]');
+      }
+    }
 
     // Theme Management
     function initTheme() {
@@ -349,17 +361,17 @@
         (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
       if (isDark) {
         document.documentElement.classList.add('dark');
-        document.getElementById('themeIcon').className = 'fa-regular fa-sun';
+        document.getElementById('themeIcon').className = 'fa-regular fa-sun text-sm';
       } else {
         document.documentElement.classList.remove('dark');
-        document.getElementById('themeIcon').className = 'fa-regular fa-moon';
+        document.getElementById('themeIcon').className = 'fa-regular fa-moon text-sm';
       }
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      document.getElementById('themeIcon').className = isDark ? 'fa-regular fa-sun' : 'fa-regular fa-moon';
+      document.getElementById('themeIcon').className = isDark ? 'fa-regular fa-sun text-sm' : 'fa-regular fa-moon text-sm';
     }
 
     function setFilter(filter) {
@@ -367,9 +379,9 @@
       ['all', 'kinh-nghiem', 'sua-loi', 'hoc-hoi'].forEach(tab => {
         const btn = document.getElementById(`tab-${tab}`);
         if (tab === filter) {
-          btn.className = 'flex-1 py-1.5 rounded-lg transition-all text-center bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm font-semibold';
+          btn.className = 'flex-1 py-1 rounded-lg transition-all text-center bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm font-semibold text-[11px]';
         } else {
-          btn.className = 'flex-1 py-1.5 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+          btn.className = 'flex-1 py-1 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px]';
         }
       });
       renderList();
@@ -419,10 +431,9 @@
 
       if (filtered.length === 0) {
         listContainer.innerHTML = `
-          <div class="text-center py-16 text-slate-400 dark:text-slate-500">
-            <i class="fa-regular fa-folder-open text-3xl mb-3"></i>
-            <p class="text-sm font-medium font-heading">Không tìm thấy chuyên đề nào</p>
-            <p class="text-xs mt-1">Thử đổi từ khóa hoặc bộ lọc</p>
+          <div class="text-center py-12 text-slate-400 dark:text-slate-500">
+            <i class="fa-regular fa-folder-open text-2xl mb-2"></i>
+            <p class="text-xs font-medium font-heading">Không tìm thấy ghi chép</p>
           </div>
         `;
         return;
@@ -433,25 +444,76 @@
         const isSelected = item.id === selectedId;
         const activeClass = isSelected 
           ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/30 ring-1 ring-blue-500 shadow-md shadow-blue-500/10' 
-          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1E293B]/50 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#1E293B]';
+          : 'border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#1E293B]/40 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#1E293B]';
 
         return `
-          <div onclick="selectArticle('${item.id}')" class="p-4 rounded-2xl border ${activeClass} cursor-pointer transition-all card-glow">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-bold font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20">${item.id}</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${badge.bg}">${badge.label}</span>
+          <div onclick="selectArticle('${item.id}')" class="p-3.5 rounded-xl border ${activeClass} cursor-pointer transition-all">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[10px] font-bold font-mono px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20">${item.id}</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${badge.bg}">${badge.label}</span>
             </div>
-            <h4 class="font-heading text-sm font-semibold text-slate-900 dark:text-white line-clamp-2 mb-1.5 leading-snug">${item.title}</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3 leading-relaxed">${item.summary || ''}</p>
-            <div class="flex flex-wrap gap-1.5">
-              ${(item.tags || []).slice(0, 4).map(t => `<span class="text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded-md font-mono">#${t}</span>`).join('')}
+            <h4 class="font-heading text-xs font-semibold text-slate-900 dark:text-white line-clamp-2 mb-1 leading-snug">${item.title}</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mb-2 leading-relaxed">${item.summary || ''}</p>
+            <div class="flex flex-wrap gap-1">
+              ${(item.tags || []).slice(0, 3).map(t => `<span class="text-[9px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-1.5 py-0.5 rounded font-mono">#${t}</span>`).join('')}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    async function selectArticle(id) {
+    function generateTOC(container) {
+      const headings = container.querySelectorAll('h2, h3');
+      const tocNav = document.getElementById('tocNav');
+      if (!headings.length) {
+        tocNav.innerHTML = '<span class="text-slate-400 text-xs italic">Không có mục lục con</span>';
+        return;
+      }
+
+      let tocHtml = '';
+      headings.forEach((heading, index) => {
+        const id = 'heading-' + index;
+        heading.id = id;
+        const isH3 = heading.tagName.toLowerCase() === 'h3';
+        const indentClass = isH3 ? 'pl-4 text-slate-400' : 'font-medium text-slate-600 dark:text-slate-300';
+        
+        tocHtml += `
+          <a href="#${id}" onclick="smoothScroll(event, '${id}')" class="block py-1 border-l-2 border-transparent hover:border-blue-500 hover:text-blue-500 dark:hover:text-blue-400 transition-colors pl-2.5 truncate ${indentClass}">
+            ${heading.innerText.replace(/^[0-9.]+\s*/, '')}
+          </a>
+        `;
+      });
+      tocNav.innerHTML = tocHtml;
+    }
+
+    function smoothScroll(e, id) {
+      e.preventDefault();
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function addCopyButtons(container) {
+      const pres = container.querySelectorAll('pre');
+      pres.forEach(pre => {
+        const btn = document.createElement('button');
+        btn.className = 'absolute top-2.5 right-2.5 px-2 py-1 text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700/80 transition-all shadow';
+        btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>Copy';
+        btn.onclick = () => {
+          const code = pre.querySelector('code') || pre;
+          navigator.clipboard.writeText(code.innerText.trim()).then(() => {
+            btn.innerHTML = '<i class="fa-solid fa-check mr-1 text-emerald-400"></i>Đã chép!';
+            setTimeout(() => {
+              btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>Copy';
+            }, 2000);
+          });
+        };
+        pre.appendChild(btn);
+      });
+    }
+
+    function selectArticle(id) {
       selectedId = id;
       renderList();
       const articles = (window.ARTICLES_DATABASE || []);
@@ -473,17 +535,21 @@
       dateElem.innerText = item.date ? `${item.date}` : '';
       pathElem.innerText = item.path || '';
 
-      // Tải và hiển thị nội dung trực tiếp từ database hoặc fetch
+      // Render Markdown
       let rawText = item.content || item.summary || '';
-      
-      // Nếu rawText chứa các ký tự escape \n, unescape để marked hiểu
       if (typeof rawText === 'string') {
         rawText = rawText.replace(/\\n/g, '\n');
       }
 
       contentElem.innerHTML = marked.parse(rawText);
 
-      // Render mermaid diagrams nếu có
+      // Generate TOC Outline
+      generateTOC(contentElem);
+
+      // Add Copy Button to Pre Code blocks
+      addCopyButtons(contentElem);
+
+      // Render mermaid diagrams
       if (window.mermaid) {
         try {
           mermaid.run({ nodes: contentElem.querySelectorAll('.language-mermaid') });
