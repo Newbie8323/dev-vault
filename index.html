@@ -473,27 +473,17 @@
       dateElem.innerText = item.date ? `${item.date}` : '';
       pathElem.innerText = item.path || '';
 
-      // Tải và hiển thị nội dung
-      contentElem.innerHTML = `
-        <div class="py-16 flex flex-col items-center justify-center text-slate-400">
-          <i class="fa-solid fa-circle-notch fa-spin text-2xl text-blue-500 mb-3"></i>
-          <span class="text-xs font-mono">Đang tải toàn bộ tài liệu cẩm nang...</span>
-        </div>
-      `;
-
-      try {
-        const response = await fetch(item.path);
-        if (response.ok) {
-          const markdownText = await response.text();
-          contentElem.innerHTML = marked.parse(markdownText);
-        } else {
-          contentElem.innerHTML = marked.parse(item.content || item.summary);
-        }
-      } catch (err) {
-        contentElem.innerHTML = marked.parse(item.content || item.summary);
+      // Tải và hiển thị nội dung trực tiếp từ database hoặc fetch
+      let rawText = item.content || item.summary || '';
+      
+      // Nếu rawText chứa các ký tự escape \n, unescape để marked hiểu
+      if (typeof rawText === 'string') {
+        rawText = rawText.replace(/\\n/g, '\n');
       }
 
-      // Render mermaid diagrams
+      contentElem.innerHTML = marked.parse(rawText);
+
+      // Render mermaid diagrams nếu có
       if (window.mermaid) {
         try {
           mermaid.run({ nodes: contentElem.querySelectorAll('.language-mermaid') });
