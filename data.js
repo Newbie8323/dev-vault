@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-011",
+    category: "kinh-nghiem",
+    title: "Tùy Biến Cột Tùy Chỉnh Khi Đo Chuyển Đổi Không Phải Cuộc Gọi",
+    date: "2026-11-23",
+    tags: ["google-ads", "custom-columns", "lead-form", "purchase", "crm", "roas", "kinh-nghiem"],
+    summary: "Cách cấu hình cột tùy chỉnh chính xác khi loại chuyển đổi là Form, Lead CRM, Đơn hàng (Purchase), Đăng ký (Sign-up) hoặc App, kèm công thức tính ROAS thực tế.",
+    path: "kinh-nghiem/kn-011-tuy-bien-cot-tuy-chinh-khi-do-chuyen-doi-khong-phai-cuoc-goi.md",
+    content: `# [KN-011] Tùy Biến Cột Tùy Chỉnh Khi Đo Chuyển Đổi Không Phải Cuộc Gọi\\n\\n### 1. Thay đổi cốt lõi ở Cột 1 (CPA Thực Tế):\\n- Tên cột: Đổi thành \`CPA Lead\`, \`CPA Form\`, \`CPA Đơn Hàng\` hoặc \`CPA Đăng Ký\`.\\n- Công thức: \`Chi phí / Lượt chuyển đổi\` -> Ở bảng lọc phân đoạn bên phải, cuộn xuống mục **Hành động chuyển đổi** và tích chọn đúng tên hành động chuyển đổi của bạn (ví dụ: Submit form, Purchase, Đăng ký).\\n- Định dạng: Tiền tệ.\\n\\n### 2. Cột 2 (CVR Mobile):\\nVẫn giữ nguyên: \`Lượt chuyển đổi(Mobile) / Lượt nhấp(Mobile)\`. Giúp kiểm tra xem form hoặc giao diện web trên điện thoại có chốt đơn tốt hay không.\\n\\n### 3. Cột ROAS Thực Tế (Nếu có doanh thu):\\n- Tên cột: \`ROAS Thực Tế\`\\n- Công thức: \`Giá trị chuyển đổi / Chi phí\`\\n- Định dạng: Số hoặc Số phần trăm.`
+  },
+  {
     id: "KN-010",
     category: "kinh-nghiem",
     title: "Hướng Dẫn Từng Bước Thiết Lập 5 Cột Tùy Chỉnh Trên Giao Diện Google Ads",

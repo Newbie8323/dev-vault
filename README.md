@@ -8,7 +8,7 @@
 
 | Danh mục | Thư mục | Số lượng ghi chép | Mô tả |
 | :--- | :--- | :---: | :--- |
-| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 9 | Bài học dự án, mẹo tối ưu quy trình làm việc. |
+| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 10 | Bài học dự án, mẹo tối ưu quy trình làm việc. |
 | **Lỗi & Cách Xử Lý (Troubleshooting)**| [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/) | 0 | Nhật ký lỗi, nguyên nhân gốc rễ (Root cause), cách fix. |
 | **Tìm tòi & Học cái mới (R&D / TIL)** | [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/) | 0 | Thư viện, kỹ thuật mới, ý tưởng thử nghiệm hay. |
 
@@ -18,6 +18,7 @@
 
 | Mã | Tiêu đề | Chuyên mục | Tags | Ngày tạo |
 | :---: | :--- | :---: | :--- | :---: |
+| **KN-011** | [Tùy Biến Cột Tùy Chỉnh Khi Đo Chuyển Đổi Không Phải Cuộc Gọi](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-011-tuy-bien-cot-tuy-chinh-khi-do-chuyen-doi-khong-phai-cuoc-goi.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `lead-form`, `purchase`, `crm`, `roas` | 2026-11-23 |
 | **KN-010** | [Hướng Dẫn Từng Bước Thiết Lập 5 Cột Tùy Chỉnh Trên Giao Diện Google Ads](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-010-huong-dan-thao-tac-tao-5-cot-tuy-chinh-google-ads.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `step-by-step`, `ui-guide`, `formulas` | 2026-11-23 |
 | **KN-009** | [Bộ Cột Tùy Chỉnh Chuyên Biệt Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-009-bang-cot-tuy-chinh-khi-ghi-nhan-chuyen-doi-khong-can-thiep-web.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `no-web-access`, `cpa`, `mobile-cvr`, `daily-burn` | 2026-11-23 |
 | **KN-008** | [Khai Thác Triệt Để Tính Năng Tạo Cột Tùy Chỉnh (Custom Columns) Trên Google Ads](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-008-khai-thac-tinh-nang-tao-cot-tuy-chinh-google-ads.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `formulas`, `micro-filtering`, `cpa` | 2026-11-23 |
