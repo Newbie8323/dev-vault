@@ -244,6 +244,13 @@
 
     <!-- Quick Actions -->
     <div class="flex items-center gap-1.5">
+      <!-- Localhost Server Quick Launcher Pill (Hiển thị khi mở bằng file://) -->
+      <a id="localhostQuickLink" href="http://localhost:3000" target="_blank" title="Mở qua Localhost Server để dùng đầy đủ tính năng API" class="hidden h-7 px-2.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5 text-[11px] font-medium transition-all">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="localhostStatusText">Chuyển sang Localhost</span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+      </a>
+
       <!-- Quick Search Trigger Hint -->
       <div id="quickSearchHint" class="hidden md:flex items-center gap-1 text-[11px] font-mono text-slate-400 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/60 mr-2">
         <span>Gõ</span> <kbd class="px-1 bg-white dark:bg-slate-700 rounded shadow-xs">/</kbd> <span>để tìm</span>
@@ -1103,6 +1110,26 @@ ${currentAiSummary}
       }
     }
 
+    // Check Localhost Server Connection
+    function checkLocalhostStatus() {
+      const link = document.getElementById('localhostQuickLink');
+      const text = document.getElementById('localhostStatusText');
+      if (window.location.protocol === 'file:') {
+        link.classList.remove('hidden');
+        fetch('http://localhost:3000/data.js', { method: 'HEAD', mode: 'no-cors' })
+          .then(() => {
+            text.innerText = 'Localhost đang chạy (Chuyển sang)';
+            link.className = "h-7 px-2.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5 text-[11px] font-medium transition-all";
+          })
+          .catch(() => {
+            text.innerText = 'Chưa bật server (Chạy start.bat)';
+            link.className = "h-7 px-2.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1.5 text-[11px] font-medium transition-all";
+          });
+      } else {
+        link.classList.add('hidden');
+      }
+    }
+
     // Keyboard Shortcuts (/)
     window.addEventListener('keydown', (e) => {
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
@@ -1121,6 +1148,7 @@ ${currentAiSummary}
     // Init
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      checkLocalhostStatus();
       renderList();
       const articles = (window.ARTICLES_DATABASE || []);
       if (articles.length > 0) {
