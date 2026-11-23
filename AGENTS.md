@@ -17,7 +17,10 @@
 - **Chủ động đúc kết:** Trong suốt quá trình trò chuyện/làm việc, khi người dùng chia sẻ một kinh nghiệm, kể về một lỗi đã xử lý xong, hoặc bàn luận về một công nghệ mới, AI có trách nhiệm:
   1. **Đề xuất lưu trữ tức thì:** Tóm tắt nhanh nội dung theo khuôn mẫu (Template chuẩn của thư mục tương ứng).
   2. **Tự động tạo file và link:** Tạo file markdown vào đúng thư mục (`kinh-nghiem/`, `sua-loi/`, hoặc `hoc-hoi/`), đặt tên file dạng `kebab-case.md` kèm mã định danh rõ ràng.
-  3. **Tự động cập nhật Index:** Thêm dòng liên kết vào bảng mục lục tại [`README.md`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/README.md) để người dùng chỉ cần mở `README.md` là thấy và click đọc được ngay.
+  3. **Tự động cập nhật 2 vị trí tra cứu:**
+     - Cập nhật [`README.md`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/README.md) để đọc nhanh trong VS Code / Git.
+     - Cập nhật cơ sở dữ liệu [`data.js`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/data.js) để người dùng mở [`index.html`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/index.html) tra cứu trực quan trên trình duyệt (Search bar, lọc theo Tag, lọc theo chuyên mục).
+  4. **Báo cáo rõ ràng:** Gửi link file vừa tạo và tóm tắt ngắn cho người dùng kiểm tra ngay lập tức.
 
 ### 3. Kỷ Luật Thao Tác & Biên Tập (Content & File Safety)
 - **Target chuẩn xác khi edit:** Chuỗi target edit bắt buộc kèm 3-5 dòng ngữ cảnh bao quanh; cấm dùng target ngắn hoặc mơ hồ để tránh ghi đè nhầm nội dung kinh nghiệm.
