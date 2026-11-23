@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-006",
+    category: "kinh-nghiem",
+    title: "Thiết Lập Bảng Cột Google Ads Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web",
+    date: "2026-11-23",
+    tags: ["google-ads", "offline-conversions", "imported-conversions", "cpa", "custom-columns"],
+    summary: "Cấu hình 12 cột chuẩn khi chuyển đổi được bắn ngược về Google Ads (qua CRM, Webhook, Offline Conversion Import) dù không thể can thiệp trực tiếp vào website.",
+    path: "kinh-nghiem/kn-006-bang-cot-google-ads-khi-ghi-nhan-chuyen-doi-ngoai-vi.md",
+    content: `# [KN-006] Bảng Cột Google Ads Khi Ghi Nhận Được Chuyển Đổi (Không Can Thiệp Web)\n\n### 1. Bản chất:\nChuyển đổi được ghi nhận và import ngược về Google Ads (qua GCLID, CRM, GA4 hoặc Webhook). Lúc này Google Ads ĐÃ CÓ DATA CHUYỂN ĐỔI THỰC TẾ.\n\n### 2. Bộ 12 cột ưu tiên:\n1. Campaign / Ad group\n2. Status\n3. Conversions (Lượt chuyển đổi thực tế được đẩy về)\n4. Cost / conv. (CPA thực tế)\n5. Conv. rate (Tỷ lệ chuyển đổi)\n6. Cost (Tổng chi phí)\n7. Clicks\n8. Avg. CPC\n9. CTR\n10. Search Impr. share\n11. Search lost IS (budget) (Tăng tiền nếu CPA rẻ mà chỉ số này cao)\n12. Search lost IS (rank)\n\n### 3. Lưu ý sống còn:\n- ĐƯỢC PHÉP dùng Smart Bidding (Target CPA, Maximize Conversions) khi đã có tối thiểu 20-30 chuyển đổi import/tháng.\n- VẪN BỎ cột Landing page experience vì không sửa được web.`
+  },
+  {
     id: "KN-005",
     category: "kinh-nghiem",
     title: "Bảng Cột Google Ads Khi Đo Chuyển Đổi Bằng Phần Mềm Thứ Ba",
