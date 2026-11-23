@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-004",
+    category: "kinh-nghiem",
+    title: "Thiết Lập Bảng Cột Google Ads Chuyên Dụng Khi Không Thể Can Thiệp Website",
+    date: "2026-11-23",
+    tags: ["google-ads", "custom-columns", "preset", "no-web-access", "traffic-quality"],
+    summary: "Quy ước đặt tên preset `[No-Web]` và bảng thứ tự 15 cột thực chiến giúp kiểm soát tối đa chất lượng click, chi phí CPC và cuộc gọi ngoại vi.",
+    path: "kinh-nghiem/kn-004-bang-cot-google-ads-khi-khong-can-thiep-web.md",
+    content: `# [KN-004] Thiết Lập Bảng Cột Google Ads Khi Không Thể Can Thiệp Website\n\n### 1. Tên bảng cột đề xuất:\n- Tiếng Việt: \`[No-Web] Kiểm Soát Click & Cuộc Gọi\`\n- Tiếng Anh: \`[No-Web] High-Intent Traffic & Calls\`\n\n### 2. Các chỉ số sống còn cần theo dõi:\n1. Phone calls & PTR (Cuộc gọi Google tự đo ngoại vi)\n2. Search Terms (Cụm từ tìm kiếm thực tế - rà soát phủ định)\n3. Avg. CPC & Cost (Giữ giá click ở mức an toàn)\n4. CTR & Expected CTR (Độ liên quan giữa tiêu đề và từ khóa)\n5. Search Impr. share & Search lost IS (rank) (Thị phần & vị trí hiển thị)\n\n### 3. Các cột BẮT BUỘC LOẠI BỎ:\n- Bỏ toàn bộ: Conversions, Cost / conv. (CPA), Conv. rate, ROAS, Landing page experience.`
+  },
+  {
     id: "KN-003",
     category: "kinh-nghiem",
     title: "Chiến Lược Tối Ưu Google Ads Khi Không Thể Can Thiệp Website",
