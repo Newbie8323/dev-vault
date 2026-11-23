@@ -8,7 +8,7 @@
 
 | Danh mục | Thư mục | Số lượng chuyên đề | Mô tả |
 | :--- | :--- | :---: | :--- |
-| **Kinh nghiệm & Chuyên đề thực chiến** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 1 | Cẩm nang hoàn chỉnh theo từng chủ đề thực chiến, không xé vụn nội dung. |
+| **Kinh nghiệm & Chuyên đề thực chiến** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 2 | Cẩm nang hoàn chỉnh theo từng chủ đề thực chiến, không xé vụn nội dung. |
 | **Lỗi & Cách Xử Lý (Troubleshooting)**| [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/) | 0 | Phân tích nguyên nhân gốc rễ (Root cause), giải pháp và checklist phòng ngừa. |
 | **Tìm tòi & Học cái mới (R&D / TIL)** | [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/) | 0 | Nghiên cứu công nghệ mới, kỹ thuật và ý tưởng thử nghiệm. |
 
@@ -18,21 +18,22 @@
 
 | Mã | Tên Chuyên Đề | Chuyên mục | Tags | Ngày cập nhật |
 | :---: | :--- | :---: | :--- | :---: |
-| **CD-001** | [Cẩm Nang Thực Chiến Google Ads: Quản Trị, Đo Lường & Báo Cáo Khi Không Thể Can Thiệp Website](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-001-google-ads-blackbox.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `blackbox-web`, `tracking`, `bidding`, `reporting` | 2026-11-23 |
+| **CD-001** | [Cẩm Nang Google Ads Cho Traveloka & Trip.com: Tối Ưu Chiến Dịch Khi Không Có Chuyển Đổi Về Google Ads](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-001-google-ads-traveloka-trip.md) | Kinh nghiệm | `google-ads`, `traveloka`, `trip-com`, `blackbox`, `bidding`, `manual-cpc`, `custom-columns` | 2026-11-23 |
+| **CD-002** | [Cẩm Nang Google Ads Cho Shopee Affiliate: Tối Ưu Chiến Dịch Bằng Offline Conversion Import (OCI)](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-002-google-ads-shopee-oci.md) | Kinh nghiệm | `google-ads`, `shopee-affiliate`, `offline-conversions`, `oci`, `smart-bidding`, `cpa` | 2026-11-23 |
 
 ---
 
-## 🔍 Nội Dung Chi Tiết Chuyên Đề CD-001:
-- **Phần 1:** Bản chất vấn đề & Tư duy vận hành web "hộp đen" (Black-Box Landing Page).
-- **Phần 2:** Chiến lược đấu thầu (Bidding) & Kiểm soát chất lượng traffic ngoại vi.
-- **Phần 3:** Phân biệt bản chất các cột chuyển đổi: By Click Time vs By Conv. Time, Conversions vs All Conversions.
-- **Phần 4:** Bảng cột tiêu chuẩn cho 3 kịch bản đo lường: Không đo được, Đo bằng tool ngoài, Đo ngoại vi bắn về Google Ads.
-- **Phần 5:** Bộ 5 cột tùy chỉnh (Custom Columns) đắt giá nhất + Công thức toán & Lọc phân đoạn vi mô.
-- **Phần 6:** Hướng dẫn click-by-click trên giao diện & Cách khắc phục lỗi không thấy mục `Conversion action`.
-- **Phần 7:** Quy trình 2 phút soát & ra quyết định tối ưu chiến dịch hàng ngày.
+## 🔍 Tóm Tắt 2 Chuyên Đề Thực Chiến Đang Vận Hành:
+1. **`CD-001` (Traveloka / Trip.com):**
+   - Áp dụng khi trang đích đối tác đóng kín, không có dữ liệu chuyển đổi đổ về Google.
+   - Chiến lược thầu: Maximize Clicks có trần Max CPC hoặc Manual CPC (tuyệt đối cấm Smart Bidding).
+   - Kiểm soát dòng tiền qua Avg. CPC, CTR, Search lost IS và quy trình tính Real CPA hòa vốn.
+2. **`CD-002` (Shopee Affiliate - OCI):**
+   - Áp dụng khi tải ngược được file đơn hàng Shopee vào Google Ads qua Offline Conversion Import.
+   - Chiến lược thầu 2 giai đoạn: Nuôi máy học bằng Max Clicks $\rightarrow$ Scale bằng Target CPA/Max Conversions khi đủ 30 đơn/tháng.
+   - Bộ 5 cột tùy chỉnh (CPA Đơn Shopee, CVR Mobile, Đèn báo lỗ CPA) và cách đối soát theo ngày chốt đơn.
 
 ---
 
-## 🚀 Nguyên Tắc Vận Hành Kho Tri Thức
-- **Topic-Driven:** Mỗi vấn đề/chủ đề lớn được đóng gói thành duy nhất một cuốn cẩm nang toàn diện. Khi có câu hỏi mới hoặc cập nhật mới liên quan, AI sẽ bổ sung trực tiếp vào cẩm nang đó, không tạo file nhật ký rời rạc.
-- **Tra cứu trực quan:** Mở [`index.html`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/index.html) để tra cứu bài viết theo bộ lọc và từ khóa trên trình duyệt.
+## 🚀 Khởi Động Nhanh Kho Tri Thức
+- Chạy `start.bat` để tự động đồng bộ và mở giao diện web đọc tài liệu trực quan tại `http://localhost:3000/`.
