@@ -18,7 +18,7 @@
 
 | Mã | Tên Chuyên Đề | Chuyên mục | Tags | Ngày cập nhật |
 | :---: | :--- | :---: | :--- | :---: |
-| **CD-001** | [Cẩm Nang Thực Chiến Google Ads: Quản Trị, Đo Lường & Báo Cáo Khi Không Thể Can Thiệp Website](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-001-cam-nang-thuc-chien-google-ads-khi-khong-can-thiep-website.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `blackbox-web`, `tracking`, `bidding`, `reporting` | 2026-11-23 |
+| **CD-001** | [Cẩm Nang Thực Chiến Google Ads: Quản Trị, Đo Lường & Báo Cáo Khi Không Thể Can Thiệp Website](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-001-google-ads-blackbox.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `blackbox-web`, `tracking`, `bidding`, `reporting` | 2026-11-23 |
 
 ---
 
