@@ -24,17 +24,23 @@ FOLDERS.forEach(({ dir, category }) => {
   files.forEach(file => {
     if (!file.endsWith('.md')) return;
 
+    // Bỏ qua các file TEMPLATE mẫu không chứa nội dung thực tế
+    if (file.toLowerCase() === 'template.md') return;
+
     const filePath = path.join(fullPath, file);
     const content = fs.readFileSync(filePath, 'utf8');
 
-    // Parse thông tin
+    // Parse thông tin ID
     let id = file.replace('.md', '').toUpperCase();
-    const idMatch = content.match(/Mã tài liệu:\*\*\s*`?([A-Z0-9-]+)`?/i) || file.match(/^([a-z0-9-]+)/i);
+    const idMatch = content.match(/^#\s*\[([A-Z0-9-]+)\]/i) || 
+                    content.match(/>\s*\*\*Mã:\*\*\s*`?([A-Z0-9-]+)`?/i) ||
+                    content.match(/Mã tài liệu:\*\*\s*`?([A-Z0-9-]+)`?/i) || 
+                    file.match(/^([a-z0-9-]+)/i);
     if (idMatch) id = idMatch[1].toUpperCase();
 
     // Tiêu đề
     let title = file.replace('.md', '');
-    const titleMatch = content.match(/^#\s+(.+)$/m);
+    const titleMatch = content.match(/^#\s+(?:\[[A-Z0-9-]+\]\s*)?(.+)$/m);
     if (titleMatch) title = titleMatch[1].trim();
 
     // Ngày tạo / cập nhật
