@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-007",
+    category: "kinh-nghiem",
+    title: "Phân Biệt Các Cột Chuyển Đổi Trên Google Ads (Đặc Biệt: By Conv. Time)",
+    date: "2026-11-23",
+    tags: ["google-ads", "conversions", "by-conv-time", "all-conversions", "kinh-nghiem"],
+    summary: "Giải thích rõ ràng sự khác biệt giữa Lượt chuyển đổi (By Click Time - hồi tố về ngày click) và Conversions by conv. time (tính đúng ngày khách mua hàng), cùng phân loại 4 tầng cột trong cài đặt Google Ads.",
+    path: "kinh-nghiem/kn-007-phan-biet-cac-cot-chuyen-doi-by-conv-time-google-ads.md",
+    content: `# [KN-007] Phân Biệt Các Cột Chuyển Đổi Trên Google Ads\n\n### 1. Khác biệt cốt lõi: Conversions vs Conversions (by conv. time)\n- **Lượt chuyển đổi (Mặc định - By Click Time):** Ghi nhận đơn về ngày khách BẤM vào quảng cáo. Số liệu quá khứ sẽ bị thay đổi (hồi tố). Dùng để TỐI ƯU CHIẾN DỊCH VÀ MÁY HỌC.\n- **Conversions (by conv. time):** Ghi nhận đơn vào đúng ngày KHÁCH THỰC HIỆN HÀNH VI (ngày chốt). Số liệu quá khứ cố định. Dùng để ĐỐI SOÁT KẾ TOÁN/CRM theo ngày.\n\n### 2. Ví dụ thực tế:\nThứ 2 khách bấm click (50k). Thứ 6 khách mới chốt đơn.\n- Cột mặc định: Thứ 2 có 1 chuyển đổi. (Thứ 6 = 0)\n- Cột By conv. time: Thứ 6 có 1 chuyển đổi. (Thứ 2 = 0)\n\n### 3. Phân biệt Lượt chuyển đổi vs Tất cả lượt chuyển đổi:\n- **Lượt chuyển đổi:** Chỉ đếm Mục tiêu chính (Primary - Mua, gọi, form). Thuật toán dùng chỉ số này để học.\n- **Tất cả lượt chuyển đổi:** Gộp cả Mục tiêu chính + Mục tiêu phụ (Secondary - xem trang, nút phụ).`
+  },
+  {
     id: "KN-006",
     category: "kinh-nghiem",
     title: "Thiết Lập Bảng Cột Google Ads Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web",

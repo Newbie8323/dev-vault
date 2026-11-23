@@ -8,7 +8,7 @@
 
 | Danh mục | Thư mục | Số lượng ghi chép | Mô tả |
 | :--- | :--- | :---: | :--- |
-| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 5 | Bài học dự án, mẹo tối ưu quy trình làm việc. |
+| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 6 | Bài học dự án, mẹo tối ưu quy trình làm việc. |
 | **Lỗi & Cách Xử Lý (Troubleshooting)**| [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/) | 0 | Nhật ký lỗi, nguyên nhân gốc rễ (Root cause), cách fix. |
 | **Tìm tòi & Học cái mới (R&D / TIL)** | [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/) | 0 | Thư viện, kỹ thuật mới, ý tưởng thử nghiệm hay. |
 
@@ -18,6 +18,7 @@
 
 | Mã | Tiêu đề | Chuyên mục | Tags | Ngày tạo |
 | :---: | :--- | :---: | :--- | :---: |
+| **KN-007** | [Phân Biệt Các Cột Chuyển Đổi Trên Google Ads (Đặc Biệt: By Conv. Time)](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-007-phan-biet-cac-cot-chuyen-doi-by-conv-time-google-ads.md) | Kinh nghiệm | `google-ads`, `conversions`, `by-conv-time`, `all-conversions` | 2026-11-23 |
 | **KN-006** | [Thiết Lập Bảng Cột Google Ads Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-006-bang-cot-google-ads-khi-ghi-nhan-chuyen-doi-ngoai-vi.md) | Kinh nghiệm | `google-ads`, `offline-conversions`, `imported-conversions`, `cpa` | 2026-11-23 |
 | **KN-005** | [Bảng Cột Google Ads Khi Đo Chuyển Đổi Bằng Phần Mềm Thứ Ba](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-005-bang-cot-google-ads-khi-do-chuyen-doi-bang-phan-mem-ngoai.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `3rd-party-tracker`, `cost-control` | 2026-11-23 |
 | **KN-004** | [Thiết Lập Bảng Cột Google Ads Chuyên Dụng Khi Không Thể Can Thiệp Website](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-004-bang-cot-google-ads-khi-khong-can-thiep-web.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `preset`, `no-web-access` | 2026-11-23 |
