@@ -4,7 +4,9 @@
 > **Mã tài liệu:** `CD-001` (Chuyên Đề 01)  
 > **Đối tượng & Ngữ cảnh:** Dành cho người chạy Google Ads (Search/PMax/Display) trong các dự án Affiliate, hệ thống đối tác hoặc website đóng kín:
 > 1. Không có quyền sửa code, không gắn được Google Tag/GTM lên trang đích.
-> 2. Đo lường chuyển đổi qua các kịch bản: **Không đo được gì**, **Đo bằng phần mềm thứ ba độc lập**, hoặc **Đo được và bắn ngược data về Google Ads (Import/Webhook)**.
+> 2. Đo lường phân hóa theo 2 mô hình thực tế:
+>    - **Nhánh A (Traveloka / Trip.com):** Trang đích đối tác hoàn toàn không cấp dữ liệu chuyển đổi về tài khoản Google Ads $\rightarrow$ Chạy mô hình Hộp Đen Tuyệt Đối & Đo lường đối soát bên ngoài.
+>    - **Nhánh B (Shopee Affiliate):** Không can thiệp được web/app Shopee, nhưng xuất được báo cáo đơn hàng định kỳ và tải ngược vào Google Ads qua **Offline Conversion Import (OCI)** $\rightarrow$ Chạy mô hình Chuyển Đổi Ngoại Vi.
 
 ---
 
@@ -33,10 +35,10 @@ Khi website là một "hộp đen" (không thể can thiệp):
 ## 2. Chiến Lược Đấu Thầu & Kiểm Soát Traffic Ngoại Vi
 
 ### 2.1. Đấu thầu (Bidding Strategy)
-| Tình trạng dữ liệu chuyển đổi | Chiến lược thầu BẮT BUỘC | Chiến lược TUYỆT ĐỐI TRÁNH |
-| :--- | :--- | :--- |
-| **Không đo được** HOẶC **Đo bằng tool ngoài (không bắn về Google)** | **Maximize Clicks có đặt trần Max CPC** hoặc **Manual CPC (CPC thủ công)** | `Maximize Conversions`, `Target CPA`, `Target ROAS` |
-| **Đo được và bắn về Google Ads (Import/CRM/Call)** | Đạt tối thiểu **20–30 chuyển đổi/tháng** mới được chuyển sang `Maximize Conversions` hoặc `Target CPA` | Đổi sang Target CPA ngay từ ngày đầu khi tài khoản chưa có data chuyển đổi |
+| Tình trạng sản phẩm thực tế | Dữ liệu chuyển đổi | Chiến lược thầu BẮT BUỘC | Chiến lược TUYỆT ĐỐI TRÁNH |
+| :--- | :--- | :--- | :--- |
+| **Nhánh A: Traveloka / Trip.com** | **Không có data chuyển đổi đổ về Google Ads** (chỉ xem trên dashboard đối tác) | **Maximize Clicks có đặt trần Max CPC** hoặc **Manual CPC (CPC thủ công)** | `Maximize Conversions`, `Target CPA`, `Target ROAS` *(Chạy là cháy tài khoản do thuật toán học mò)* |
+| **Nhánh B: Shopee Affiliate** | **Có data chuyển đổi đổ về** (thông qua tải file Offline Conversion Import định kỳ) | Khi đạt tối thiểu **20–30 chuyển đổi import/tháng** $\rightarrow$ ĐƯỢC PHÉP dùng `Maximize Conversions` hoặc `Target CPA` | Đặt Target CPA ngay khi mới chạy hoặc khi chưa kịp tải file chuyển đổi tuần/tháng |
 
 ### 2.2. Kiểm soát chất lượng tìm kiếm (Pre-click Qualification)
 1. **Loại bỏ Broad Match:** Chỉ dùng từ khóa khớp cụm từ (`"từ khóa"`) và khớp chính xác (`[từ khóa]`).
@@ -71,51 +73,41 @@ Khi website là một "hộp đen" (không thể can thiệp):
 
 ## 4. Bảng Cột Tiêu Chuẩn Cho Từng Kịch Bản Đo Lường
 
-### Kịch bản 1: Không can thiệp được web & Không có dữ liệu chuyển đổi
-*Mục tiêu: Đảm bảo không bị lãng phí ngân sách vào click rác, giữ giá click rẻ nhất.*
+### Kịch bản A (Áp dụng cho Traveloka / Trip.com): Đo Hoàn Toàn Bằng Dashboard Ngoài
+*Đặc thù: Google Ads không hề biết người dùng có đặt vé máy bay hay phòng khách sạn hay không. Tiền tiêu trên Google nhưng hoa hồng xem trên hệ thống đối tác.*
 
-1. **Chiến dịch / Nhóm quảng cáo** (`Campaign / Ad group`)
-2. **Trạng thái** (`Status`)
-3. **Chi phí** (`Cost`) — Trọng tâm kiểm soát dòng tiền.
-4. **Lượt nhấp** (`Clicks`)
-5. **Lượt hiển thị** (`Impressions`)
-6. **CPC trung bình** (`Avg. CPC`) — Giữ ổn định, không để vọt giá thầu.
-7. **CTR** (`Click-through Rate`) — Đo độ hút và độ liên quan của tiêu đề.
-8. **Cuộc gọi qua số điện thoại trên quảng cáo** (`Phone Calls`) & **PTR** (Tỷ lệ cuộc gọi)
-9. **Tỷ lệ hiển thị bị mất do ngân sách** (`Search lost IS (budget)`)
-10. **Tỷ lệ hiển thị bị mất do thứ hạng** (`Search lost IS (rank)`)
-*Loại bỏ hoàn toàn:* `Conversions`, `Cost / conv.`, `Landing page experience`.
-
----
-
-### Kịch bản 2: Đo chuyển đổi bằng phần mềm thứ ba (Không bắn ngược về Google Ads)
-*Mục tiêu: Lấy số liệu Google Ads đối soát với số liệu phần mềm ngoài.*
-
-- Giữ toàn bộ 10 cột của **Kịch bản 1**.
-- **Công thức tính CPA ngoài hệ thống:**
-  $$\text{Real CPA} = \frac{\text{Chi phí trên Google Ads}}{\text{Tổng chuyển đổi ghi nhận trên Tool ngoài}}$$
-- **Tỷ lệ thất thoát click (Discrepancy Rate):**
-  $$\text{Tỷ lệ thất thoát} = \frac{\text{Lượt nhấp (Google Ads)} - \text{Lượt truy cập (Tool ngoài)}}{\text{Lượt nhấp (Google Ads)}} \times 100\%$$
-  - *Bình thường:* $5\% - 12\%$.
-  - *Bất thường ($> 20\%$):* Cần kiểm tra server web đối tác bị nghẽn tải hoặc click tặc.
+- **Bộ cột trên Google Ads (Tập trung kiểm soát Click & Giá click):**
+  1. `Chiến dịch / Nhóm quảng cáo`
+  2. `Trạng thái`
+  3. `Chi phí` (Cost) — Trọng số kiểm soát ngân sách không bị vọt trần.
+  4. `Lượt nhấp` (Clicks)
+  5. `CPC trung bình` (Avg. CPC) — Giữ giá click dưới mức hòa vốn dự tính (Breakeven CPC).
+  6. `CTR` (Tỷ lệ nhấp) — Phải duy trì từ khóa khớp cụm từ/chính xác để CTR cao và đúng intent đặt vé/phòng.
+  7. `Search lost IS (budget)` (Mất do ngân sách)
+  8. `Search lost IS (rank)` (Mất do thứ hạng)
+  *(Bỏ hoàn toàn các cột Conversions, Cost/conv, Landing page experience).*
+- **Quy trình đối soát ngoại vi (Manual Sync):**
+  - Tính CPA thực tế: $\text{Real CPA} = \frac{\text{Chi phí Google Ads}}{\text{Số đơn chốt ghi nhận trên Traveloka/Trip}}$
+  - Nếu hoa hồng nhận được < Chi phí Google Ads $\rightarrow$ Hạ ngay Max CPC của từ khóa đó hoặc phủ định các từ khóa tìm kiếm chung chung (VD: "kinh nghiệm du lịch", "review khách sạn").
 
 ---
 
-### Kịch bản 3: Ghi nhận chuyển đổi ngoại vi và bắn ngược về Google Ads (Import / CRM / Webhook)
-*Mục tiêu: Đưa dữ liệu chuyển đổi thực vào giao diện để chạy tối ưu và máy học.*
+### Kịch bản B (Áp dụng cho Shopee Affiliate): Ghi Nhận Bằng Offline Conversion Import
+*Đặc thù: Người dùng mua hàng qua link affiliate Shopee. Định kỳ (hàng ngày hoặc hàng tuần), bạn xuất file báo cáo đơn hàng có chứa mã click/GCLID và tải ngược (Upload) vào mục Lượt chuyển đổi của Google Ads.*
 
-1. **Chiến dịch / Nhóm quảng cáo**
-2. **Trạng thái**
-3. **Lượt chuyển đổi** (`Conversions`) — Dữ liệu thực từ ngoài bắn về.
-4. **Chi phí / lượt chuyển đổi** (`Cost / conv.` - CPA)
-5. **Tỷ lệ chuyển đổi** (`Conv. rate`)
-6. **Chi phí** (`Cost`)
-7. **Lượt nhấp** (`Clicks`)
-8. **CPC trung bình** (`Avg. CPC`)
-9. **CTR**
-10. **Tỷ lệ hiển thị trên Mạng tìm kiếm** (`Search Impr. share`)
-11. **Tỷ lệ hiển thị bị mất do ngân sách** (`Search lost IS (budget)`)
-12. **Tỷ lệ hiển thị bị mất do thứ hạng** (`Search lost IS (rank)`)
+- **Bộ cột trên Google Ads (Tập trung đo lường hiệu quả chuyển đổi thực):**
+  1. `Chiến dịch / Nhóm quảng cáo`
+  2. `Trạng thái`
+  3. `Lượt chuyển đổi` (`Conversions`) — Đây là số đơn hàng Shopee đã được tải ngược lên.
+  4. `Chi phí / lượt chuyển đổi` (`Cost / conv.` - CPA) — Chi phí bỏ ra để có 1 đơn Shopee.
+  5. `Giá trị chuyển đổi / chi phí` (`Conv. value / cost` - ROAS) — Nếu file import có kèm doanh số/hoa hồng.
+  6. `Conversions (by conv. time)` — Dùng để so khớp số đơn tải lên trong ngày với báo cáo của Shopee.
+  7. `Chi phí` (`Cost`)
+  8. `Lượt nhấp` (`Clicks`)
+  9. `Avg. CPC`
+  10. `Search Impr. share` (Thị phần hiển thị)
+  11. `Search lost IS (budget)` — Khi chiến dịch Shopee có CPA rẻ và ROAS dương, nếu chỉ số này $> 30\%$, hãy tăng thêm ngân sách để ăn thêm volume đơn.
+  12. `Search lost IS (rank)`
 
 ---
 
