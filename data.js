@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-008",
+    category: "kinh-nghiem",
+    title: "Khai Thác Triệt Để Tính Năng Tạo Cột Tùy Chỉnh (Custom Columns) Trên Google Ads",
+    date: "2026-11-23",
+    tags: ["google-ads", "custom-columns", "formulas", "micro-filtering", "cpa", "kinh-nghiem"],
+    summary: "Bản chất của Tạo cột tùy chỉnh trong Google Ads, giải mã giao diện thiết lập, và 7 công thức thực chiến (CPA vi mô theo hành vi, CVR mobile, tính lợi nhuận gộp, cảnh báo điều kiện IF).",
+    path: "kinh-nghiem/kn-008-khai-thac-tinh-nang-tao-cot-tuy-chinh-google-ads.md",
+    content: `# [KN-008] Khai Thác Tính Năng Tạo Cột Tùy Chỉnh (Custom Columns) Trên Google Ads\\n\\n### 1. Bản chất:\\nCho phép tự viết công thức toán (+, -, *, /), áp dụng hàm logic if(), đếm ngày report_days_count(), và quan trọng nhất là LỌC VI MÔ (Micro-filter) một số liệu theo Thiết bị, Hành động chuyển đổi cụ thể.\\n\\n### 2. Các công thức thực chiến đắt giá:\\n1. **CPA Cuộc Gọi riêng biệt:** \`Chi phí / Lượt chuyển đổi(Hành động: Cuộc gọi)\`\\n2. **Tỷ lệ chuyển đổi Mobile:** \`Lượt chuyển đổi(Mobile) / Lượt nhấp(Mobile)\`\\n3. **Chi phí trung bình ngày thực tế:** \`Chi phí / report_days_count()\`\\n4. **Lợi nhuận gộp ước tính:** \`(Lượt chuyển đổi * Lợi nhuận 1 đơn) - Chi phí\`\\n5. **Tổng tỷ lệ mất hiển thị:** \`Search Lost IS (budget) + Search Lost IS (rank)\`\\n6. **Gắn cờ cảnh báo:** \`if(Chi phí / Lượt chuyển đổi > 150000, "CẦN TỐI ƯU", "ỔN ĐỊNH")\`\\n\\n### 3. Quy chuẩn đặt tên & định dạng:\\n- Chọn đúng định dạng: Tiền tệ, Phần trăm %, Số hoặc Văn bản.\\n- Khi có chuyển đổi = 0, Google tự hiện gạch ngang '--', không gây lỗi bảng.`
+  },
+  {
     id: "KN-007",
     category: "kinh-nghiem",
     title: "Phân Biệt Các Cột Chuyển Đổi Trên Google Ads (Đặc Biệt: By Conv. Time)",
