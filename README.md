@@ -10,6 +10,7 @@ Sổ tay hướng dẫn thực chiến, tra cứu nhanh và ghi chép xử lý l
 | :---: | :--- | :---: | :--- |
 | **CD-001** | [Google Ads Cho Traveloka & Trip.com](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-001-google-ads-traveloka-trip.md) | Kinh nghiệm | `google-ads`, `traveloka`, `trip-com`, `blackbox` |
 | **CD-002** | [Google Ads Cho Shopee Affiliate](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-002-google-ads-shopee-oci.md) | Kinh nghiệm | `google-ads`, `shopee-affiliate`, `offline-conversions`, `oci` |
+| **SL-001** | [Lỗi Render Markdown & KaTeX Trên Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/sl-001-render-markdown-katex.md) | Sửa lỗi | `ui`, `markdown-render`, `katex`, `cors` |
 
 ---
 
