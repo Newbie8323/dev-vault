@@ -1,0 +1,25 @@
+# 📖 CẨM NANG LÀM VIỆC & KHO TRI THỨC (WORK HANDOVER)
+
+> Kho tri thức lưu trữ kinh nghiệm thực chiến, phân tích lỗi (Post-mortem), giải pháp khắc phục và những khám phá/công nghệ mới được cập nhật tự động.
+
+---
+
+## 📌 Bảng Mục Lục & Thống Kê (Index)
+
+| Danh mục | Thư mục | Số lượng ghi chép | Mô tả |
+| :--- | :--- | :---: | :--- |
+| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 0 | Bài học dự án, mẹo tối ưu quy trình làm việc. |
+| **Lỗi & Cách Xử Lý (Troubleshooting)**| [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/) | 0 | Nhật ký lỗi, nguyên nhân gốc rễ (Root cause), cách fix. |
+| **Tìm tòi & Học cái mới (R&D / TIL)** | [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/) | 0 | Thư viện, kỹ thuật mới, ý tưởng thử nghiệm hay. |
+
+---
+
+## 🔍 Tra Cứu Nhanh Theo Chủ Đề (Topic Tag Cloud)
+
+*(Chưa có bài viết. Các bài viết mới sẽ tự động được gắn thẻ và liên kết tại đây)*
+
+---
+
+## 🚀 Hướng Dẫn Nhanh Cho AI / User
+- Mỗi khi trao đổi hoặc giải quyết xong một vấn đề, AI sẽ tự động phân loại và biên tập thành file `.md` chuẩn vào thư mục tương ứng.
+- Cập nhật liên kết vào `README.md` để dễ click tra cứu tức thì.
