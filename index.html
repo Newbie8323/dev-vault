@@ -829,7 +829,8 @@
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang nạp...</span>';
 
       try {
-        const res = await fetch('/api/youtube/transcript', {
+        const apiUrl = window.location.protocol === 'file:' ? 'http://localhost:3000/api/youtube/transcript' : '/api/youtube/transcript';
+        const res = await fetch(apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: val })
@@ -1083,7 +1084,8 @@ ${currentAiSummary}
 `;
 
       try {
-        const res = await fetch('/api/save-lesson', {
+        const apiUrl = window.location.protocol === 'file:' ? 'http://localhost:3000/api/save-lesson' : '/api/save-lesson';
+        const res = await fetch(apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ filename, content: markdownPayload })

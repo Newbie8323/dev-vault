@@ -67,6 +67,17 @@ function fetchVideoMeta(videoId) {
 }
 
 const server = http.createServer(async (req, res) => {
+  // Bật CORS để cho phép gọi API ngay cả khi mở file:// trực tiếp
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
   const reqPath = decodeURI(parsedUrl.pathname);
 
