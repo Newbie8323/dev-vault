@@ -3,54 +3,14 @@
  */
 window.ARTICLES_DATABASE = [
   {
-    id: "KN-012",
-    category: "kinh-nghiem",
-    title: "Khắc Phục Hiện Tượng: Tìm Mục Conversion Action Ở Đâu Trong Cột Tùy Chỉnh Google Ads",
-    date: "2026-11-23",
-    tags: ["google-ads", "custom-columns", "troubleshooting", "conversion-source", "conversion-action", "kinh-nghiem"],
-    summary: "Giải thích giao diện tiếng Anh thực tế trong khung lọc Lượt chuyển đổi: vị trí ô tìm kiếm kính lúp, mục Conversion source (Nguồn chuyển đổi) và Conversion action khi cuộn chuột.",
-    path: "kinh-nghiem/kn-012-khac-phuc-khong-thay-conversion-action-trong-cot-tuy-chinh.md",
-    content: `# [KN-012] Tìm Mục Conversion Action Ở Đâu Trong Cột Tùy Chỉnh\\n\\n### 1. Phân tích ảnh thực tế:\\nTrong bảng 'Lọc Lượt chuyển đổi theo' bên phải:\\n1. Có ô **Tìm kiếm (kính lúp)** trên cùng -> Gõ 'action' để tìm nhanh.\\n2. Mục **Conversion source** (Nguồn chuyển đổi) -> Xổ ra để chọn Website, App, Phone calls hoặc Import.\\n3. **Cuộn chuột xuống:** Mục Conversion action thường nằm dưới mục Top vs. Other.\\n\\n### 2. Nếu tài khoản chỉ có 1 chuyển đổi duy nhất:\\nKhông cần lọc phân đoạn, công thức \`Chi phí / Lượt chuyển đổi\` như trên ảnh đã hoàn toàn chuẩn xác, chỉ cần bấm nút Lưu.`
-  },
-  {
-    id: "KN-011",
-    category: "kinh-nghiem",
-    title: "Tùy Biến Cột Tùy Chỉnh Khi Đo Chuyển Đổi Không Phải Cuộc Gọi",
-    date: "2026-11-23",
-    tags: ["google-ads", "custom-columns", "lead-form", "purchase", "crm", "roas", "kinh-nghiem"],
-    summary: "Cách cấu hình cột tùy chỉnh chính xác khi loại chuyển đổi là Form, Lead CRM, Đơn hàng (Purchase), Đăng ký (Sign-up) hoặc App, kèm công thức tính ROAS thực tế.",
-    path: "kinh-nghiem/kn-011-tuy-bien-cot-tuy-chinh-khi-do-chuyen-doi-khong-phai-cuoc-goi.md",
-    content: `# [KN-011] Tùy Biến Cột Tùy Chỉnh Khi Đo Chuyển Đổi Không Phải Cuộc Gọi\\n\\n### 1. Thay đổi cốt lõi ở Cột 1 (CPA Thực Tế):\\n- Tên cột: Đổi thành \`CPA Lead\`, \`CPA Form\`, \`CPA Đơn Hàng\` hoặc \`CPA Đăng Ký\`.\\n- Công thức: \`Chi phí / Lượt chuyển đổi\` -> Ở bảng lọc phân đoạn bên phải, cuộn xuống mục **Hành động chuyển đổi** và tích chọn đúng tên hành động chuyển đổi của bạn (ví dụ: Submit form, Purchase, Đăng ký).\\n- Định dạng: Tiền tệ.\\n\\n### 2. Cột 2 (CVR Mobile):\\nVẫn giữ nguyên: \`Lượt chuyển đổi(Mobile) / Lượt nhấp(Mobile)\`. Giúp kiểm tra xem form hoặc giao diện web trên điện thoại có chốt đơn tốt hay không.\\n\\n### 3. Cột ROAS Thực Tế (Nếu có doanh thu):\\n- Tên cột: \`ROAS Thực Tế\`\\n- Công thức: \`Giá trị chuyển đổi / Chi phí\`\\n- Định dạng: Số hoặc Số phần trăm.`
-  },
-  {
-    id: "KN-010",
-    category: "kinh-nghiem",
-    title: "Hướng Dẫn Từng Bước Thiết Lập 5 Cột Tùy Chỉnh Trên Giao Diện Google Ads",
-    date: "2026-11-23",
-    tags: ["google-ads", "custom-columns", "step-by-step", "ui-guide", "formulas", "kinh-nghiem"],
-    summary: "Hướng dẫn thao tác trực quan từng bước: nhập tên vào ô nào, chọn định dạng tiền tệ/phần trăm/văn bản ra sao, cách chọn bộ lọc phân đoạn bên phải và cách lưu bộ preset.",
-    path: "kinh-nghiem/kn-010-huong-dan-thao-tac-tao-5-cot-tuy-chinh-google-ads.md",
-    content: `# [KN-010] Hướng Dẫn Từng Bước Tạo 5 Cột Tùy Chỉnh\\n\\n### 1. Bản đồ ô nhập:\\n- Ô 1: Tên (ngắn gọn dưới 40 ký tự)\\n- Ô 2: Mô tả\\n- Ô 3: Định dạng dữ liệu (Tiền tệ / Số phần trăm / Số / Văn bản)\\n- Khung 4: Khung trắng gõ công thức hoặc bấm nút + Cột, + Chức năng\\n- Nút 5: Nút Lưu ở góc dưới phải.\\n\\n### 2. Thao tác 5 cột cốt lõi:\\n- Cột 1 (CPA Cuộc gọi): Chi phí / Lượt chuyển đổi (bảng phải tích chọn hành động Cuộc gọi) -> Định dạng: Tiền tệ.\\n- Cột 2 (CVR Mobile): Lượt chuyển đổi (Mobile) / Lượt nhấp (Mobile) -> Định dạng: Số phần trăm.\\n- Cột 3 (Chi phí / Ngày): Chi phí / report_days_count() -> Định dạng: Tiền tệ.\\n- Cột 4 (Tổng mất hiển thị): Search lost IS (budget) + Search lost IS (rank) -> Định dạng: Số phần trăm.\\n- Cột 5 (Cảnh báo CPA): if(Chi phí / Lượt chuyển đổi > 150000, 'CẦN TỐI ƯU', 'HIỆU QUẢ') -> Định dạng: Văn bản.`
-  },
-  {
-    id: "KN-009",
-    category: "kinh-nghiem",
-    title: "Bộ Cột Tùy Chỉnh Chuyên Biệt Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web",
-    date: "2026-11-23",
-    tags: ["google-ads", "custom-columns", "no-web-access", "cpa", "mobile-cvr", "daily-burn", "kinh-nghiem"],
-    summary: "5 cột tùy chỉnh (Custom Columns) đắt giá nhất kèm công thức và lý do khi chạy Google Ads trong điều kiện đo được chuyển đổi nhưng trang web là hộp đen (CPA cuộc gọi vi mô, CVR mobile, tốc độ đốt ngân sách ngày, cảnh báo logic IF).",
-    path: "kinh-nghiem/kn-009-bang-cot-tuy-chinh-khi-ghi-nhan-chuyen-doi-khong-can-thiep-web.md",
-    content: `# [KN-009] Bộ Cột Tùy Chỉnh Chuyên Biệt Khi Ghi Nhận Chuyển Đổi (Không Can Thiệp Web)\\n\\n### 1. 5 Cột tùy chỉnh cần tạo ngay:\\n1. **CPA Hành Động Chính (Tiền tệ):** \`Chi phí / Lượt chuyển đổi(Hành động: Cuộc gọi hoặc Lead ngoại vi)\`. Lý do: Không bị pha loãng bởi chuyển đổi rác.\\n2. **CVR Mobile (%):** \`Lượt chuyển đổi(Mobile) / Lượt nhấp(Mobile)\`. Lý do: Đánh giá ngay web trên điện thoại chốt tốt hay dở để tăng/giảm giá thầu thiết bị.\\n3. **Chi Phí / Ngày (Tiền tệ):** \`Chi phí / report_days_count()\`. Lý do: Biết chính xác tốc độ đốt tiền hàng ngày dù chọn xem bất kỳ phạm vi ngày nào.\\n4. **Tổng Mất Hiển Thị (%):** \`Search Lost IS (budget) + Search Lost IS (rank)\`. Lý do: Đo dư địa thị trường để tăng ngân sách khi nhóm đang có CPA rẻ.\\n5. **Cảnh Báo CPA (Văn bản):** \`if(Chi phí/Lượt chuyển đổi > Ngưỡng, "CẦN TỐI ƯU", "HIỆU QUẢ")\`. Lý do: Đèn tín hiệu trực quan giúp quản trị nhanh trong 2 phút.\\n\\n### 2. Quy trình ra quyết định:\\n- Cảnh báo 'CẦN TỐI ƯU' -> Soát Cụm từ tìm kiếm phủ định từ khóa rác hoặc hạ CPC.\\n- CVR Mobile cao vượt trội -> Giảm giá thầu máy tính bàn (-80% hoặc -100%).\\n- CPA rẻ & Tổng mất hiển thị > 30% -> Bơm thêm tiền.`
-  },
-  {
     id: "KN-008",
     category: "kinh-nghiem",
-    title: "Khai Thác Triệt Để Tính Năng Tạo Cột Tùy Chỉnh (Custom Columns) Trên Google Ads",
+    title: "Hướng Dẫn Thực Chiến: Thiết Lập Cột Tùy Chỉnh Google Ads (Dành Cho Dự Án Không Can Thiệp Website)",
     date: "2026-11-23",
-    tags: ["google-ads", "custom-columns", "formulas", "micro-filtering", "cpa", "kinh-nghiem"],
-    summary: "Bản chất của Tạo cột tùy chỉnh trong Google Ads, giải mã giao diện thiết lập, và 7 công thức thực chiến (CPA vi mô theo hành vi, CVR mobile, tính lợi nhuận gộp, cảnh báo điều kiện IF).",
-    path: "kinh-nghiem/kn-008-khai-thac-tinh-nang-tao-cot-tuy-chinh-google-ads.md",
-    content: `# [KN-008] Khai Thác Tính Năng Tạo Cột Tùy Chỉnh (Custom Columns) Trên Google Ads\\n\\n### 1. Bản chất:\\nCho phép tự viết công thức toán (+, -, *, /), áp dụng hàm logic if(), đếm ngày report_days_count(), và quan trọng nhất là LỌC VI MÔ (Micro-filter) một số liệu theo Thiết bị, Hành động chuyển đổi cụ thể.\\n\\n### 2. Các công thức thực chiến đắt giá:\\n1. **CPA Cuộc Gọi riêng biệt:** \`Chi phí / Lượt chuyển đổi(Hành động: Cuộc gọi)\`\\n2. **Tỷ lệ chuyển đổi Mobile:** \`Lượt chuyển đổi(Mobile) / Lượt nhấp(Mobile)\`\\n3. **Chi phí trung bình ngày thực tế:** \`Chi phí / report_days_count()\`\\n4. **Lợi nhuận gộp ước tính:** \`(Lượt chuyển đổi * Lợi nhuận 1 đơn) - Chi phí\`\\n5. **Tổng tỷ lệ mất hiển thị:** \`Search Lost IS (budget) + Search Lost IS (rank)\`\\n6. **Gắn cờ cảnh báo:** \`if(Chi phí / Lượt chuyển đổi > 150000, "CẦN TỐI ƯU", "ỔN ĐỊNH")\`\\n\\n### 3. Quy chuẩn đặt tên & định dạng:\\n- Chọn đúng định dạng: Tiền tệ, Phần trăm %, Số hoặc Văn bản.\\n- Khi có chuyển đổi = 0, Google tự hiện gạch ngang '--', không gây lỗi bảng.`
+    tags: ["google-ads", "custom-columns", "formulas", "micro-filtering", "troubleshooting", "cpa", "cvr", "kinh-nghiem"],
+    summary: "Cẩm nang chuyên sâu đầy đủ về Cột tùy chỉnh (Custom Columns): bản chất kỹ thuật, bộ 5 cột thực chiến (CPA thực, CVR Mobile, Chi phí/ngày, Tổng mất hiển thị, Cảnh báo IF), hướng dẫn click-by-click và khắc phục lỗi phân đoạn Conversion action.",
+    path: "kinh-nghiem/kn-008-huong-dan-thiet-lap-cot-tuy-chinh-google-ads-thuc-chien.md",
+    content: `# [KN-008] Hướng Dẫn Thực Chiến Cột Tùy Chỉnh Google Ads\\n\\n### 1. Bản chất tính năng Custom Columns:\\n- Lập trình biểu thức số liệu nhẹ ngay trên báo cáo Google Ads.\\n- Lọc phân đoạn vi mô (Micro-filtering theo Device, Conversion Action/Source).\\n- Biểu thức logic \`if()\` tạo nhãn cảnh báo trực quan.\\n- Hàm thời gian động \`report_days_count()\` tránh lệch ngày.\\n\\n### 2. Bộ 5 cột thực chiến (Không can thiệp web):\\n1. **CPA Chuyển Đổi Thực (Tiền tệ):** \`Chi phí / Lượt chuyển đổi\` (Lọc phân đoạn nếu có nhiều loại chuyển đổi).\\n2. **CVR Mobile (%):** \`Lượt chuyển đổi(Mobile) / Lượt nhấp(Mobile)\`.\\n3. **Chi Phí / Ngày (Tiền tệ):** \`Chi phí / report_days_count()\`.\\n4. **Tổng Mất Hiển Thị (%):** \`Search Lost IS (budget) + Search Lost IS (rank)\`.\\n5. **Cảnh Báo CPA (Văn bản):** \`if(Chi phí/Lượt chuyển đổi > [Ngưỡng], "VƯỢT TRẦN", "AN TOÀN")\`.\\n\\n### 3. Lưu ý giao diện & lỗi thường gặp:\\n- Mục **Conversion action** nằm ở dưới cùng bên phải: gõ 'action' vào ô tìm kiếm kính lúp để tìm nhanh.\\n- Nếu tài khoản chỉ có 1 chuyển đổi chính duy nhất: Không cần lọc phân đoạn, công thức mặc định \`Chi phí / Lượt chuyển đổi\` đã chính xác 100%.`
   },
   {
     id: "KN-007",

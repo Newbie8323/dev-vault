@@ -8,7 +8,7 @@
 
 | Danh mục | Thư mục | Số lượng ghi chép | Mô tả |
 | :--- | :--- | :---: | :--- |
-| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 11 | Bài học dự án, mẹo tối ưu quy trình làm việc. |
+| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 7 | Bài học dự án, hướng dẫn chuyên đề, mẹo tối ưu quy trình. |
 | **Lỗi & Cách Xử Lý (Troubleshooting)**| [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/) | 0 | Nhật ký lỗi, nguyên nhân gốc rễ (Root cause), cách fix. |
 | **Tìm tòi & Học cái mới (R&D / TIL)** | [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/) | 0 | Thư viện, kỹ thuật mới, ý tưởng thử nghiệm hay. |
 
@@ -18,11 +18,7 @@
 
 | Mã | Tiêu đề | Chuyên mục | Tags | Ngày tạo |
 | :---: | :--- | :---: | :--- | :---: |
-| **KN-012** | [Khắc Phục Hiện Tượng: Tìm Mục Conversion Action Ở Đâu Trong Cột Tùy Chỉnh Google Ads](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-012-khac-phuc-khong-thay-conversion-action-trong-cot-tuy-chinh.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `troubleshooting`, `conversion-source`, `conversion-action` | 2026-11-23 |
-| **KN-011** | [Tùy Biến Cột Tùy Chỉnh Khi Đo Chuyển Đổi Không Phải Cuộc Gọi](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-011-tuy-bien-cot-tuy-chinh-khi-do-chuyen-doi-khong-phai-cuoc-goi.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `lead-form`, `purchase`, `crm`, `roas` | 2026-11-23 |
-| **KN-010** | [Hướng Dẫn Từng Bước Thiết Lập 5 Cột Tùy Chỉnh Trên Giao Diện Google Ads](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-010-huong-dan-thao-tac-tao-5-cot-tuy-chinh-google-ads.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `step-by-step`, `ui-guide`, `formulas` | 2026-11-23 |
-| **KN-009** | [Bộ Cột Tùy Chỉnh Chuyên Biệt Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-009-bang-cot-tuy-chinh-khi-ghi-nhan-chuyen-doi-khong-can-thiep-web.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `no-web-access`, `cpa`, `mobile-cvr`, `daily-burn` | 2026-11-23 |
-| **KN-008** | [Khai Thác Triệt Để Tính Năng Tạo Cột Tùy Chỉnh (Custom Columns) Trên Google Ads](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-008-khai-thac-tinh-nang-tao-cot-tuy-chinh-google-ads.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `formulas`, `micro-filtering`, `cpa` | 2026-11-23 |
+| **KN-008** | [Hướng Dẫn Thực Chiến: Thiết Lập Cột Tùy Chỉnh Google Ads (Dành Cho Dự Án Không Can Thiệp Website)](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-008-huong-dan-thiet-lap-cot-tuy-chinh-google-ads-thuc-chien.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `formulas`, `micro-filtering`, `troubleshooting`, `cpa`, `cvr` | 2026-11-23 |
 | **KN-007** | [Phân Biệt Các Cột Chuyển Đổi Trên Google Ads (Đặc Biệt: By Conv. Time)](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-007-phan-biet-cac-cot-chuyen-doi-by-conv-time-google-ads.md) | Kinh nghiệm | `google-ads`, `conversions`, `by-conv-time`, `all-conversions` | 2026-11-23 |
 | **KN-006** | [Thiết Lập Bảng Cột Google Ads Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-006-bang-cot-google-ads-khi-ghi-nhan-chuyen-doi-ngoai-vi.md) | Kinh nghiệm | `google-ads`, `offline-conversions`, `imported-conversions`, `cpa` | 2026-11-23 |
 | **KN-005** | [Bảng Cột Google Ads Khi Đo Chuyển Đổi Bằng Phần Mềm Thứ Ba](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-005-bang-cot-google-ads-khi-do-chuyen-doi-bang-phan-mem-ngoai.md) | Kinh nghiệm | `google-ads`, `custom-columns`, `3rd-party-tracker`, `cost-control` | 2026-11-23 |
@@ -34,10 +30,12 @@
 
 ## 🔍 Tra Cứu Nhanh Theo Chủ Đề (Topic Tag Cloud)
 
-*(Chưa có bài viết. Các bài viết mới sẽ tự động được gắn thẻ và liên kết tại đây)*
+- **Google Ads Reporting & Tối ưu:** `KN-002`, `KN-003`, `KN-004`, `KN-005`, `KN-006`, `KN-007`, `KN-008`
+- **Cột Tùy Chỉnh (Custom Columns):** `KN-008` (Cẩm nang toàn diện: bản chất, 5 cột thực chiến, click-by-click UI, xử lý lỗi lọc chuyển đổi).
+- **Phân Biệt Chỉ Số Chuyển Đổi:** `KN-007` (By Click Time vs By Conv. Time).
 
 ---
 
 ## 🚀 Hướng Dẫn Nhanh Cho AI / User
-- Mỗi khi trao đổi hoặc giải quyết xong một vấn đề, AI sẽ tự động phân loại và biên tập thành file `.md` chuẩn vào thư mục tương ứng.
-- Cập nhật liên kết vào `README.md` để dễ click tra cứu tức thì.
+- Mỗi chủ đề lớn được biên soạn thành cẩm nang hoàn chỉnh, liền mạch, tránh xé nhỏ lẻ tẻ.
+- Cập nhật liên kết vào `README.md` và `data.js` để dễ click tra cứu tức thì trên trình duyệt.
