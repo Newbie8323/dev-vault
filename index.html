@@ -125,48 +125,48 @@
       margin-bottom: 0.4rem;
     }
 
-    .doc-content strong {
-      color: #0F172A;
-      font-weight: 600;
+    .doc-content code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 0.15rem 0.4rem;
+      background: #F1F5F9;
+      color: #2563EB;
+      border-radius: 0.35rem;
+      border: 1px solid #E2E8F0;
     }
-    .dark .doc-content strong {
-      color: #F1F5F9;
+    .dark .doc-content code {
+      background: #111827;
+      color: #60A5FA;
+      border-color: #1F2937;
     }
 
     .doc-content pre {
-      background: #090D16;
-      color: #E2E8F0;
-      padding: 1.1rem 1.25rem;
-      border-radius: 0.75rem;
-      overflow-x: auto;
-      margin: 1.25rem 0;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 13px;
-      line-height: 1.6;
-      border: 1px solid #1E293B;
       position: relative;
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      background: #0F172A !important;
+      color: #E2E8F0 !important;
+      overflow-x: auto;
+      border: 1px solid #1E293B;
     }
-
-    .doc-content :not(pre) > code {
-      background: #F1F5F9;
-      color: #2563EB;
-      padding: 0.15rem 0.4rem;
-      border-radius: 0.35rem;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 13px;
-    }
-    .dark .doc-content :not(pre) > code {
-      background: #1E293B;
-      color: #93C5FD;
+    .doc-content pre code {
+      background: transparent !important;
+      color: inherit !important;
+      border: none !important;
+      padding: 0 !important;
+      font-size: 13.5px;
+      line-height: 1.6;
     }
 
     .doc-content blockquote {
+      margin: 1.5rem 0;
+      padding: 0.85rem 1.25rem;
       border-left: 3px solid #3B82F6;
-      padding: 0.6rem 1rem;
       background: #F8FAFC;
       border-radius: 0 0.5rem 0.5rem 0;
-      color: #64748B;
-      margin: 1.25rem 0;
+      font-size: 14px;
+      color: #475569;
     }
     .dark .doc-content blockquote {
       background: #0F172A;
@@ -218,8 +218,8 @@
   <!-- Minimal Zen Top Bar (48px) -->
   <header class="h-12 border-b border-slate-100 dark:border-slate-800/80 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md sticky top-0 z-40 px-4 flex items-center justify-between">
     <div class="flex items-center gap-3">
-      <!-- Toggle Sidebar -->
-      <button onclick="toggleSidebar()" title="Đóng / mở danh mục (Phím [)" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition-all">
+      <!-- Toggle Sidebar (Chỉ có tác dụng ở chế độ Cẩm nang) -->
+      <button id="sidebarToggleBtn" onclick="toggleSidebar()" title="Đóng / mở danh mục (Phím [)" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition-all">
         <i class="fa-solid fa-bars text-xs"></i>
       </button>
 
@@ -228,12 +228,24 @@
         <span class="font-heading font-bold text-sm tracking-tight text-slate-900 dark:text-white">Cẩm Nang Làm Việc</span>
         <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 hidden sm:inline">/ handbook</span>
       </div>
+
+      <!-- Main Navigation Tabs -->
+      <div class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-lg ml-2 sm:ml-4 text-xs font-medium">
+        <button onclick="switchView('handbook')" id="nav-handbook" class="px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5">
+          <i class="fa-solid fa-book-bookmark text-[11px]"></i>
+          <span>Cẩm nang</span>
+        </button>
+        <button onclick="switchView('youtube')" id="nav-youtube" class="px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
+          <i class="fa-brands fa-youtube text-red-500 text-xs"></i>
+          <span>Học qua YouTube</span>
+        </button>
+      </div>
     </div>
 
     <!-- Quick Actions -->
     <div class="flex items-center gap-1.5">
       <!-- Quick Search Trigger Hint -->
-      <div class="hidden md:flex items-center gap-1 text-[11px] font-mono text-slate-400 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/60 mr-2">
+      <div id="quickSearchHint" class="hidden md:flex items-center gap-1 text-[11px] font-mono text-slate-400 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/60 mr-2">
         <span>Gõ</span> <kbd class="px-1 bg-white dark:bg-slate-700 rounded shadow-xs">/</kbd> <span>để tìm</span>
       </div>
 
@@ -243,6 +255,12 @@
         <span class="hidden sm:inline">Mục lục</span>
       </button>
 
+      <!-- Gemini API Key Config Button -->
+      <button onclick="openApiKeyModal()" title="Cài đặt Gemini API Key" class="h-8 px-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5 text-xs font-mono transition-all">
+        <i class="fa-solid fa-key text-[11px] text-amber-500"></i>
+        <span class="hidden lg:inline text-[11px]" id="apiKeyStatus">API Key</span>
+      </button>
+
       <!-- Theme Switcher -->
       <button onclick="toggleTheme()" title="Sáng / Tối" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition-all">
         <i id="themeIcon" class="fa-regular fa-sun text-xs"></i>
@@ -250,8 +268,8 @@
     </div>
   </header>
 
-  <!-- Workspace -->
-  <div class="flex-1 flex overflow-hidden w-full relative">
+  <!-- ==================== VIEW 1: CẨM NANG LÀM VIỆC ==================== -->
+  <div id="view-handbook" class="flex-1 flex overflow-hidden w-full relative">
     
     <!-- Left Sidebar: Compact Line-by-Line List -->
     <aside id="sidebar" class="w-[280px] shrink-0 border-r border-slate-100 dark:border-slate-800/80 bg-[#FAFAFA] dark:bg-[#0B0F19] flex flex-col h-[calc(100vh-48px)] z-20 transition-all duration-200">
@@ -329,6 +347,167 @@
     </main>
   </div>
 
+  <!-- ==================== VIEW 2: YOUTUBE LEARNING HUB ==================== -->
+  <div id="view-youtube" class="flex-1 hidden flex flex-col md:flex-row overflow-hidden w-full h-[calc(100vh-48px)] bg-slate-50 dark:bg-[#090D16]">
+    
+    <!-- Left Column: Video & Transcript (50% - 55%) -->
+    <div class="w-full md:w-7/12 border-r border-slate-200 dark:border-slate-800/80 flex flex-col h-full bg-white dark:bg-[#0B0F19]">
+      
+      <!-- YouTube Input Header -->
+      <div class="p-3 border-b border-slate-100 dark:border-slate-800/80 flex items-center gap-2">
+        <div class="relative flex-1">
+          <i class="fa-brands fa-youtube absolute left-3 top-1/2 -translate-y-1/2 text-red-500 text-sm"></i>
+          <input 
+            type="text" 
+            id="ytUrlInput" 
+            placeholder="Dán link video YouTube (hoặc video ID)..." 
+            class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 focus:border-blue-500 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none font-mono"
+            onkeydown="if(event.key==='Enter') loadYouTubeVideo()"
+          />
+        </div>
+        <button onclick="loadYouTubeVideo()" id="ytLoadBtn" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all shadow-xs">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+          <span>Nạp video</span>
+        </button>
+      </div>
+
+      <!-- Embedded Player Area -->
+      <div class="bg-black shrink-0 relative aspect-video w-full max-h-[320px] flex items-center justify-center">
+        <div id="ytPlayerPlaceholder" class="text-center p-6 text-slate-500">
+          <i class="fa-brands fa-youtube text-4xl text-slate-600 mb-2"></i>
+          <p class="text-xs">Chưa có video nào. Nhập link YouTube ở trên để bắt đầu học.</p>
+        </div>
+        <div id="ytPlayerContainer" class="w-full h-full hidden">
+          <!-- iframe injected here -->
+        </div>
+      </div>
+
+      <!-- Video Info & Meta -->
+      <div id="ytMetaBar" class="p-3 border-b border-slate-100 dark:border-slate-800/80 hidden">
+        <h3 id="ytVideoTitle" class="font-heading font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate"></h3>
+        <p id="ytVideoAuthor" class="text-[11px] text-slate-400 font-mono mt-0.5"></p>
+      </div>
+
+      <!-- Transcript Container with Timestamps -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <div class="px-3 py-2 bg-slate-50 dark:bg-[#0D1322] border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-align-left text-blue-500 text-[11px]"></i>
+            <span>Phụ đề & Lời thoại</span>
+            <span id="transcriptCount" class="text-[10px] font-mono text-slate-400"></span>
+          </span>
+          <button onclick="copyTranscript()" title="Sao chép toàn bộ lời thoại" class="text-[11px] text-slate-400 hover:text-blue-500 flex items-center gap-1">
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div id="ytTranscriptList" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-xs">
+          <div class="text-center py-10 text-slate-400 text-xs">
+            Dán link YouTube để trích xuất toàn bộ lời thoại có mốc thời gian.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: AI Assistant & Knowledge Extraction (45% - 50%) -->
+    <div class="w-full md:w-5/12 flex flex-col h-full bg-white dark:bg-[#090D16]">
+      
+      <!-- Right Header -->
+      <div class="p-3 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-xs"></i>
+          <span class="font-heading font-bold text-xs text-slate-900 dark:text-white">Trợ Lý Phân Tích & Đúc Kết</span>
+        </div>
+        <!-- Button Save to Handbook -->
+        <button onclick="saveLessonToHandbook()" id="saveLessonBtn" class="hidden px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-medium flex items-center gap-1 transition-all">
+          <i class="fa-solid fa-file-circle-check text-[11px]"></i>
+          <span>Lưu vào Cẩm Nang</span>
+        </button>
+      </div>
+
+      <!-- Quick Action Chips (Lệnh học nhanh) -->
+      <div class="p-2 border-b border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1 bg-slate-50/50 dark:bg-slate-900/30 text-[11px]">
+        <button onclick="quickPrompt('core_lessons')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
+          🎯 Rút 5 bài học cốt lõi
+        </button>
+        <button onclick="quickPrompt('action_table')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
+          📊 Bảng công thức & Checklist
+        </button>
+        <button onclick="quickPrompt('critical_analysis')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
+          ⚠️ Lỗi sai & Cảnh báo
+        </button>
+      </div>
+
+      <!-- AI Chat / Notes Display -->
+      <div id="aiChatArea" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs doc-content">
+        <div id="aiWelcomeCard" class="p-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center">
+          <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-500 mx-auto flex items-center justify-center mb-2">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h4 class="font-heading font-semibold text-xs text-slate-800 dark:text-slate-200 mb-1">Học nhanh từ Video</h4>
+          <p class="text-slate-400 text-[11px] leading-relaxed max-w-xs mx-auto">
+            Nhập link YouTube để AI tự động đọc lời thoại, rút ra các bài học quan trọng nhất và giải đáp thắc mắc của bạn theo mốc thời gian.
+          </p>
+        </div>
+      </div>
+
+      <!-- AI Prompt Input Bar -->
+      <div class="p-3 border-t border-slate-100 dark:border-slate-800/80 bg-white dark:bg-[#0B0F19]">
+        <div class="flex items-center gap-2">
+          <textarea 
+            id="aiUserInput" 
+            rows="1" 
+            placeholder="Hỏi về nội dung video hoặc yêu cầu tóm tắt..." 
+            class="flex-1 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 focus:border-blue-500 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none resize-none font-body"
+            onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendAiQuestion(); }"
+          ></textarea>
+          <button onclick="sendAiQuestion()" id="aiSendBtn" class="w-8 h-8 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center transition-all shrink-0">
+            <i class="fa-solid fa-arrow-up text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- API KEY MODAL -->
+  <div id="apiKeyModal" class="fixed inset-0 bg-black/40 dark:bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 rounded-xl p-6 max-w-md w-full shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-key text-amber-500 text-sm"></i>
+          <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Cấu hình Gemini API Key</h3>
+        </div>
+        <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
+        API Key được lưu trực tiếp trên trình duyệt của bạn (Local Storage) để gọi mô hình Gemini 1.5 Flash/Pro xử lý phụ đề video. Hoàn toàn bảo mật và miễn phí.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-mono text-slate-400 mb-1">GEMINI API KEY:</label>
+          <input 
+            type="password" 
+            id="apiKeyInput" 
+            placeholder="AIzaSy..." 
+            class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
+          />
+        </div>
+        <div class="text-[11px] text-slate-400">
+          Chưa có Key? <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-500 underline">Lấy key miễn phí tại Google AI Studio &rarr;</a>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeApiKeyModal()" class="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">Đóng</button>
+          <button onclick="saveApiKey()" class="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg">Lưu cài đặt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Data Script -->
   <script src="data.js"></script>
 
@@ -337,6 +516,43 @@
     let selectedId = null;
     let isSidebarOpen = true;
     let isTOCOpen = false;
+    let currentView = 'handbook';
+
+    // Video State
+    let currentVideoData = null;
+    let currentAiSummary = '';
+
+    // Switch between Handbook and YouTube View
+    function switchView(viewName) {
+      currentView = viewName;
+      const handbookView = document.getElementById('view-handbook');
+      const youtubeView = document.getElementById('view-youtube');
+      const navHandbook = document.getElementById('nav-handbook');
+      const navYoutube = document.getElementById('nav-youtube');
+      const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+      const tocBtn = document.getElementById('tocBtn');
+      const quickSearchHint = document.getElementById('quickSearchHint');
+
+      if (viewName === 'handbook') {
+        handbookView.classList.remove('hidden');
+        youtubeView.classList.add('hidden');
+        sidebarToggleBtn.classList.remove('hidden');
+        tocBtn.classList.remove('hidden');
+        quickSearchHint.classList.remove('hidden');
+
+        navHandbook.className = "px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5";
+        navYoutube.className = "px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5";
+      } else {
+        handbookView.classList.add('hidden');
+        youtubeView.classList.remove('hidden');
+        sidebarToggleBtn.classList.add('hidden');
+        tocBtn.classList.add('hidden');
+        quickSearchHint.classList.add('hidden');
+
+        navYoutube.className = "px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5";
+        navHandbook.className = "px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5";
+      }
+    }
 
     // Toggle Sidebar
     function toggleSidebar() {
@@ -369,33 +585,64 @@
         (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
       if (isDark) {
         document.documentElement.classList.add('dark');
-        document.getElementById('themeIcon').className = 'fa-regular fa-sun text-xs';
+        document.getElementById('themeIcon').className = 'fa-regular fa-sun text-xs text-amber-400';
       } else {
         document.documentElement.classList.remove('dark');
-        document.getElementById('themeIcon').className = 'fa-regular fa-moon text-xs';
+        document.getElementById('themeIcon').className = 'fa-regular fa-moon text-xs text-slate-500';
       }
+      checkApiKeyStatus();
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      document.getElementById('themeIcon').className = isDark ? 'fa-regular fa-sun text-xs' : 'fa-regular fa-moon text-xs';
+      document.getElementById('themeIcon').className = isDark 
+        ? 'fa-regular fa-sun text-xs text-amber-400' 
+        : 'fa-regular fa-moon text-xs text-slate-500';
     }
 
-    // Filter by category
-    function setFilter(filter) {
-      currentFilter = filter;
-      ['all', 'kinh-nghiem', 'sua-loi', 'hoc-hoi'].forEach(tab => {
-        const btn = document.getElementById(`tab-${tab}`);
-        if (tab === filter) {
-          btn.className = 'flex-1 py-1 text-[11px] font-medium rounded text-center transition-all bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-xs border border-slate-200/80 dark:border-slate-700/60';
+    // API Key Modal Management
+    function openApiKeyModal() {
+      document.getElementById('apiKeyModal').classList.remove('hidden');
+      document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_api_key') || '';
+    }
+    function closeApiKeyModal() {
+      document.getElementById('apiKeyModal').classList.add('hidden');
+    }
+    function saveApiKey() {
+      const val = document.getElementById('apiKeyInput').value.trim();
+      if (val) {
+        localStorage.setItem('gemini_api_key', val);
+      } else {
+        localStorage.removeItem('gemini_api_key');
+      }
+      checkApiKeyStatus();
+      closeApiKeyModal();
+    }
+    function checkApiKeyStatus() {
+      const key = localStorage.getItem('gemini_api_key');
+      const badge = document.getElementById('apiKeyStatus');
+      if (badge) {
+        badge.innerText = key ? 'API Key ✓' : 'Cài API Key';
+        badge.className = key ? 'hidden lg:inline text-[11px] text-emerald-400' : 'hidden lg:inline text-[11px] text-amber-400';
+      }
+    }
+
+    // Set Filter
+    function setFilter(cat) {
+      currentFilter = cat;
+      ['all', 'kinh-nghiem', 'sua-loi', 'hoc-hoi'].forEach(c => {
+        const btn = document.getElementById('tab-' + c);
+        if (c === cat) {
+          btn.className = "flex-1 py-1 text-[11px] font-medium rounded text-center transition-all bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-xs border border-slate-200/80 dark:border-slate-700/60";
         } else {
-          btn.className = 'flex-1 py-1 text-[11px] font-medium rounded text-center transition-all text-slate-500 hover:text-slate-900 dark:hover:text-white';
+          btn.className = "flex-1 py-1 text-[11px] font-medium rounded text-center transition-all text-slate-500 hover:text-slate-900 dark:hover:text-white";
         }
       });
       renderList();
     }
 
+    // Clear Search
     function clearSearch() {
       const input = document.getElementById('searchInput');
       input.value = '';
@@ -406,97 +653,83 @@
 
     // Render Compact Article List
     function renderList() {
-      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
       const clearBtn = document.getElementById('clearBtn');
-      if (query) {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
+      if (clearBtn) {
+        if (query) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
       }
 
       const listContainer = document.getElementById('articleList');
-      const articles = (window.ARTICLES_DATABASE || []);
-
-      const filtered = articles.filter(item => {
-        const matchFilter = (currentFilter === 'all') || (item.category === currentFilter);
+      const articles = (window.ARTICLES_DATABASE || []).filter(item => {
+        const matchCat = currentFilter === 'all' || item.category === currentFilter;
         const matchQuery = !query || 
-          item.title.toLowerCase().includes(query) || 
-          item.id.toLowerCase().includes(query) ||
-          (item.tags && item.tags.some(t => t.toLowerCase().includes(query))) ||
+          (item.id && item.id.toLowerCase().includes(query)) ||
+          (item.title && item.title.toLowerCase().includes(query)) ||
           (item.summary && item.summary.toLowerCase().includes(query));
-        return matchFilter && matchQuery;
+        return matchCat && matchQuery;
       });
 
-      if (filtered.length === 0) {
+      if (articles.length === 0) {
         listContainer.innerHTML = `
-          <div class="text-center py-10 text-slate-400 dark:text-slate-600">
-            <p class="text-xs">Không có kết quả</p>
+          <div class="py-12 text-center text-xs text-slate-400">
+            Không tìm thấy tài liệu phù hợp.
           </div>
         `;
         return;
       }
 
-      listContainer.innerHTML = filtered.map(item => {
+      listContainer.innerHTML = articles.map(item => {
         const isSelected = item.id === selectedId;
-        const rowClass = isSelected
-          ? 'bg-blue-50/80 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-medium'
-          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white';
-
+        const catBadgeClass = item.category === 'kinh-nghiem'
+          ? 'text-blue-500 dark:text-blue-400'
+          : (item.category === 'sua-loi' ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-500 dark:text-emerald-400');
+        
         return `
-          <div onclick="selectArticle('${item.id}')" class="px-2.5 py-2 rounded-lg cursor-pointer transition-colors flex items-center justify-between gap-2 text-xs ${rowClass}">
-            <div class="flex items-center gap-2 truncate">
-              <span class="font-mono text-[10px] opacity-75 shrink-0">${item.id}</span>
-              <span class="truncate">${item.title}</span>
-            </div>
-            ${item.category === 'sua-loi' ? '<span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>' : ''}
-          </div>
+          <button 
+            onclick="selectArticle('${item.id}')"
+            class="w-full text-left px-2.5 py-1.5 rounded-md flex items-baseline gap-2 transition-colors ${
+              isSelected 
+                ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 font-medium' 
+                : 'hover:bg-slate-200/50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300'
+            }"
+          >
+            <span class="text-[11px] font-mono shrink-0 font-bold ${catBadgeClass}">${item.id}</span>
+            <span class="text-xs truncate flex-1 leading-snug">${item.title}</span>
+          </button>
         `;
       }).join('');
     }
 
-    // Generate Table of Contents
-    function generateTOC(container) {
-      const headings = container.querySelectorAll('h2, h3');
+    // Generate Outline Table of Contents
+    function generateTOC(contentElem) {
+      const headings = contentElem.querySelectorAll('h2, h3');
       const tocNav = document.getElementById('tocNav');
-      if (!headings.length) {
-        tocNav.innerHTML = '<span class="text-slate-400 text-xs italic">Không có tiêu đề con</span>';
+      if (headings.length === 0) {
+        tocNav.innerHTML = '<p class="text-slate-400 italic">Bài viết không có các mục con.</p>';
         return;
       }
 
       let tocHtml = '';
-      headings.forEach((heading, index) => {
+      headings.forEach((h, index) => {
         const id = 'heading-' + index;
-        heading.id = id;
-        const isH3 = heading.tagName.toLowerCase() === 'h3';
-        const indentClass = isH3 ? 'pl-4 text-slate-400 dark:text-slate-500' : 'font-medium text-slate-700 dark:text-slate-300';
-        
+        h.id = id;
+        const isH3 = h.tagName.toLowerCase() === 'h3';
         tocHtml += `
-          <a href="#${id}" onclick="smoothScroll(event, '${id}')" class="block py-1.5 hover:text-blue-500 transition-colors truncate ${indentClass}">
-            ${heading.innerText.replace(/^[0-9.]+\s*/, '')}
+          <a href="#${id}" onclick="toggleTOC()" class="block py-1 text-slate-600 dark:text-slate-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors ${isH3 ? 'pl-4 text-[11px]' : 'font-medium text-xs'}">
+            ${h.innerText}
           </a>
         `;
       });
       tocNav.innerHTML = tocHtml;
     }
 
-    function smoothScroll(e, id) {
-      e.preventDefault();
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Tự động đóng TOC trên mobile
-        if (window.innerWidth < 768 && isTOCOpen) {
-          toggleTOC();
-        }
-      }
-    }
-
-    // Add Copy Button to Pre blocks
-    function addCopyButtons(container) {
-      const pres = container.querySelectorAll('pre');
-      pres.forEach(pre => {
+    // Add Copy Code Buttons
+    function addCopyButtons(contentElem) {
+      contentElem.querySelectorAll('pre').forEach(pre => {
+        if (pre.querySelector('.copy-btn')) return;
         const btn = document.createElement('button');
-        btn.className = 'absolute top-2 right-2 px-2 py-0.5 text-[10px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700/80 transition-all opacity-0 hover:opacity-100 group-hover:opacity-100';
+        btn.className = 'copy-btn absolute top-2 right-2 px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition-all opacity-0 group-hover:opacity-100';
         btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>Copy';
         pre.classList.add('group');
         btn.onclick = () => {
@@ -583,17 +816,303 @@
       document.getElementById('previewContainer').scrollTop = 0;
     }
 
+    // ==================== YOUTUBE LEARNING FUNCTIONS ====================
+
+    // Load Video & Transcript
+    async function loadYouTubeVideo() {
+      const input = document.getElementById('ytUrlInput');
+      const btn = document.getElementById('ytLoadBtn');
+      const val = input.value.trim();
+      if (!val) return;
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang nạp...</span>';
+
+      try {
+        const res = await fetch('/api/youtube/transcript', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: val })
+        });
+        const data = await res.json();
+
+        if (data.error) {
+          alert('Không thể tải video: ' + data.error);
+          return;
+        }
+
+        currentVideoData = data;
+
+        // Render Embed Player
+        const container = document.getElementById('ytPlayerContainer');
+        const placeholder = document.getElementById('ytPlayerPlaceholder');
+        container.innerHTML = `<iframe id="ytIframe" class="w-full h-full" src="https://www.youtube.com/embed/${data.videoId}?enablejsapi=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        placeholder.classList.add('hidden');
+        container.classList.remove('hidden');
+
+        // Meta Bar
+        document.getElementById('ytMetaBar').classList.remove('hidden');
+        document.getElementById('ytVideoTitle').innerText = data.title;
+        document.getElementById('ytVideoAuthor').innerText = data.author;
+
+        // Render Transcript List
+        const list = document.getElementById('ytTranscriptList');
+        document.getElementById('transcriptCount').innerText = `(${data.items.length} đoạn)`;
+
+        if (!data.items || data.items.length === 0) {
+          list.innerHTML = `<div class="p-4 text-center text-amber-500 text-xs">Video này không có phụ đề công khai. Bạn vẫn có thể xem video và ghi chú trực tiếp ở cột bên phải.</div>`;
+        } else {
+          list.innerHTML = data.items.map((item, idx) => {
+            const timeStr = formatSeconds(item.offset);
+            return `
+              <div onclick="seekTo(${item.offset})" class="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/70 cursor-pointer flex items-baseline gap-2 group transition-colors">
+                <span class="text-[10px] font-mono text-blue-500 shrink-0 font-medium group-hover:underline">${timeStr}</span>
+                <span class="text-slate-700 dark:text-slate-300 text-xs leading-relaxed">${item.text}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Auto trigger initial summary if transcript exists
+        if (data.items.length > 0) {
+          quickPrompt('core_lessons');
+        }
+
+      } catch (err) {
+        alert('Lỗi kết nối máy chủ: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i><span>Nạp video</span>';
+      }
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function seekTo(sec) {
+      const iframe = document.getElementById('ytIframe');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(JSON.stringify({
+          event: 'command',
+          func: 'seekTo',
+          args: [sec, true]
+        }), '*');
+      }
+    }
+
+    function copyTranscript() {
+      if (!currentVideoData || !currentVideoData.items) return;
+      const fullText = currentVideoData.items.map(t => `[${formatSeconds(t.offset)}] ${t.text}`).join('\n');
+      navigator.clipboard.writeText(fullText).then(() => {
+        alert('Đã sao chép toàn bộ lời thoại vào Clipboard!');
+      });
+    }
+
+    // Call Gemini API directly from browser
+    async function callGemini(promptText) {
+      const key = localStorage.getItem('gemini_api_key');
+      if (!key) {
+        openApiKeyModal();
+        throw new Error('Vui lòng nhập Gemini API Key để kích hoạt trợ lý AI.');
+      }
+
+      // Build context from transcript
+      let transcriptContext = '';
+      if (currentVideoData && currentVideoData.items && currentVideoData.items.length > 0) {
+        transcriptContext = currentVideoData.items.slice(0, 400).map(i => `[${formatSeconds(i.offset)}] ${i.text}`).join(' ');
+      }
+
+      const systemInstruction = `Bạn là Trợ lý phân tích kỹ thuật và cẩm nang thực chiến (Engineering Knowledge Specialist).
+Nhiệm vụ: Trích xuất tri thức, phân tích bài học từ video YouTube cho người dùng ghi chép vào cẩm nang công việc.
+Nguyên tắc viết theo Humanizer (Anti-AI Slop):
+- Không dùng từ hoa mỹ, giật gân, đao to búa lớn.
+- Trình bày trực diện: Bảng biểu, checklist, công thức, mốc thời gian (timestamp).
+- Lọc bỏ lời chào hỏi, dạo đầu của video, vào thẳng bài học cốt lõi.`;
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`;
+      
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              role: 'user',
+              parts: [{
+                text: `${systemInstruction}\n\nTHÔNG TIN VIDEO:\nTiêu đề: ${currentVideoData ? currentVideoData.title : 'Chưa rõ'}\n\nLỜI THOẠI TRÍCH XUẤT (TRANSCRIPT):\n${transcriptContext || 'Không có transcript'}\n\nYÊU CẦU CỦA NGƯỜI DÙNG:\n${promptText}`
+              }]
+            }
+          ]
+        })
+      });
+
+      const resData = await res.json();
+      if (resData.error) {
+        throw new Error(resData.error.message || 'Lỗi gọi Gemini API');
+      }
+
+      const text = resData.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Không nhận được câu trả lời từ AI.');
+      return text;
+    }
+
+    // Quick Prompts
+    function quickPrompt(type) {
+      if (!currentVideoData) {
+        alert('Vui lòng nạp video YouTube trước.');
+        return;
+      }
+      let p = '';
+      if (type === 'core_lessons') {
+        p = 'Rút ra 3-5 bài học cốt lõi nhất từ video này. Kèm mốc thời gian (timestamp) cụ thể và bảng tóm tắt ngắn gọn.';
+      } else if (type === 'action_table') {
+        p = 'Trích xuất toàn bộ công thức, thông số kỹ thuật, quy trình từng bước hoặc checklist hành động thực tế có trong video.';
+      } else if (type === 'critical_analysis') {
+        p = 'Chỉ ra các sai lầm thường gặp, cạm bẫy hoặc lưu ý quan trọng mà người làm thực tế cần tránh được nhắc đến.';
+      }
+      runAiQuery(p);
+    }
+
+    async function sendAiQuestion() {
+      const input = document.getElementById('aiUserInput');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      await runAiQuery(q);
+    }
+
+    async function runAiQuery(promptText) {
+      const chatArea = document.getElementById('aiChatArea');
+      const sendBtn = document.getElementById('aiSendBtn');
+      const saveBtn = document.getElementById('saveLessonBtn');
+
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i>';
+
+      // Append User message
+      const userBox = document.createElement('div');
+      userBox.className = 'p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 border border-blue-200/50 dark:border-blue-900/50 text-xs';
+      userBox.innerHTML = `<strong>Yêu cầu:</strong> ${promptText}`;
+      chatArea.appendChild(userBox);
+
+      // Append AI Loading box
+      const aiBox = document.createElement('div');
+      aiBox.className = 'p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs leading-relaxed';
+      aiBox.innerHTML = '<span class="text-slate-400 font-mono"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Đang suy nghĩ và phân tích...</span>';
+      chatArea.appendChild(aiBox);
+      chatArea.scrollTop = chatArea.scrollHeight;
+
+      try {
+        const answer = await callGemini(promptText);
+        currentAiSummary = answer;
+        aiBox.innerHTML = marked.parse(answer);
+        addCopyButtons(aiBox);
+
+        // Hiển thị nút Lưu vào Cẩm Nang
+        saveBtn.classList.remove('hidden');
+
+      } catch (err) {
+        aiBox.innerHTML = `<span class="text-rose-500 font-mono"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${err.message}</span>`;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = '<i class="fa-solid fa-arrow-up text-xs"></i>';
+        chatArea.scrollTop = chatArea.scrollHeight;
+      }
+    }
+
+    // Save Lesson directly to hoc-hoi/ folder
+    async function saveLessonToHandbook() {
+      if (!currentAiSummary) {
+        alert('Chưa có nội dung đúc kết từ AI.');
+        return;
+      }
+
+      const defaultTitle = currentVideoData ? currentVideoData.title.slice(0, 40) : 'Bai hoc video';
+      const userTitle = prompt('Nhập tiêu đề ngắn cho bài học (dùng cho tên file):', defaultTitle);
+      if (!userTitle) return;
+
+      const slug = userTitle.toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+
+      // Tự động tìm mã HH tiếp theo
+      const articles = (window.ARTICLES_DATABASE || []);
+      const hhArticles = articles.filter(a => a.id && a.id.startsWith('HH-'));
+      let nextNum = 1;
+      if (hhArticles.length > 0) {
+        const nums = hhArticles.map(a => parseInt(a.id.replace('HH-', ''), 10)).filter(n => !isNaN(n));
+        if (nums.length > 0) nextNum = Math.max(...nums) + 1;
+      }
+      const nextId = `HH-${nextNum.toString().padStart(3, '0')}`;
+      const filename = `${nextId.toLowerCase()}-${slug}.md`;
+
+      const today = new Date().toISOString().split('T')[0];
+      const markdownPayload = `---
+title: "${userTitle}"
+id: "${nextId}"
+category: "hoc-hoi"
+date: "${today}"
+source: "${currentVideoData ? `https://www.youtube.com/watch?v=${currentVideoData.videoId}` : ''}"
+---
+
+# [${nextId}] ${userTitle}
+
+> **Mã:** ${nextId} | **Ngày ghi nhận:** ${today} | **Nguồn:** [YouTube - ${currentVideoData ? currentVideoData.title : ''}](${currentVideoData ? `https://www.youtube.com/watch?v=${currentVideoData.videoId}` : '#'})
+
+---
+
+## 1. Bản Chất & Mục Tiêu Bài Học
+Ghi nhận và đúc kết từ video phân tích: **${currentVideoData ? currentVideoData.title : ''}** (${currentVideoData ? currentVideoData.author : ''}).
+
+---
+
+## 2. Đúc Kết Cốt Lõi (AI Synthesis)
+
+${currentAiSummary}
+
+---
+
+## 3. Checklist Ứng Dụng Thực Tế
+- [ ] Thử nghiệm quy trình trên dự án thực tế.
+- [ ] Kiểm chứng số liệu / công thức.
+`;
+
+      try {
+        const res = await fetch('/api/save-lesson', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename, content: markdownPayload })
+        });
+        const resData = await res.json();
+        if (resData.success) {
+          alert(`Đã lưu thành công bài học [${nextId}] vào cẩm nang!\nFile: hoc-hoi/${filename}`);
+          // Reload page to reflect new data
+          window.location.reload();
+        } else {
+          alert('Lỗi lưu bài học: ' + (resData.error || 'Không xác định'));
+        }
+      } catch (e) {
+        alert('Lỗi máy chủ khi lưu: ' + e.message);
+      }
+    }
+
     // Keyboard Shortcuts (/)
     window.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         e.preventDefault();
+        if (currentView !== 'handbook') switchView('handbook');
         const searchInput = document.getElementById('searchInput');
         if (!isSidebarOpen) toggleSidebar();
         searchInput.focus();
         searchInput.select();
-      } else if (e.key === '[' && document.activeElement.tagName !== 'INPUT') {
+      } else if (e.key === '[' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         e.preventDefault();
-        toggleSidebar();
+        if (currentView === 'handbook') toggleSidebar();
       }
     });
 

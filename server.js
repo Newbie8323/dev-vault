@@ -1,12 +1,14 @@
 /**
- * ZERO-DEPENDENCY LOCAL SERVER
- * Tự động chạy live server ở cổng 3000 và mở trình duyệt
+ * LOCAL SERVER & YOUTUBE LEARNING HUB API
+ * Tự động chạy live server ở cổng 3000 và phục vụ API bóc tách video
  * Chạy: node server.js
  */
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
+const { YoutubeTranscript } = require('youtube-transcript');
 
 const PORT = 3000;
 const ROOT = __dirname;
@@ -22,11 +24,136 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml'
 };
 
-const server = http.createServer((req, res) => {
-  let reqPath = decodeURI(req.url.split('?')[0]);
-  if (reqPath === '/') reqPath = '/index.html';
+// Trích xuất video ID từ nhiều định dạng URL YouTube
+function extractVideoId(urlOrId) {
+  if (!urlOrId) return null;
+  const str = urlOrId.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+  const match = str.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+  return match ? match[1] : null;
+}
 
-  const filePath = path.join(ROOT, reqPath);
+// Lấy thông tin tiêu đề qua oEmbed API chính thức của YouTube (nhẹ, nhanh, không cần API Key)
+function fetchVideoMeta(videoId) {
+  return new Promise((resolve) => {
+    const oembedUrl = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`;
+    https.get(oembedUrl, (res) => {
+      let data = '';
+      res.on('data', chunk => data += chunk);
+      res.on('end', () => {
+        try {
+          const json = JSON.parse(data);
+          resolve({
+            title: json.title || 'YouTube Video',
+            author: json.author_name || 'YouTube Channel',
+            thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+          });
+        } catch {
+          resolve({
+            title: `YouTube Video (${videoId})`,
+            author: 'YouTube',
+            thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+          });
+        }
+      });
+    }).on('error', () => {
+      resolve({
+        title: `YouTube Video (${videoId})`,
+        author: 'YouTube',
+        thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+      });
+    });
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
+  const reqPath = decodeURI(parsedUrl.pathname);
+
+  // API 1: Bóc tách transcript và metadata từ link YouTube
+  if (reqPath === '/api/youtube/transcript' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', async () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const videoId = extractVideoId(payload.url || payload.videoId);
+        if (!videoId) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Đường link YouTube không hợp lệ.' }));
+        }
+
+        const [meta, transcripts] = await Promise.all([
+          fetchVideoMeta(videoId),
+          YoutubeTranscript.fetchTranscript(videoId).catch(err => {
+            console.warn(`[WARN] Không thể lấy transcript cho ${videoId}:`, err.message);
+            return [];
+          })
+        ]);
+
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({
+          videoId,
+          title: meta.title,
+          author: meta.author,
+          thumbnail: meta.thumbnail,
+          items: transcripts.map(t => ({
+            text: t.text,
+            offset: Math.round(t.offset / 1000), // chuyển sang giây
+            duration: Math.round(t.duration / 1000)
+          }))
+        }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Lỗi máy chủ: ' + err.message }));
+      }
+    });
+    return;
+  }
+
+  // API 2: Lưu bài học đúc kết trực tiếp vào hoc-hoi/ và chạy build-data.js
+  if (reqPath === '/api/save-lesson' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const { filename, content } = payload;
+        if (!filename || !content) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Thiếu tên file hoặc nội dung bài học.' }));
+        }
+
+        // Đảm bảo tên file an toàn trong thư mục hoc-hoi/
+        const safeName = path.basename(filename).replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
+        const finalPath = path.join(ROOT, 'hoc-hoi', safeName.endsWith('.md') ? safeName : `${safeName}.md`);
+
+        fs.writeFileSync(finalPath, content, 'utf8');
+
+        // Chạy build-data.js đồng bộ lại database
+        exec('node build-data.js', { cwd: ROOT }, (buildErr) => {
+          if (buildErr) {
+            console.error('[ERROR] Lỗi khi chạy build-data.js:', buildErr);
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            success: true,
+            filePath: path.relative(ROOT, finalPath)
+          }));
+        });
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Lỗi lưu bài học: ' + err.message }));
+      }
+    });
+    return;
+  }
+
+  // Phục vụ file tĩnh (HTML, CSS, JS, Markdown)
+  let staticPath = reqPath;
+  if (staticPath === '/') staticPath = '/index.html';
+
+  const filePath = path.join(ROOT, staticPath);
   const ext = path.extname(filePath).toLowerCase();
 
   fs.readFile(filePath, (err, data) => {
@@ -45,9 +172,6 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   const url = `http://localhost:${PORT}/`;
-  console.log(`\n🚀 CẨM NANG LÀM VIỆC ĐANG CHẠY TẠI: ${url}`);
+  console.log(`\n🚀 CẨM NANG LÀM VIỆC & YOUTUBE HUB ĐANG CHẠY TẠI: ${url}`);
   console.log(`💡 Mẹo: Nhấn Ctrl + C để dừng server.\n`);
-  
-  // Tự động mở trình duyệt mặc định trên Windows
-  exec(`start ${url}`);
 });
