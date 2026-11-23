@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-009",
+    category: "kinh-nghiem",
+    title: "Bộ Cột Tùy Chỉnh Chuyên Biệt Khi Ghi Nhận Được Chuyển Đổi Nhưng Không Can Thiệp Web",
+    date: "2026-11-23",
+    tags: ["google-ads", "custom-columns", "no-web-access", "cpa", "mobile-cvr", "daily-burn", "kinh-nghiem"],
+    summary: "5 cột tùy chỉnh (Custom Columns) đắt giá nhất kèm công thức và lý do khi chạy Google Ads trong điều kiện đo được chuyển đổi nhưng trang web là hộp đen (CPA cuộc gọi vi mô, CVR mobile, tốc độ đốt ngân sách ngày, cảnh báo logic IF).",
+    path: "kinh-nghiem/kn-009-bang-cot-tuy-chinh-khi-ghi-nhan-chuyen-doi-khong-can-thiep-web.md",
+    content: `# [KN-009] Bộ Cột Tùy Chỉnh Chuyên Biệt Khi Ghi Nhận Chuyển Đổi (Không Can Thiệp Web)\\n\\n### 1. 5 Cột tùy chỉnh cần tạo ngay:\\n1. **CPA Hành Động Chính (Tiền tệ):** \`Chi phí / Lượt chuyển đổi(Hành động: Cuộc gọi hoặc Lead ngoại vi)\`. Lý do: Không bị pha loãng bởi chuyển đổi rác.\\n2. **CVR Mobile (%):** \`Lượt chuyển đổi(Mobile) / Lượt nhấp(Mobile)\`. Lý do: Đánh giá ngay web trên điện thoại chốt tốt hay dở để tăng/giảm giá thầu thiết bị.\\n3. **Chi Phí / Ngày (Tiền tệ):** \`Chi phí / report_days_count()\`. Lý do: Biết chính xác tốc độ đốt tiền hàng ngày dù chọn xem bất kỳ phạm vi ngày nào.\\n4. **Tổng Mất Hiển Thị (%):** \`Search Lost IS (budget) + Search Lost IS (rank)\`. Lý do: Đo dư địa thị trường để tăng ngân sách khi nhóm đang có CPA rẻ.\\n5. **Cảnh Báo CPA (Văn bản):** \`if(Chi phí/Lượt chuyển đổi > Ngưỡng, "CẦN TỐI ƯU", "HIỆU QUẢ")\`. Lý do: Đèn tín hiệu trực quan giúp quản trị nhanh trong 2 phút.\\n\\n### 2. Quy trình ra quyết định:\\n- Cảnh báo 'CẦN TỐI ƯU' -> Soát Cụm từ tìm kiếm phủ định từ khóa rác hoặc hạ CPC.\\n- CVR Mobile cao vượt trội -> Giảm giá thầu máy tính bàn (-80% hoặc -100%).\\n- CPA rẻ & Tổng mất hiển thị > 30% -> Bơm thêm tiền.`
+  },
+  {
     id: "KN-008",
     category: "kinh-nghiem",
     title: "Khai Thác Triệt Để Tính Năng Tạo Cột Tùy Chỉnh (Custom Columns) Trên Google Ads",
