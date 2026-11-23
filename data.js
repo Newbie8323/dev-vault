@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-012",
+    category: "kinh-nghiem",
+    title: "Khắc Phục Hiện Tượng: Tìm Mục Conversion Action Ở Đâu Trong Cột Tùy Chỉnh Google Ads",
+    date: "2026-11-23",
+    tags: ["google-ads", "custom-columns", "troubleshooting", "conversion-source", "conversion-action", "kinh-nghiem"],
+    summary: "Giải thích giao diện tiếng Anh thực tế trong khung lọc Lượt chuyển đổi: vị trí ô tìm kiếm kính lúp, mục Conversion source (Nguồn chuyển đổi) và Conversion action khi cuộn chuột.",
+    path: "kinh-nghiem/kn-012-khac-phuc-khong-thay-conversion-action-trong-cot-tuy-chinh.md",
+    content: `# [KN-012] Tìm Mục Conversion Action Ở Đâu Trong Cột Tùy Chỉnh\\n\\n### 1. Phân tích ảnh thực tế:\\nTrong bảng 'Lọc Lượt chuyển đổi theo' bên phải:\\n1. Có ô **Tìm kiếm (kính lúp)** trên cùng -> Gõ 'action' để tìm nhanh.\\n2. Mục **Conversion source** (Nguồn chuyển đổi) -> Xổ ra để chọn Website, App, Phone calls hoặc Import.\\n3. **Cuộn chuột xuống:** Mục Conversion action thường nằm dưới mục Top vs. Other.\\n\\n### 2. Nếu tài khoản chỉ có 1 chuyển đổi duy nhất:\\nKhông cần lọc phân đoạn, công thức \`Chi phí / Lượt chuyển đổi\` như trên ảnh đã hoàn toàn chuẩn xác, chỉ cần bấm nút Lưu.`
+  },
+  {
     id: "KN-011",
     category: "kinh-nghiem",
     title: "Tùy Biến Cột Tùy Chỉnh Khi Đo Chuyển Đổi Không Phải Cuộc Gọi",
