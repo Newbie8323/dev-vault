@@ -940,7 +940,7 @@ Nguyên tắc viết theo Humanizer (Anti-AI Slop):
 - Trình bày trực diện: Bảng biểu, checklist, công thức, mốc thời gian (timestamp).
 - Lọc bỏ lời chào hỏi, dạo đầu của video, vào thẳng bài học cốt lõi.`;
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`;
       
       const res = await fetch(endpoint, {
         method: 'POST',
