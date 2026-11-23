@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-003",
+    category: "kinh-nghiem",
+    title: "Chiến Lược Tối Ưu Google Ads Khi Không Thể Can Thiệp Website",
+    date: "2026-11-23",
+    tags: ["google-ads", "no-web-access", "conversion-tracking", "call-ads", "toi-uu-chien-dich"],
+    summary: "Giải pháp điều chỉnh bộ cột và chiến lược đấu thầu/từ khóa khi không thể gắn mã chuyển đổi trên website đối tác/công ty (Black-box Website).",
+    path: "kinh-nghiem/kn-003-toi-uu-google-ads-khi-khong-can-thiep-duoc-website.md",
+    content: `# [KN-003] Tối Ưu Google Ads Khi Không Can Thiệp Được Website\n\n### 1. Vấn đề cốt lõi:\nKhông gắn được mã chuyển đổi (Google Tag/GTM) $\\rightarrow$ Cột Conversions, Conv. rate, Cost/conv. bị mù số liệu.\n\n### 2. Thay đổi bộ cột báo cáo:\n- Bỏ qua cột Conversions web.\n- Đưa lên đầu: Phone Calls (Cuộc gọi), Search Terms, CTR, Avg. CPC, Search Impr. share.\n\n### 3. Giải pháp thực chiến:\n1. **Chuyển đổi ngoại vi:** Dùng Call-only Ads (quảng cáo chỉ gọi điện) và Lead Form Extension (form điền ngay trên Google).\n2. **Siết chặt từ khóa:** CẤM dùng Broad Match. Chỉ dùng Phrase & Exact Match.\n3. **Lọc khách từ mẫu quảng cáo:** Ghi giá trực tiếp hoặc điều kiện phục vụ vào tiêu đề để người không có nhu cầu không click.\n4. **Giá thầu:** Dùng Maximize Clicks (có trần Max CPC) hoặc Manual CPC, KHÔNG dùng Target CPA/Max Conversions.`
+  },
+  {
     id: "KN-002",
     category: "kinh-nghiem",
     title: "Cẩm Nang & Bảng Cột Dữ Liệu Thực Chiến Trên Google Ads",

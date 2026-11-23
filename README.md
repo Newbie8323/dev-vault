@@ -8,7 +8,7 @@
 
 | Danh mục | Thư mục | Số lượng ghi chép | Mô tả |
 | :--- | :--- | :---: | :--- |
-| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 1 | Bài học dự án, mẹo tối ưu quy trình làm việc. |
+| **Kinh nghiệm & Best Practices** | [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) | 2 | Bài học dự án, mẹo tối ưu quy trình làm việc. |
 | **Lỗi & Cách Xử Lý (Troubleshooting)**| [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/) | 0 | Nhật ký lỗi, nguyên nhân gốc rễ (Root cause), cách fix. |
 | **Tìm tòi & Học cái mới (R&D / TIL)** | [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/) | 0 | Thư viện, kỹ thuật mới, ý tưởng thử nghiệm hay. |
 
@@ -18,6 +18,7 @@
 
 | Mã | Tiêu đề | Chuyên mục | Tags | Ngày tạo |
 | :---: | :--- | :---: | :--- | :---: |
+| **KN-003** | [Chiến Lược Tối Ưu Google Ads Khi Không Thể Can Thiệp Website](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-003-toi-uu-google-ads-khi-khong-can-thiep-duoc-website.md) | Kinh nghiệm | `google-ads`, `no-web-access`, `conversion-tracking`, `call-ads` | 2026-11-23 |
 | **KN-002** | [Cẩm Nang & Bảng Cột Dữ Liệu Thực Chiến Trên Google Ads](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-002-google-ads-cot-du-lieu-thuc-chien.md) | Kinh nghiệm | `google-ads`, `metrics`, `custom-columns`, `toi-uu-chien-dich` | 2026-11-23 |
 
 ---
