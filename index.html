@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="vi" class="h-full">
+<html lang="vi" class="h-full dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cẩm Nang Làm Việc - Knowledge Hub</title>
+  <title>Cẩm Nang Làm Việc - Playbooks & Knowledge Hub</title>
   
-  <!-- Inter Font -->
+  <!-- Premium Google Fonts theo chuẩn UI-UX Pro Max (Space Grotesk cho heading, Archivo cho body, JetBrains Mono cho code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,16 +18,18 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Archivo', 'sans-serif'],
             mono: ['JetBrains Mono', 'Consolas', 'monospace'],
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+              primary: '#3B82F6',
+              secondary: '#6366F1',
+              accent: '#8B5CF6',
+              surface: '#0F172A',
+              card: '#1E293B',
+              border: '#334155',
             }
           }
         }
@@ -43,193 +45,223 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    /* Custom Scrollbar - Tinh tế, không thô */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(107, 114, 128, 0.7); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
 
-    /* Markdown Article Typography Styling */
-    .markdown-view {
-      font-size: 15px;
-      line-height: 1.75;
-      color: #374151;
+    /* Gradient Brand Text */
+    .gradient-text {
+      background: linear-gradient(135deg, #60A5FA, #A78BFA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .dark .markdown-view {
-      color: #d1d5db;
+
+    /* Active Glow Effect */
+    .card-glow:hover {
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.12);
     }
-    .markdown-view h1 {
-      font-size: 1.75rem;
+
+    /* Typography theo chuẩn Impeccable (Sạch sẽ, chống AI-slop, line-height thoáng mắt) */
+    .doc-content {
+      font-family: 'Archivo', sans-serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: #334155;
+    }
+    .dark .doc-content {
+      color: #CBD5E1;
+    }
+    
+    .doc-content h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.85rem;
       font-weight: 700;
-      color: #111827;
-      margin-top: 1.5rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid #e5e7eb;
-    }
-    .dark .markdown-view h1 {
-      color: #f3f4f6;
-      border-bottom-color: #374151;
-    }
-    .markdown-view h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #1f2937;
+      color: #0F172A;
       margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid #f3f4f6;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #E2E8F0;
+      letter-spacing: -0.02em;
     }
-    .dark .markdown-view h2 {
-      color: #e5e7eb;
-      border-bottom-color: #374151;
+    .dark .doc-content h1 {
+      color: #F8FAFC;
+      border-bottom-color: #334155;
     }
-    .markdown-view h3 {
+
+    .doc-content h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1E293B;
+      margin-top: 2.25rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #F1F5F9;
+      letter-spacing: -0.015em;
+    }
+    .dark .doc-content h2 {
+      color: #F1F5F9;
+      border-bottom-color: #334155;
+    }
+
+    .doc-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.15rem;
       font-weight: 600;
-      color: #374151;
-      margin-top: 1.5rem;
-      margin-bottom: 0.5rem;
+      color: #334155;
+      margin-top: 1.75rem;
+      margin-bottom: 0.6rem;
     }
-    .dark .markdown-view h3 {
-      color: #f3f4f6;
+    .dark .doc-content h3 {
+      color: #E2E8F0;
     }
-    .markdown-view p {
-      margin-bottom: 1rem;
+
+    .doc-content p {
+      margin-bottom: 1.15rem;
     }
-    .markdown-view ul {
+
+    .doc-content ul {
       list-style-type: disc;
-      padding-left: 1.5rem;
-      margin-bottom: 1rem;
+      padding-left: 1.6rem;
+      margin-bottom: 1.25rem;
     }
-    .markdown-view ol {
+    .doc-content ol {
       list-style-type: decimal;
-      padding-left: 1.5rem;
-      margin-bottom: 1rem;
+      padding-left: 1.6rem;
+      margin-bottom: 1.25rem;
     }
-    .markdown-view li {
-      margin-bottom: 0.35rem;
+    .doc-content li {
+      margin-bottom: 0.45rem;
     }
-    .markdown-view pre {
-      background: #1e293b;
-      color: #f8fafc;
-      padding: 1.1rem 1.25rem;
-      border-radius: 0.75rem;
+
+    .doc-content pre {
+      background: #0B0F19;
+      color: #F1F5F9;
+      padding: 1.2rem 1.4rem;
+      border-radius: 0.85rem;
       overflow-x: auto;
-      margin: 1.25rem 0;
+      margin: 1.5rem 0;
       font-family: 'JetBrains Mono', Consolas, monospace;
       font-size: 13.5px;
-      line-height: 1.6;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      line-height: 1.65;
+      border: 1px solid #1E293B;
     }
-    .markdown-view :not(pre) > code {
-      background: #f1f5f9;
-      color: #4f46e5;
-      padding: 0.15rem 0.4rem;
-      border-radius: 0.35rem;
+
+    .doc-content :not(pre) > code {
+      background: #EFF6FF;
+      color: #2563EB;
+      padding: 0.2rem 0.45rem;
+      border-radius: 0.375rem;
       font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
     }
-    .dark .markdown-view :not(pre) > code {
-      background: #1f2937;
-      color: #818cf8;
-      border: 1px solid #374151;
+    .dark .doc-content :not(pre) > code {
+      background: #1E293B;
+      color: #93C5FD;
+      border: 1px solid #334155;
     }
-    .markdown-view blockquote {
-      border-left: 4px solid #6366f1;
-      padding: 0.75rem 1.25rem;
-      background: #f8fafc;
-      border-radius: 0 0.5rem 0.5rem 0;
-      color: #4b5563;
-      margin: 1.25rem 0;
+
+    .doc-content blockquote {
+      border-left: 4px solid #3B82F6;
+      padding: 0.9rem 1.35rem;
+      background: #F8FAFC;
+      border-radius: 0 0.65rem 0.65rem 0;
+      color: #475569;
+      margin: 1.5rem 0;
+      font-style: normal;
     }
-    .dark .markdown-view blockquote {
-      background: #1e1e2e;
-      color: #9ca3af;
-      border-left-color: #818cf8;
+    .dark .doc-content blockquote {
+      background: #1E293B;
+      color: #94A3B8;
+      border-left-color: #60A5FA;
     }
-    .markdown-view table {
+
+    .doc-content table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      margin: 1.5rem 0;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.5rem;
+      margin: 1.75rem 0;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
       overflow: hidden;
     }
-    .dark .markdown-view table {
-      border-color: #374151;
+    .dark .doc-content table {
+      border-color: #334155;
     }
-    .markdown-view th {
-      background: #f9fafb;
+    .doc-content th {
+      background: #F8FAFC;
       font-weight: 600;
       text-align: left;
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid #e5e7eb;
-      color: #111827;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid #E2E8F0;
+      color: #0F172A;
       font-size: 13.5px;
+      font-family: 'Space Grotesk', sans-serif;
     }
-    .dark .markdown-view th {
-      background: #1f2937;
-      color: #f3f4f6;
-      border-bottom-color: #374151;
+    .dark .doc-content th {
+      background: #1E293B;
+      color: #F8FAFC;
+      border-bottom-color: #334155;
     }
-    .markdown-view td {
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid #e5e7eb;
+    .doc-content td {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid #E2E8F0;
       font-size: 14px;
     }
-    .dark .markdown-view td {
-      border-bottom-color: #374151;
+    .dark .doc-content td {
+      border-bottom-color: #334155;
     }
-    .markdown-view tr:last-child td {
+    .doc-content tr:last-child td {
       border-bottom: none;
     }
-    .markdown-view tr:hover td {
-      background: #f8fafc;
+    .doc-content tr:hover td {
+      background: #F8FAFC;
     }
-    .dark .markdown-view tr:hover td {
-      background: #1e293b;
+    .dark .doc-content tr:hover td {
+      background: #1E293B/60;
     }
-    .markdown-view a {
-      color: #4f46e5;
+    .doc-content a {
+      color: #2563EB;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .dark .markdown-view a {
-      color: #818cf8;
+    .dark .doc-content a {
+      color: #60A5FA;
     }
   </style>
 </head>
-<body class="h-full bg-slate-50 text-slate-800 dark:bg-[#0f172a] dark:text-slate-200 transition-colors duration-150 flex flex-col font-sans">
+<body class="h-full bg-[#F8FAFC] dark:bg-[#0B0F19] font-body text-[#1E293B] dark:text-[#F1F5F9] transition-colors duration-200 flex flex-col antialiased">
 
-  <!-- Top Navigation Header -->
-  <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0f172a]/90 backdrop-blur sticky top-0 z-40 px-6 flex items-center justify-between shadow-sm">
+  <!-- Floating Nav Header (Lấy cảm hứng từ ui-ux-repo SaaSify & Portfolio-dark) -->
+  <header class="h-16 border-b border-slate-200 dark:border-slate-800/80 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-xl sticky top-0 z-40 px-6 flex items-center justify-between shadow-sm">
     <div class="flex items-center gap-3.5">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
-        <i class="fa-solid fa-book-bookmark text-base"></i>
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+        <i class="fa-solid fa-layer-group text-lg"></i>
       </div>
       <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-base font-bold text-slate-900 dark:text-white tracking-tight">Cẩm Nang Làm Việc</h1>
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60">Knowledge Hub</span>
+        <div class="flex items-center gap-2.5">
+          <h1 class="font-heading font-bold text-lg tracking-tight">Cẩm Nang Làm Việc</h1>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 font-mono">Topic-Driven</span>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Sổ tay chuyên đề thực chiến, giải pháp sự cố & tra cứu nhanh</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Kho cẩm nang chuyên đề thực chiến, giải pháp sự cố & tra cứu nhanh</p>
       </div>
     </div>
 
     <!-- Actions & Stats -->
     <div class="flex items-center gap-3">
-      <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs font-medium">
+      <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span id="stat-total" class="font-bold text-slate-900 dark:text-white">0</span>
         <span class="text-slate-500 dark:text-slate-400">chuyên đề</span>
       </div>
 
       <!-- Theme Toggle Button -->
-      <button onclick="toggleTheme()" id="themeBtn" title="Chuyển đổi giao diện sáng/tối" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 flex items-center justify-center transition-all shadow-sm">
-        <i id="themeIcon" class="fa-regular fa-moon"></i>
+      <button onclick="toggleTheme()" id="themeBtn" title="Chuyển đổi sáng / tối" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 flex items-center justify-center transition-all shadow-sm">
+        <i id="themeIcon" class="fa-regular fa-sun"></i>
       </button>
     </div>
   </header>
@@ -238,65 +270,66 @@
   <div class="flex-1 flex overflow-hidden w-full">
     
     <!-- Left Navigation Sidebar -->
-    <aside class="w-full md:w-[380px] lg:w-[420px] shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex flex-col h-[calc(100vh-64px)] z-20">
+    <aside class="w-full md:w-[380px] lg:w-[410px] shrink-0 border-r border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-[#0F172A]/50 flex flex-col h-[calc(100vh-64px)] z-20">
       
       <!-- Search Input Area -->
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800/80 space-y-3 bg-white dark:bg-[#0F172A]">
         <div class="relative">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
           <input 
             type="text" 
             id="searchInput" 
-            placeholder="Tìm theo từ khóa, chuyên đề, lỗi..." 
-            class="w-full pl-10 pr-9 py-2 text-sm bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-indigo-500 dark:focus:border-indigo-400 focus:bg-white dark:focus:bg-slate-900 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none transition-all shadow-inner"
+            placeholder="Tìm theo mã CD-xxx, từ khóa, tag..." 
+            class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-100 dark:bg-slate-800/70 border border-transparent focus:border-blue-500 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none transition-all shadow-inner font-body"
             oninput="renderList()"
           />
-          <button onclick="clearSearch()" id="clearBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs">
+          <button onclick="clearSearch()" id="clearBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
-        <!-- Category Pills -->
+        <!-- Category Filter Tabs -->
         <div class="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl text-xs font-medium">
-          <button onclick="setFilter('all')" id="tab-all" class="flex-1 py-1.5 rounded-lg transition-all text-center bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm font-semibold">
+          <button onclick="setFilter('all')" id="tab-all" class="flex-1 py-1.5 rounded-lg transition-all text-center bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm font-semibold">
             Tất cả
           </button>
-          <button onclick="setFilter('kinh-nghiem')" id="tab-kinh-nghiem" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <button onclick="setFilter('kinh-nghiem')" id="tab-kinh-nghiem" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
             Kinh nghiệm
           </button>
-          <button onclick="setFilter('sua-loi')" id="tab-sua-loi" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <button onclick="setFilter('sua-loi')" id="tab-sua-loi" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
             Sửa lỗi
           </button>
-          <button onclick="setFilter('hoc-hoi')" id="tab-hoc-hoi" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <button onclick="setFilter('hoc-hoi')" id="tab-hoc-hoi" class="flex-1 py-1.5 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
             Học hỏi
           </button>
         </div>
       </div>
 
       <!-- Articles Item List -->
-      <div id="articleList" class="flex-1 overflow-y-auto p-3 space-y-2">
+      <div id="articleList" class="flex-1 overflow-y-auto p-3 space-y-2.5">
         <!-- Rendered by JS -->
       </div>
     </aside>
 
     <!-- Right Reading & Preview Panel -->
-    <main class="flex-1 flex flex-col h-[calc(100vh-64px)] overflow-hidden bg-slate-50 dark:bg-[#0b0f19]">
+    <main class="flex-1 flex flex-col h-[calc(100vh-64px)] overflow-hidden bg-white dark:bg-[#0B0F19]">
       
-      <!-- Article Header Bar -->
-      <div id="previewHeader" class="h-14 px-6 border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#111827]/70 backdrop-blur flex items-center justify-between shrink-0 hidden">
-        <div class="flex items-center gap-2">
-          <span id="previewCategory" class="text-xs font-semibold px-2.5 py-0.5 rounded-md"></span>
-          <span id="previewDate" class="text-xs text-slate-500 dark:text-slate-400"></span>
+      <!-- Article Top Header Bar -->
+      <div id="previewHeader" class="h-14 px-8 border-b border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-[#0F172A]/70 backdrop-blur flex items-center justify-between shrink-0 hidden">
+        <div class="flex items-center gap-3">
+          <span id="previewId" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20"></span>
+          <span id="previewCategory" class="text-xs font-semibold px-2 py-0.5 rounded"></span>
+          <span id="previewDate" class="text-xs text-slate-400 font-mono"></span>
         </div>
         <div class="flex items-center gap-2">
-          <span id="previewFilePath" class="text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700/80"></span>
+          <span id="previewFilePath" class="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700/60"></span>
         </div>
       </div>
 
       <!-- Article Content Box -->
       <div id="previewContainer" class="flex-1 overflow-y-auto px-6 py-8 md:px-12 lg:px-16">
-        <div id="previewContent" class="max-w-4xl mx-auto markdown-view">
-          <!-- Rendered Content -->
+        <div id="previewContent" class="max-w-4xl mx-auto doc-content">
+          <!-- Rendered Markdown Content -->
         </div>
       </div>
 
@@ -334,9 +367,9 @@
       ['all', 'kinh-nghiem', 'sua-loi', 'hoc-hoi'].forEach(tab => {
         const btn = document.getElementById(`tab-${tab}`);
         if (tab === filter) {
-          btn.className = 'flex-1 py-1.5 rounded-lg transition-all text-center bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm font-semibold';
+          btn.className = 'flex-1 py-1.5 rounded-lg transition-all text-center bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm font-semibold';
         } else {
-          btn.className = 'flex-1 py-1.5 rounded-lg transition-all text-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+          btn.className = 'flex-1 py-1.5 rounded-lg transition-all text-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
         }
       });
       renderList();
@@ -351,13 +384,13 @@
     function getCategoryBadge(category) {
       switch(category) {
         case 'kinh-nghiem':
-          return { label: 'Kinh nghiệm', bg: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60' };
+          return { label: 'Kinh nghiệm', bg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' };
         case 'sua-loi':
-          return { label: 'Sửa lỗi', bg: 'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60' };
+          return { label: 'Sửa lỗi', bg: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20' };
         case 'hoc-hoi':
-          return { label: 'Học hỏi', bg: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60' };
+          return { label: 'Học hỏi', bg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20' };
         default:
-          return { label: category, bg: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700' };
+          return { label: category, bg: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20' };
       }
     }
 
@@ -378,6 +411,7 @@
         const matchFilter = (currentFilter === 'all') || (item.category === currentFilter);
         const matchQuery = !query || 
           item.title.toLowerCase().includes(query) || 
+          item.id.toLowerCase().includes(query) ||
           (item.tags && item.tags.some(t => t.toLowerCase().includes(query))) ||
           (item.summary && item.summary.toLowerCase().includes(query));
         return matchFilter && matchQuery;
@@ -387,7 +421,7 @@
         listContainer.innerHTML = `
           <div class="text-center py-16 text-slate-400 dark:text-slate-500">
             <i class="fa-regular fa-folder-open text-3xl mb-3"></i>
-            <p class="text-sm font-medium">Không tìm thấy ghi chép nào</p>
+            <p class="text-sm font-medium font-heading">Không tìm thấy chuyên đề nào</p>
             <p class="text-xs mt-1">Thử đổi từ khóa hoặc bộ lọc</p>
           </div>
         `;
@@ -398,19 +432,19 @@
         const badge = getCategoryBadge(item.category);
         const isSelected = item.id === selectedId;
         const activeClass = isSelected 
-          ? 'border-indigo-500 bg-indigo-50/60 dark:bg-indigo-950/30 ring-1 ring-indigo-500 shadow-sm' 
-          : 'border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/50 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/80 dark:hover:bg-slate-800/40';
+          ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/30 ring-1 ring-blue-500 shadow-md shadow-blue-500/10' 
+          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1E293B]/50 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#1E293B]';
 
         return `
-          <div onclick="selectArticle('${item.id}')" class="p-3.5 rounded-xl border ${activeClass} cursor-pointer transition-all">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${badge.bg}">${item.id} · ${badge.label}</span>
-              <span class="text-[11px] text-slate-400 dark:text-slate-500 font-mono">${item.date || ''}</span>
+          <div onclick="selectArticle('${item.id}')" class="p-4 rounded-2xl border ${activeClass} cursor-pointer transition-all card-glow">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20">${item.id}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${badge.bg}">${badge.label}</span>
             </div>
-            <h4 class="text-sm font-semibold text-slate-900 dark:text-white line-clamp-2 mb-1 leading-snug">${item.title}</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-2 leading-relaxed">${item.summary || ''}</p>
+            <h4 class="font-heading text-sm font-semibold text-slate-900 dark:text-white line-clamp-2 mb-1.5 leading-snug">${item.title}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3 leading-relaxed">${item.summary || ''}</p>
             <div class="flex flex-wrap gap-1.5">
-              ${(item.tags || []).slice(0, 4).map(t => `<span class="text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded font-mono">#${t}</span>`).join('')}
+              ${(item.tags || []).slice(0, 4).map(t => `<span class="text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded-md font-mono">#${t}</span>`).join('')}
             </div>
           </div>
         `;
@@ -425,23 +459,25 @@
       if (!item) return;
 
       const header = document.getElementById('previewHeader');
+      const idElem = document.getElementById('previewId');
       const badgeElem = document.getElementById('previewCategory');
       const dateElem = document.getElementById('previewDate');
       const pathElem = document.getElementById('previewFilePath');
       const contentElem = document.getElementById('previewContent');
 
       header.classList.remove('hidden');
+      idElem.innerText = item.id;
       const badge = getCategoryBadge(item.category);
       badgeElem.className = `text-xs font-semibold px-2.5 py-0.5 rounded ${badge.bg}`;
-      badgeElem.innerText = `${item.id} · ${badge.label}`;
-      dateElem.innerText = item.date ? `Ngày cập nhật: ${item.date}` : '';
+      badgeElem.innerText = badge.label;
+      dateElem.innerText = item.date ? `${item.date}` : '';
       pathElem.innerText = item.path || '';
 
-      // Hiển thị nội dung đầy đủ từ file hoặc fallback
+      // Tải và hiển thị nội dung
       contentElem.innerHTML = `
-        <div class="py-12 flex flex-col items-center justify-center text-slate-400">
-          <i class="fa-solid fa-circle-notch fa-spin text-2xl text-indigo-500 mb-2"></i>
-          <span class="text-xs">Đang tải toàn bộ nội dung tài liệu...</span>
+        <div class="py-16 flex flex-col items-center justify-center text-slate-400">
+          <i class="fa-solid fa-circle-notch fa-spin text-2xl text-blue-500 mb-3"></i>
+          <span class="text-xs font-mono">Đang tải toàn bộ tài liệu cẩm nang...</span>
         </div>
       `;
 
@@ -457,7 +493,7 @@
         contentElem.innerHTML = marked.parse(item.content || item.summary);
       }
 
-      // Render mermaid diagrams nếu có
+      // Render mermaid diagrams
       if (window.mermaid) {
         try {
           mermaid.run({ nodes: contentElem.querySelectorAll('.language-mermaid') });
@@ -466,7 +502,7 @@
         }
       }
 
-      // Cuộn lên đầu trang
+      // Cuộn lên đầu
       document.getElementById('previewContainer').scrollTop = 0;
     }
 
