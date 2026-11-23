@@ -3,6 +3,16 @@
  */
 window.ARTICLES_DATABASE = [
   {
+    id: "KN-002",
+    category: "kinh-nghiem",
+    title: "Cẩm Nang & Bảng Cột Dữ Liệu Thực Chiến Trên Google Ads",
+    date: "2026-11-23",
+    tags: ["google-ads", "metrics", "custom-columns", "toi-uu-chien-dich", "kinh-nghiem"],
+    summary: "Bảng thiết lập cột chuẩn 15 chỉ số cốt lõi trên Google Ads (Search, Display, Performance Max) giúp kiểm soát chi phí, chuyển đổi và ra quyết định tối ưu chính xác.",
+    path: "kinh-nghiem/kn-002-google-ads-cot-du-lieu-thuc-chien.md",
+    content: `# [KN-002] Cẩm Nang & Bảng Cột Dữ Liệu Thực Chiến Trên Google Ads\n\n### 1. Nguyên tắc chọn cột\nMột cột số liệu chỉ có giá trị khi nó trả lời được:\n1. Tiền đang tiêu vào đâu và có bị lãng phí không?\n2. Có chuyển đổi ra hành vi thực tế (gọi điện, lead, đơn) không?\n3. Vị trí quảng cáo & tỷ lệ tiếp cận đối thủ ra sao?\n\n### 2. Bộ 15 cột thực chiến khuyến nghị:\n1. Campaign / Ad group (Chiến dịch / Nhóm QC)\n2. Status (Trạng thái)\n3. Budget (Ngân sách)\n4. Cost (Chi phí)\n5. Conversions (Lượt chuyển đổi)\n6. Cost / conv. (CPA - Chi phí/chuyển đổi)\n7. Conv. rate (Tỷ lệ chuyển đổi trang đích)\n8. Clicks (Lượt nhấp)\n9. Impressions (Lượt hiển thị)\n10. CTR (Tỷ lệ nhấp)\n11. Avg. CPC (Chi phí/nhấp chuột)\n12. Search Impr. share (Tỷ lệ hiển thị TK)\n13. Search lost IS (budget) (Mất do ngân sách)\n14. Search lost IS (rank) (Mất do thứ hạng)\n15. Quality Score (Điểm chất lượng - Tab Từ khóa)\n\n### 3. Case study chẩn đoán nhanh:\n- **CTR cao nhưng Conv. rate thấp:** Web tải chậm hoặc form lỗi, landing page không khớp mẫu tin.\n- **Search lost IS (budget) > 40% & CPA rẻ:** Tăng thêm 20-30% ngân sách ngày để vét thêm khách.\n- **Search lost IS (rank) cao:** Cải thiện Ad Relevance, CTR dự kiến hoặc tăng Max CPC.`
+  },
+  {
     id: "KN-001",
     category: "kinh-nghiem",
     title: "Mẫu ghi chép kinh nghiệm & Quy trình chuẩn (Best Practice)",
