@@ -97,10 +97,18 @@ FOLDERS.forEach(({ dir, category }) => {
   });
 });
 
-// Sắp xếp CD lên trước, sau đó KN, SL, HH
+// Sắp xếp ưu tiên: KN (Kinh nghiệm) -> SL (Sửa lỗi) -> HH (Học hỏi) theo AGENTS.md
+const getPrefixWeight = (id) => {
+  if (id.startsWith('KN-') || id.startsWith('CD-')) return 1;
+  if (id.startsWith('SL-')) return 2;
+  if (id.startsWith('HH-')) return 3;
+  return 4;
+};
+
 articles.sort((a, b) => {
-  if (a.id.startsWith('CD-') && !b.id.startsWith('CD-')) return -1;
-  if (!a.id.startsWith('CD-') && b.id.startsWith('CD-')) return 1;
+  const wA = getPrefixWeight(a.id);
+  const wB = getPrefixWeight(b.id);
+  if (wA !== wB) return wA - wB;
   return a.id.localeCompare(b.id);
 });
 

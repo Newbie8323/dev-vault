@@ -124,11 +124,61 @@ const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
   const reqPath = decodeURI(parsedUrl.pathname);
 
-  // API 0: Lấy API Key từ .env (nếu frontend chưa lưu)
-  if (reqPath === '/api/config/gemini-key' && req.method === 'GET') {
-    const key = getEnvApiKey();
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    return res.end(JSON.stringify({ key }));
+  // API 0: Backend Proxy gọi Gemini AI (Bảo mật: Không để lộ API Key ra Client/LocalStorage)
+  if (reqPath === '/api/ai/chat' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', async () => {
+      try {
+        const key = getEnvApiKey();
+        if (!key) {
+          res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Chưa cấu hình GEMINI_API_KEY trong file .env của dự án.' }));
+        }
+
+        const payload = JSON.parse(body || '{}');
+        const contents = payload.contents;
+        if (!contents) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Thiếu trường contents trong payload.' }));
+        }
+
+        const model = payload.model || 'gemini-2.5-flash';
+        const postData = JSON.stringify({
+          contents,
+          generationConfig: payload.generationConfig || { temperature: 0.2, maxOutputTokens: 3000 }
+        });
+
+        const geminiReq = https.request({
+          hostname: 'generativelanguage.googleapis.com',
+          path: `/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Content-Length': Buffer.byteLength(postData)
+          }
+        }, (geminiRes) => {
+          let resData = '';
+          geminiRes.on('data', chunk => resData += chunk);
+          geminiRes.on('end', () => {
+            res.writeHead(geminiRes.statusCode || 200, { 'Content-Type': 'application/json; charset=utf-8' });
+            res.end(resData);
+          });
+        });
+
+        geminiReq.on('error', (reqErr) => {
+          res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ error: 'Lỗi kết nối tới Gemini API: ' + reqErr.message }));
+        });
+
+        geminiReq.write(postData);
+        geminiReq.end();
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Lỗi máy chủ: ' + err.message }));
+      }
+    });
+    return;
   }
 
   // API 1: Bóc tách transcript và metadata từ link YouTube

@@ -1643,21 +1643,21 @@
         : 'fa-regular fa-moon text-xs text-slate-500';
     }
 
-    // Get API Key directly from local server / .env
-    async function getGeminiApiKey() {
-      let key = localStorage.getItem('gemini_api_key');
-      if (!key) {
-        try {
-          const cfgUrl = window.location.protocol === 'file:' ? 'http://localhost:3000/api/config/gemini-key' : '/api/config/gemini-key';
-          const res = await fetch(cfgUrl);
-          const data = await res.json();
-          if (data && data.key) {
-            key = data.key;
-            localStorage.setItem('gemini_api_key', key);
-          }
-        } catch (e) {}
+    // Call Gemini AI an toàn thông qua Backend Proxy (Zero Secret Leakage)
+    async function callGeminiApiProxy(contents, model = 'gemini-2.5-flash') {
+      const apiUrl = window.location.protocol === 'file:' ? 'http://localhost:3000/api/ai/chat' : '/api/ai/chat';
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents, model })
+      });
+      const resData = await res.json();
+      if (!res.ok || resData.error) {
+        throw new Error(resData.error?.message || resData.error || 'Lỗi gọi API AI qua máy chủ');
       }
-      return key;
+      const text = resData.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Không nhận được câu trả lời từ AI.');
+      return text;
     }
 
     // Set Filter Category
@@ -2580,18 +2580,14 @@
       });
     }
 
-    // Call Gemini API directly from browser
+    // Call Gemini API through Server Proxy
     async function callGemini(promptText) {
-      const key = await getGeminiApiKey();
-      if (!key) {
-        throw new Error('Chưa cấu hình API Key trong file .env của dự án.');
+      if (!currentVideoData || !currentVideoData.items || currentVideoData.items.length === 0) {
+        throw new Error('Video này không có phụ đề (transcript) để trích xuất bài học. Vui lòng thử video khác có bật phụ đề.');
       }
 
       // Build context from transcript
-      let transcriptContext = '';
-      if (currentVideoData && currentVideoData.items && currentVideoData.items.length > 0) {
-        transcriptContext = currentVideoData.items.slice(0, 400).map(i => `[${formatSeconds(i.offset)}] ${i.text}`).join(' ');
-      }
+      const transcriptContext = currentVideoData.items.slice(0, 400).map(i => `[${formatSeconds(i.offset)}] ${i.text}`).join(' ');
 
       const systemInstruction = `Bạn là Trợ lý phân tích kỹ thuật và cẩm nang thực chiến (Engineering Knowledge Specialist).
 Nhiệm vụ: Trích xuất tri thức, phân tích bài học từ video YouTube cho người dùng ghi chép vào cẩm nang công việc.
@@ -2600,31 +2596,16 @@ Nguyên tắc viết theo Humanizer (Anti-AI Slop):
 - Trình bày trực diện: Bảng biểu, checklist, công thức, mốc thời gian (timestamp).
 - Lọc bỏ lời chào hỏi, dạo đầu của video, vào thẳng bài học cốt lõi.`;
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`;
-      
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: 'user',
-              parts: [{
-                text: `${systemInstruction}\n\nTHÔNG TIN VIDEO:\nTiêu đề: ${currentVideoData ? currentVideoData.title : 'Chưa rõ'}\n\nLỜI THOẠI TRÍCH XUẤT (TRANSCRIPT):\n${transcriptContext || 'Không có transcript'}\n\nYÊU CẦU CỦA NGƯỜI DÙNG:\n${promptText}`
-              }]
-            }
-          ]
-        })
-      });
+      const contents = [
+        {
+          role: 'user',
+          parts: [{
+            text: `${systemInstruction}\n\nTHÔNG TIN VIDEO:\nTiêu đề: ${currentVideoData ? currentVideoData.title : 'Chưa rõ'}\n\nLỜI THOẠI TRÍCH XUẤT (TRANSCRIPT):\n${transcriptContext}\n\nYÊU CẦU CỦA NGƯỜI DÙNG:\n${promptText}`
+          }]
+        }
+      ];
 
-      const resData = await res.json();
-      if (resData.error) {
-        throw new Error(resData.error.message || 'Lỗi gọi Gemini API');
-      }
-
-      const text = resData.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('Không nhận được câu trả lời từ AI.');
-      return text;
+      return await callGeminiApiProxy(contents);
     }
 
     // Quick Prompts
@@ -2830,11 +2811,6 @@ ${currentAiSummary}
       chatArea.scrollTop = chatArea.scrollHeight;
 
       try {
-        const key = await getGeminiApiKey();
-        if (!key) {
-          throw new Error('Chưa cấu hình API Key trong file .env của dự án.');
-        }
-
         // 3. Prepare Knowledge Base Context (RAG)
         const articles = window.ARTICLES_DATABASE || [];
         const knowledgeBaseText = articles.map(a => {
@@ -2845,37 +2821,23 @@ ${currentAiSummary}
 Nhiệm vụ: Trả lời câu hỏi của người dùng một cách chính xác, sắc bén và thực tế nhất.
 
 Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
-1. **Ưu tiên tri thức nội bộ:** Nếu câu hỏi liên quan đến nội dung có trong KHO TRI THỨC CẨM NANG bên dưới, BẮT BUỘC ưu tiên trả lời theo tài liệu đó và trích dẫn rõ mã tài liệu (ví dụ: *Theo [CD-001]*, *Theo [CD-003]*...).
+1. **Ưu tiên tri thức nội bộ:** Nếu câu hỏi liên quan đến nội dung có trong KHO TRI THỨC CẨM NANG bên dưới, BẮT BUỘC ưu tiên trả lời theo tài liệu đó và trích dẫn rõ mã tài liệu (ví dụ: *Theo [KN-001]*, *Theo [KN-002]*...).
 2. **Mở rộng tri thức tổng quát:** Nếu câu hỏi nằm ngoài hoặc mở rộng hơn so với cẩm nang (về lập trình, marketing, thuật toán, công nghệ mới, hệ thống...), HÃY SỬ DỤNG TOÀN BỘ TRI THỨC CHUYÊN SÂU CỦA BẠN để giải đáp cặn kẽ, đầy đủ và chuẩn xác nhất cho người dùng. Kèm theo một dòng ngắn ở đầu: *(Mở rộng ngoài cẩm nang)*.
 3. **Quy chuẩn phong cách (Anti-AI Slop & Humanizer):**
    - Vào thẳng trọng tâm, không chào hỏi rườm rà.
    - Trình bày dạng bảng so sánh, checklist [ ] hoặc code snippet nếu hữu ích.
    - Viết rõ ràng, văn phong kỹ sư thực chiến, không lý thuyết sáo rỗng.`;
 
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`;
+        const contents = [
+          {
+            role: 'user',
+            parts: [{
+              text: `${systemInstruction}\n\nKHO TRI THỨC NỘI BỘ (CẨM NANG LÀM VIỆC):\n${knowledgeBaseText}\n\nCÂU HỎI CỦA NGƯỜI DÙNG:\n${question}`
+            }]
+          }
+        ];
 
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [
-              {
-                role: 'user',
-                parts: [{
-                  text: `${systemInstruction}\n\nKHO TRI THỨC NỘI BỘ (CẨM NANG LÀM VIỆC):\n${knowledgeBaseText}\n\nCÂU HỎI CỦA NGƯỜI DÙNG:\n${question}`
-                }]
-              }
-            ]
-          })
-        });
-
-        const resData = await res.json();
-        if (resData.error) {
-          throw new Error(resData.error.message || 'Lỗi gọi Gemini API');
-        }
-
-        const text = resData.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error('Không nhận được câu trả lời từ AI.');
+        const text = await callGeminiApiProxy(contents);
 
         aiBox.innerHTML = marked.parse(text);
         addCopyButtons(aiBox);
@@ -2977,6 +2939,13 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
 
     // Keyboard Shortcuts (/, [, K)
     window.addEventListener('keydown', (e) => {
+      // Phím ESC để thoát Zen Mode hoặc đóng các Drawer mở
+      if (e.key === 'Escape') {
+        if (isZenMode) toggleZenMode();
+        if (isTOCOpen) toggleTOC();
+        if (isAiDrawerOpen) toggleAiAssistant();
+        return;
+      }
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         e.preventDefault();
         if (currentView !== 'handbook') switchView('handbook');
