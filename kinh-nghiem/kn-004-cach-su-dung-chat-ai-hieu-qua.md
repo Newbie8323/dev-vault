@@ -1,6 +1,6 @@
 # Hướng Dẫn Phối Hợp & Kiểm Soát AI Trong Công Việc
 
-> **Mã:** `KN-005`  
+> **Mã:** `KN-004`  
 > **Chủ đề:** AI  
 > **Áp dụng:** Làm việc với ChatGPT, Claude, Gemini, Cursor và các AI Coding Agent.  
 > **Mục tiêu:** Nắm rõ bản chất AI, nguyên nhân - kết quả khi ra lệnh, và cách phòng tránh rủi ro dữ liệu.  
