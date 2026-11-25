@@ -30,15 +30,35 @@ Một truy vấn tìm kiếm gồm nhiều từ ghép lại. Khi nhiều truy v�
 *Tổng hợp theo N-gram 2 từ `miễn phí`:* Tích lũy **33 clicks** và tốn **47.000đ** nhưng chuyển đổi = 0.
 $\rightarrow$ Quyết định: Thêm `"miễn phí"` vào danh sách phủ định khớp cụm từ cấp chiến dịch.
 
+### Công Cụ Bóc Tách Thực Tế
+Không bóc tách N-gram thủ công bằng Excel vì tốn thời gian và dễ sót:
+* **Tool nội bộ:** Dùng công cụ `Main_Projects/Google Ads/loc-cum-tu-tim-kiem` (chạy Web Worker xử lý ngầm trên trình duyệt, không gửi dữ liệu ra ngoài, tự tách 1-word, 2-word, 3-word và hỗ trợ dịch tự động).
+* **Xuất file:** Tải file `Search terms` từ Google Ads dạng CSV $\rightarrow$ Kéo thả vào công cụ để lọc ra danh sách N-gram tốn tiền nhất kèm 1-click copy định dạng `"..."`.
+
 ---
 
-## 3. Quy Tắc Chọn Dạng Khớp Khi Phủ Định
+## 3. Quy Tắc Chọn Dạng Khớp & Phân Tầng Cấp Độ Phủ Định
 
+### A. Chọn dạng khớp phù hợp
 | Dạng khớp phủ định | Ký hiệu | Cơ chế chặn | Khi nào nên dùng |
 | :--- | :---: | :--- | :--- |
 | **Khớp cụm từ** | `"từ khóa"` | Chặn mọi tìm kiếm chứa cụm từ đó theo đúng thứ tự (có thể thêm từ đằng trước/sau). | **Dùng 80-90% trường hợp.** Dùng cho các từ rác phổ quát: `"miễn phí"`, `"lừa đảo"`, `"tuyển dụng"`, `"hướng dẫn"`, `"cũ"`, `"thanh lý"`. |
 | **Khớp chính xác** | `[từ khóa]` | Chỉ chặn khi người dùng gõ chính xác cụm từ đó, không thừa không thiếu từ nào. | Dùng khi cụm từ đó không ra đơn ở nhóm này, nhưng các biến thể dài hơn của nó vẫn có thể ra đơn. Tránh phủ định oan. |
 | **Khớp rộng phủ định** | `từ khóa` | Chặn nếu câu tìm kiếm chứa đủ các từ đó ở bất kỳ thứ tự nào. | Hạn chế dùng vì dễ gây chặn nhầm truy vấn tiềm năng khi câu dài đổi trật tự từ. |
+
+### B. Phân tầng cấp độ đặt phủ định
+Tránh ném mọi từ khóa vào một chỗ gây chặn chéo giữa các chiến dịch:
+1. **Cấp Danh sách phủ định chung (Account-level Lists):**
+   - Áp dụng cho toàn bộ tài khoản.
+   - Chỉ chứa các từ rác 100% không bao giờ sinh ra đơn hàng bất kể ngành nào: `"lừa đảo"`, `"tuyển dụng"`, `"việc làm"`, `"login"`, `"phốt"`, `"bắt giữ"`.
+2. **Cấp Chiến dịch (Campaign-level):**
+   - Chặn các từ không phù hợp với toàn bộ chiến dịch đó.
+   - *Ví dụ:* Chiến dịch vé máy bay thì phủ định `"khách sạn"`, `"tour"`, `"homestay"`.
+3. **Cấp Nhóm quảng cáo (Ad Group-level):**
+   - Dùng để điều hướng truy vấn và tránh tình trạng ăn thịt từ khóa (cannibalization) giữa các nhóm.
+   - *Ví dụ:* Nhóm "Vé máy bay Hà Nội Đà Nẵng" cần phủ định `[vé máy bay hà nội sài gòn]` để ép Google hiển thị đúng nhóm quảng cáo chuyên biệt.
+4. **Loại trừ URL đối với Dynamic Search Ads (DSA):**
+   - Với chiến dịch DSA, Google tự quét trang web để bắt từ khóa. Bắt buộc phải thêm quy tắc loại trừ URL (Negative URL Targets) cho các trang: `/blog/*`, `/tin-tuc/*`, `/tuyen-dung/*`, `/chinh-sach-bao-mat/*`.
 
 ---
 
