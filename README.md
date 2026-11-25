@@ -12,6 +12,7 @@ Sổ tay hướng dẫn thực chiến, tra cứu nhanh và ghi chép xử lý l
 | **CD-002** | [Google Ads Cho Shopee Affiliate](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-002-google-ads-shopee-oci.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `shopee-affiliate`, `offline-conversions`, `oci` |
 | **CD-003** | [Lọc Từ Khóa Phủ Định & N-Gram Search Terms](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-003-loc-tu-khoa-phu-dinh.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `search-terms`, `negative-keywords`, `n-gram` |
 | **CD-004** | [Theo Dõi P&L & Đối Soát Độ Trễ Hoa Hồng Shopee](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-004-theo-doi-pnl-shopee-affiliate.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `pnl`, `shopee-affiliate`, `doi-soat`, `roi`, `checklist` |
+| **CD-005** | [Ứng Dụng AI Phân Tích Search Terms & Sinh Phủ Định](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-005-ung-dung-ai-thuc-chien-google-ads.md) | Kinh nghiệm | `AI` | `ai`, `google-ads`, `prompt-engineering`, `automation`, `negative-keywords`, `gemini` |
 | **SL-001** | [Lỗi Render Markdown & KaTeX Trên Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/sl-001-render-markdown-katex.md) | Sửa lỗi | `Kỹ thuật` | `ui`, `markdown-render`, `katex`, `cors` |
 
 ---
