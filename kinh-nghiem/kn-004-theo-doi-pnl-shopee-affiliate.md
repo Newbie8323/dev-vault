@@ -1,6 +1,6 @@
 # Theo Dõi P&L & Đối Soát Độ Trễ Hoa Hồng Shopee
 
-> **Mã:** `CD-004`  
+> **Mã:** `KN-004`  
 > **Chủ đề:** Google Ads  
 > **Áp dụng:** Tối ưu ngân sách thực tế khi chạy Google Ads kéo đơn Shopee Affiliate.  
 > **Tình trạng:** Hoa hồng hiển thị trên Shopee Affiliate Portal luôn bị trễ (delay) từ 24h - 72h và có tỷ lệ hủy đơn/hoàn hàng, dễ gây ảo giác lỗ/lãi ảo.  

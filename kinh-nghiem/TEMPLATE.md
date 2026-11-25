@@ -1,4 +1,4 @@
-# 📌 [MÃ_BÀI]: [TIÊU ĐỀ QUY TRÌNH / KINH NGHIỆM THỰC CHIẾN]
+# 📌 [KN-xxx]: [TIÊU ĐỀ QUY TRÌNH / KINH NGHIỆM THỰC CHIẾN]
 
 - **Chủ đề:** [Google Ads | Affiliate | Kỹ thuật | AI...]
 - **Ngày ghi:** YYYY-MM-DD

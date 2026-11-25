@@ -1,6 +1,6 @@
 # Google Ads Cho Shopee Affiliate
 
-> **Mã:** `CD-002`  
+> **Mã:** `KN-002`  
 > **Chủ đề:** Google Ads  
 > **Áp dụng:** Tiếp thị liên kết Shopee.  
 > **Tình trạng:** Không sửa được web Shopee, nhưng tải ngược được file đơn hàng vào Google Ads (Offline Conversion Import).  

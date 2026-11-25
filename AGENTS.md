@@ -28,10 +28,10 @@
    - Nếu **ĐÃ CÓ**: Đọc file hiện tại, bổ sung/làm sâu sắc thêm các mục tương ứng trong file đó (Update in-place), tuyệt đối không tạo thêm file mới.
    - Nếu **CHƯA CÓ**: Tạo một file chuyên đề hoàn chỉnh bao quát từ: Bản chất $\rightarrow$ Chiến lược $\rightarrow$ Bảng thiết lập $\rightarrow$ Hướng dẫn thao tác $\rightarrow$ Xử lý sự cố $\rightarrow$ Quy trình ra quyết định.
 2. **Định danh & Đặt tên file (Quy tắc ngắn gọn, dễ nhớ):**
-   - **Mã chuyên đề:** Đặt mã rõ ràng (`CD-001`, `CD-002`, `SL-001`, `HH-001`).
+   - **Mã chuyên đề:** Đặt mã rõ ràng (`KN-001`, `KN-002`, `SL-001`, `HH-001`).
    - **Tên file ngắn gọn, súc tích (Kebab-case):** CẤM đặt tên file dài dòng, lê thê. Chỉ dùng 2-4 từ khóa cốt lõi, phản ánh đúng bản chất chủ đề để người dùng nhìn lướt qua hoặc gõ tìm kiếm là nhớ ngay.
-     - *Ví dụ xấu:* `cd-001-cam-nang-thuc-chien-google-ads-khi-khong-can-thiep-website.md` (quá dài, khó nhớ, khó gõ).
-     - *Ví dụ chuẩn:* `cd-001-google-ads-blackbox.md` hoặc `cd-002-facebook-ads-pixel.md`.
+     - *Ví dụ xấu:* `kn-001-cam-nang-thuc-chien-google-ads-khi-khong-can-thiep-website.md` (quá dài, khó nhớ, khó gõ).
+     - *Ví dụ chuẩn:* `kn-001-google-ads-blackbox.md` hoặc `kn-002-facebook-ads-pixel.md`.
 
 3. **Quy chuẩn Metadata & Phân loại chủ đề (Topic Classification):**
    - Mọi tài liệu Markdown bắt buộc có trường **`Chủ đề:`** (hoặc `topic: ...`) ở phần đầu file (ngay sau tiêu đề / mã bài).

@@ -1,6 +1,6 @@
 # Google Ads Cho Traveloka & Trip.com
 
-> **Mã:** `CD-001`  
+> **Mã:** `KN-001`  
 > **Chủ đề:** Google Ads  
 > **Áp dụng:** Traveloka, Trip.com, Agoda, Booking.  
 > **Tình trạng:** Web đối tác, không đo được chuyển đổi về Google Ads.  
