@@ -1,5 +1,5 @@
 ---
-id: CD-006
+id: CD-005
 title: "Nguyên tắc làm việc với AI: Lưu ý cốt lõi, Prompting và kiểm soát Agent"
 topic: "AI"
 date: "2026-11-25"
