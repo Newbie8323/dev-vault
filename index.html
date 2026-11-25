@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Cẩm Nang Làm Việc</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   
   <!-- Premium Minimal Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -397,7 +400,8 @@
       </button>
 
       <!-- App Title -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
+        <img src="logo.png" alt="Logo" class="w-8 h-8 object-contain shrink-0 drop-shadow-sm hover:scale-105 transition-transform">
         <span class="font-heading font-bold text-sm tracking-tight text-slate-900 dark:text-white">Cẩm Nang Làm Việc</span>
         <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 hidden sm:inline">/ handbook</span>
       </div>
@@ -754,6 +758,16 @@
           <button onclick="printCurrentArticle()" id="printArticleBtn" title="In hoặc xuất tài liệu sang PDF" class="px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-1 transition-all">
             <i class="fa-solid fa-print text-[10px]"></i>
             <span class="hidden sm:inline">In/PDF</span>
+          </button>
+          <!-- Copy Raw Markdown Button -->
+          <button onclick="copyCurrentArticleMarkdown()" id="copyArticleMdBtn" title="Sao chép toàn bộ Markdown thô của bài viết" class="px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-1 transition-all">
+            <i class="fa-regular fa-copy text-[10px]"></i>
+            <span class="hidden sm:inline" id="copyArticleMdText">Copy MD</span>
+          </button>
+          <!-- Zen / Focus Mode Button -->
+          <button onclick="toggleZenMode()" id="zenModeBtn" title="Chế độ tập trung đọc toàn màn hình" class="px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-1 transition-all">
+            <i class="fa-solid fa-expand text-[10px]"></i>
+            <span class="hidden sm:inline">Focus</span>
           </button>
           <!-- Reset Checklist Button (hiển thị khi bài có checklist) -->
           <button onclick="resetArticleChecklist()" id="resetChecklistBtn" title="Đặt lại checklist" class="hidden px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 items-center gap-1 transition-all">
@@ -1350,6 +1364,46 @@
       window.print();
     }
 
+    // Copy raw markdown of current article
+    function copyCurrentArticleMarkdown() {
+      if (!selectedId) return;
+      const articles = (window.ARTICLES_DATABASE || []);
+      const item = articles.find(a => a.id === selectedId);
+      if (!item) return;
+
+      const raw = item.content || item.summary || '';
+      navigator.clipboard.writeText(raw).then(() => {
+        const textElem = document.getElementById('copyArticleMdText');
+        const originalText = textElem.innerText;
+        textElem.innerText = 'Đã chép!';
+        setTimeout(() => {
+          textElem.innerText = originalText;
+        }, 1800);
+      }).catch(err => {
+        alert('Không thể sao chép: ' + err.message);
+      });
+    }
+
+    // Zen / Focus Mode
+    let isZenMode = false;
+    function toggleZenMode() {
+      isZenMode = !isZenMode;
+      const sidebar = document.getElementById('handbookSidebar');
+      const header = document.querySelector('header');
+      const zenBtn = document.getElementById('zenModeBtn');
+      const previewContainer = document.getElementById('previewContainer');
+
+      if (isZenMode) {
+        if (sidebar && !sidebar.classList.contains('hidden')) sidebar.classList.add('hidden');
+        if (header) header.classList.add('hidden');
+        if (zenBtn) zenBtn.innerHTML = '<i class="fa-solid fa-compress text-[10px]"></i><span class="hidden sm:inline">Thoát</span>';
+      } else {
+        if (isSidebarOpen && sidebar) sidebar.classList.remove('hidden');
+        if (header) header.classList.remove('hidden');
+        if (zenBtn) zenBtn.innerHTML = '<i class="fa-solid fa-expand text-[10px]"></i><span class="hidden sm:inline">Focus</span>';
+      }
+    }
+
     // Filter Category on Home Page
     function setHomeCategoryFilter(cat) {
       currentHomeCategoryFilter = cat;
@@ -1677,11 +1731,13 @@
         const matchCat = currentFilter === 'all' || item.category === currentFilter;
         const matchTopic = currentTopicFilter === 'all' || item.topic === currentTopicFilter;
         const matchTags = Array.isArray(item.tags) && item.tags.some(t => t.toLowerCase().includes(cleanQuery));
+        const rawContent = (item.content || '').toLowerCase();
         const matchQuery = !query || 
           (item.id && item.id.toLowerCase().includes(query)) ||
           (item.title && item.title.toLowerCase().includes(query)) ||
           (item.topic && item.topic.toLowerCase().includes(query)) ||
           (item.summary && item.summary.toLowerCase().includes(query)) ||
+          rawContent.includes(query) ||
           matchTags;
         return matchCat && matchTopic && matchQuery;
       });
@@ -2939,7 +2995,24 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
     });
 
     // Init
+    // Tự động kết nối Server-Sent Events (SSE) để tự động reload khi markdown thay đổi
+    function initLiveReload() {
+      if (!window.EventSource) return;
+      try {
+        const es = new EventSource('/api/events');
+        es.addEventListener('reload', (e) => {
+          console.log('[LIVE RELOAD] Phát hiện thay đổi tài liệu, đang nạp lại trang...');
+          window.location.reload();
+        });
+        es.onerror = () => {
+          // Khi server tắt hoặc chạy qua file:// thì tự động đóng kết nối nhẹ nhàng
+          es.close();
+        };
+      } catch (err) {}
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      initLiveReload();
       initTheme();
       checkLocalhostStatus();
       updateTopicDropdown();

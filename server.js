@@ -13,6 +13,36 @@ const { YoutubeTranscript } = require('youtube-transcript');
 const PORT = 3000;
 const ROOT = __dirname;
 
+let sseClients = [];
+function notifyClients(event, data) {
+  const payload = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+  sseClients.forEach(client => {
+    try { client.write(payload); } catch (e) {}
+  });
+}
+
+// Watcher tự động chạy build-data.js khi các thư mục markdown thay đổi
+let buildDebounceTimer = null;
+const watchDirs = ['kinh-nghiem', 'sua-loi', 'hoc-hoi'];
+watchDirs.forEach(dirName => {
+  const targetDir = path.join(ROOT, dirName);
+  if (fs.existsSync(targetDir)) {
+    fs.watch(targetDir, { recursive: true }, (eventType, filename) => {
+      if (!filename || !filename.endsWith('.md')) return;
+      clearTimeout(buildDebounceTimer);
+      buildDebounceTimer = setTimeout(() => {
+        console.log(`[WATCHER] Phát hiện thay đổi trong ${filename}, đang đồng bộ data.js...`);
+        exec('node build-data.js', { cwd: ROOT }, (err) => {
+          if (!err) {
+            console.log('[WATCHER] Đồng bộ thành công, gửi tín hiệu reload tới client.');
+            notifyClients('reload', { file: filename });
+          }
+        });
+      }, 300);
+    });
+  }
+});
+
 // Hàm đọc Gemini API Key từ file .env nếu có
 function getEnvApiKey() {
   const envPath = path.join(ROOT, '.env');
@@ -239,7 +269,7 @@ const server = http.createServer(async (req, res) => {
         }
 
         const allowedDirs = {
-          'kinh-nghiem': { prefix: 'CD', dir: 'kinh-nghiem' },
+          'kinh-nghiem': { prefix: 'KN', dir: 'kinh-nghiem' },
           'sua-loi': { prefix: 'SL', dir: 'sua-loi' },
           'hoc-hoi': { prefix: 'HH', dir: 'hoc-hoi' }
         };
@@ -253,10 +283,10 @@ const server = http.createServer(async (req, res) => {
         const catDirPath = path.join(ROOT, catInfo.dir);
         if (!fs.existsSync(catDirPath)) fs.mkdirSync(catDirPath, { recursive: true });
 
-        // Tìm mã số tiếp theo
+        // Tìm mã số tiếp theo (hỗ trợ cả KN lẫn CD cũ)
         const files = fs.readdirSync(catDirPath);
         let maxNum = 0;
-        const numRegex = new RegExp(`^${catInfo.prefix.toLowerCase()}-(\\d+)`, 'i');
+        const numRegex = new RegExp(`^(?:${catInfo.prefix.toLowerCase()}|cd)-(\\d+)`, 'i');
         files.forEach(f => {
           const m = f.match(numRegex);
           if (m) {
@@ -310,6 +340,21 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ error: 'Lỗi tạo bài viết: ' + err.message }));
       }
+    });
+    return;
+  }
+
+  // API 5: Server-Sent Events (SSE) để tự động reload/đồng bộ khi markdown thay đổi
+  if (reqPath === '/api/events') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive'
+    });
+    res.write('data: {"connected":true}\n\n');
+    sseClients.push(res);
+    req.on('close', () => {
+      sseClients = sseClients.filter(c => c !== res);
     });
     return;
   }
