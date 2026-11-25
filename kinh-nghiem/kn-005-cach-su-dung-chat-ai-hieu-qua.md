@@ -1,75 +1,73 @@
-# Cách Sử Dụng Chat AI Hiệu Quả
+# Cách Làm Việc & Điều Khiển AI Hiệu Quả
 
 > **Mã:** `KN-005`  
 > **Chủ đề:** AI  
-> **Áp dụng:** ChatGPT, Claude, Gemini, DeepSeek trong công việc hàng ngày.  
-> **Mục tiêu:** Nắm nguyên tắc đặt câu hỏi (Prompting), kiểm soát ảo giác (Hallucination) và bảo mật dữ liệu.  
+> **Áp dụng:** Làm việc với Chat AI và Coding Agents (ChatGPT, Claude, Gemini, Cursor, Antigravity).  
+> **Mục tiêu:** Nắm vững tư duy giao việc, phong cách điều hướng qua feedback, gửi ảnh màn hình và kiểm soát đầu ra.  
 > **Ngày ghi:** 2026-11-25  
-> **Tags:** ai, chat-ai, chatgpt, gemini, claude, prompting, kinh-nghiem
+> **Tags:** ai, cach-dung-ai, dieu-khien-ai, feedback-loop, screenshot, thuc-chien
 
 ---
 
-## 1. Bản Chất Của Chat AI (Tránh Kỳ Vọng Sai)
+## 1. Tư Duy Cốt Lõi: Xem AI Là "Cộng Sự Chuyên Cần", Không Phải "Nhà Tiên Tri"
 
-Chat AI không phải là "người thông minh biết tuốt", mà là **cỗ máy dự đoán từ tiếp theo (Next Token Prediction)** dựa trên khối lượng dữ liệu khổng lồ nó đã đọc:
+Thực tế làm việc cho thấy: Bạn **không cần phải gõ một câu lệnh (Prompt) dài cả trang giấy** thì AI mới làm được việc. Cách người dùng thực chiến sử dụng AI hiệu quả luôn dựa trên 3 nguyên tắc:
 
-- **AI luôn có xu hướng "chiều lòng" người hỏi:** Nếu bạn hỏi *"Có phải Trái Đất hình vuông không?"* hoặc mớm sẵn câu trả lời sai, AI rất dễ hùa theo lý lẽ của bạn.
-- **Hiện tượng bịa chuyện (Hallucination):** Khi không biết, AI hiếm khi nói *"Tôi không biết"* mà sẽ tự bịa ra thông tin, số liệu, tên sách, thậm chí cả điều khoản luật nghe rất thuyết phục.
-- **Nguyên tắc "Rác vào - Rác ra" (Garbage In, Garbage Out):** Câu hỏi mơ hồ, thiếu dữ kiện thì câu trả lời nhận được chỉ là những đoạn văn chung chung, vô dụng.
-
----
-
-## 2. Những Lưu Ý Quan Trọng Khi Chat Hàng Ngày
-
-### 2.1. Tuyệt đối không đưa dữ liệu nhạy cảm (Zero Secret Leakage)
-- Không ném mật khẩu, thông tin thẻ tín dụng, API Key, file nội bộ chứa dữ liệu tài chính hoặc thông tin cá nhân của khách hàng vào khung chat.
-- Khi cần AI xử lý dữ liệu (ví dụ: file Excel khách hàng, báo cáo kinh doanh), hãy **ẩn danh hóa (Anonymize)**: thay tên thật bằng Khách A, Khách B; thay số điện thoại bằng dãy ngẫu nhiên.
-
-### 2.2. Kiểm chứng lại số liệu và công thức
-- AI tính nhẩm toán học và suy luận logic dạng chuỗi rất dễ nhầm lẫn. Với các phép tính doanh thu, hoa hồng, ROI, hãy yêu cầu AI:
-  1. Nêu rõ từng bước tính và công thức áp dụng.
-  2. Viết mã code (Python hoặc JavaScript) để tự chạy tính toán thay vì để AI tính nhẩm bằng văn bản.
-
-### 2.3. Bỏ thói quen nhận văn mẫu (Anti-AI Slop)
-Khi nhờ AI viết email, bài đăng hay báo cáo, kết quả mặc định thường chứa các từ ngữ sáo rỗng (*"Trong bối cảnh...", "Đột phá vượt bậc...", "Giải pháp toàn diện..."*). Luôn thêm câu chặn ngay trong lời nhắc:
-> *"Viết ngắn gọn, giọng văn tự nhiên như người đi làm trao đổi trực tiếp, không dùng từ ngữ quảng cáo hay sáo rỗng."*
+- **AI biết nhiều công cụ nhưng không có ngữ cảnh thực tế của bạn:** Nó không biết bạn thích font chữ nào, quy tắc dự án ra sao trừ khi bạn chỉ ra hoặc có file quy chuẩn trước.
+- **Làm việc theo vòng lặp (Feedback Loop):** Ra yêu cầu ngắn gọn $\rightarrow$ Xem kết quả $\rightarrow$ Bắt lỗi và yêu cầu chỉnh tiếp.
+- **Thẳng thắn chê và chỉ rõ điểm sai:** Khi AI làm lệch ý, đừng ngần ngại nói thẳng *"Không phải kiểu này"*, *"Bỏ phần đó đi"*, *"Sửa lại theo cách X"*. AI học ngữ cảnh chỉnh sửa cực nhanh qua từng lượt phản hồi.
 
 ---
 
-## 3. Công Thức Đặt Câu Hỏi (Prompt) Chuẩn: B-V-N-K
+## 2. Các Kỹ Thuật Điều Khiển AI Thực Tế (Proven Workflows)
 
-Để Chat AI trả lời đúng ý ngay trong 1-2 lượt chat thay vì phải sửa đi sửa lại, hãy áp dụng khung **B-V-N-K**:
+### 2.1. Đưa ra lựa chọn thay vì tự nghĩ giải pháp (Options & Decision-making)
+Khi gặp một vấn đề chưa rõ hướng giải quyết, đừng ép bản thân phải nghĩ sẵn giải pháp. Hãy bảo AI liệt kê các lựa chọn:
+> **Câu lệnh thực tế:** *"Vấn đề này xử lý thế nào? Cho tôi 2-3 phương án ưu và nhược điểm."*  
+> Sau khi AI đưa ra cách 1 và cách 2, bạn chỉ cần chốt: *"Làm cách 1"* hoặc *"Bạn chọn đi, tôi tin bạn"*.
 
-| Yếu tố | Ý nghĩa | Ví dụ |
-| :--- | :--- | :--- |
-| **B - Bối cảnh** | Giải thích bạn đang làm gì, cho ai | *"Tôi đang chạy Google Ads tìm kiếm cho ngành du lịch, ngân sách 5 triệu/tháng."* |
-| **V - Vai trò** | Chỉ định AI đóng vai ai | *"Hãy đóng vai chuyên gia tối ưu quảng cáo Google Ads thực chiến."* |
-| **N - Nhiệm vụ** | Yêu cầu hành động cụ thể | *"Hãy liệt kê 10 từ khóa phủ định cấp cụm từ để tránh người dùng tìm việc làm hoặc tải app miễn phí."* |
-| **K - Khuôn khổ** | Định dạng đầu ra mong muốn | *"Chỉ trả về dạng danh sách gạch đầu dòng, không giải thích lý thuyết dạo đầu."* |
+### 2.2. Giao tiếp bằng Ảnh chụp màn hình (Visual Feedback)
+Mô tả giao diện bằng lời thường rất tốn thời gian và dễ hiểu lầm. Cách nhanh nhất là:
+- **Chụp ảnh chỗ bị lỗi** (bị vỡ dòng, sai màu, lệch vị trí, icon xấu) và gửi thẳng vào khung chat.
+- Kèm theo câu lệnh ngắn: *"Chỗ này bị lỗi, sửa lại giúp tôi"* hoặc *"Chỉnh lại giống ảnh này"*.
+- AI thị giác (Multimodal) sẽ tự so sánh ảnh chụp với code hiện tại để tìm đúng file và dòng CSS/HTML cần sửa.
 
----
+### 2.3. Điều khiển theo kiểu "Cắt tỉa" (Iterative Pruning)
+Đừng cố bắt AI làm hoàn hảo 100% trong một lần trả lời:
+1. **Lượt 1 - Dựng khung thô:** Yêu cầu AI tạo bài viết hoặc tính năng cơ bản.
+2. **Lượt 2 - Cắt bỏ phần thừa:** Thấy phần nào dài dòng hoặc không đúng ý, bảo ngay: *"Xóa mục 005 đi"*, *"Bỏ đoạn giải thích dạo đầu"*.
+3. **Lượt 3 - Nắn lại cách dùng từ:** *"Check lại nội dung và cách dùng từ, viết ngắn lại như người đi làm nói chuyện"*.
 
-## 4. Các Mẹo Thực Tế Khi Chat Hàng Ngày
-
-### 4.1. Kỹ thuật "Phỏng vấn ngược" (Few-Shot Interview)
-Thay vì cố nghĩ ra một câu lệnh thật dài nhưng vẫn thiếu ý, hãy bảo AI hỏi lại bạn:
-> *"Tôi muốn viết một bản kế hoạch chạy affiliate quý tới. Trước khi viết, bạn hãy hỏi tôi 3 câu hỏi quan trọng nhất về ngân sách, mục tiêu và nguồn lực để có đủ dữ kiện lên kế hoạch."*
-
-### 4.2. Kỹ thuật chia nhỏ vấn đề (Step-by-Step)
-Đừng yêu cầu AI: *"Hãy làm cho tôi một kế hoạch marketing hoàn chỉnh"*. AI sẽ trả về một bài luận chung chung. Hãy chia thành từng bước:
-- **Lượt 1:** *"Xác định chân dung khách hàng mục tiêu cho sản phẩm X."*
-- **Lượt 2:** *"Dựa trên chân dung trên, liệt kê 5 nỗi đau lớn nhất của họ."*
-- **Lượt 3:** *"Viết 3 tiêu đề quảng cáo đánh trúng 3 nỗi đau đó."*
-
-### 4.3. Kỹ thuật đưa mẫu đối chiếu (Few-Shot Prompting)
-Cách nhanh nhất để AI viết đúng giọng của bạn là đưa cho nó một đoạn mẫu:
-> *"Dưới đây là một đoạn email tôi từng viết gửi đối tác: [dán đoạn mẫu]. Hãy viết một email mới với cùng giọng văn ngắn gọn, thẳng thắn như vậy để thông báo về việc hoãn lịch họp sang thứ 6."*
+### 2.4. Đóng vai để kiểm tra chéo (Role-Playing Review)
+Một trong những cách khai thác AI tốt nhất là bắt nó tự kiểm tra sản phẩm của chính nó hoặc của dự án:
+> **Câu lệnh thực tế:** *"Đóng vai QA kiểm thử lại toàn bộ dự án"*, hoặc *"Đóng vai khách hàng khó tính đọc lại bài viết này xem có chỗ nào khó hiểu không"*.
 
 ---
 
-## 5. Checklist An Toàn & Hiệu Quả Trước Khi Bấm Gửi (Send)
+## 3. Cách Dùng File Quy Chuẩn (AGENTS.md / Rules) Để Không Phải Nhắc Lại
 
-- [ ] **Bảo mật:** Đã xóa toàn bộ mật khẩu, API key, thông tin nhạy cảm khỏi câu hỏi chưa?
-- [ ] **Rõ ràng:** Đã cung cấp đủ bối cảnh (Context) thay vì hỏi câu cụt ngủn chưa?
-- [ ] **Giới hạn:** Đã ghi rõ định dạng mong muốn (bảng, danh sách gạch đầu dòng, code thuần) chưa?
-- [ ] **Kiểm chứng:** Với các số liệu hoặc sự kiện quan trọng, bạn đã đối chiếu lại nguồn tin cậy chưa?
+Nếu mỗi lần mở chat bạn đều phải gõ lại *"Viết ngắn gọn, không dùng từ sáo rỗng, code phải theo chuẩn X"*, bạn sẽ rất mệt. Giải pháp là tạo sẵn một file luật tại thư mục gốc:
+
+| Điều khoản trong File Luật | Tác dụng thực tế |
+| :--- | :--- |
+| **Quy định vai trò & văn phong** | AI tự động bỏ văn mẫu quảng cáo, vào thẳng vấn đề kỹ thuật. |
+| **Quy định cấu trúc đặt tên (Naming)** | AI tự biết dùng tiền tố `KN-xxx`, tên file kebab-case, không đặt tên linh tinh. |
+| **Quy định tự động kiểm tra (Pipeline)** | AI tự chạy lệnh build data và git status sau khi viết bài mà không cần nhắc. |
+
+---
+
+## 4. Những Bẫy Cần Tránh Khi Làm Việc Cùng AI
+
+- ❌ **Im lặng khi AI làm sai:** Nếu thấy AI làm lệch hướng, phải ngắt ngay và chỉnh lại, đừng để AI tiếp tục sinh code trên nền tảng sai.
+- ❌ **Giao phó các quyết định kinh doanh nhạy cảm:** AI có thể tính toán số liệu và đề xuất phương án, nhưng quyền duyệt chi phí quảng cáo hay rủi ro tiền bạc bắt buộc do con người quyết định.
+- ❌ **Đưa thông tin bảo mật vào chat:** Luôn giữ nguyên tắc xóa API Key, mật khẩu, file `.env` trước khi gửi dữ liệu cho AI.
+
+---
+
+## 5. Checklist Vòng Lặp Làm Việc Chuẩn Với AI
+
+- [ ] **Bước 1 - Giao việc:** Nêu mục tiêu ngắn gọn, có thể đưa ảnh hoặc file mẫu nếu có.
+- [ ] **Bước 2 - Phản hồi (Feedback):** Thấy chỗ nào chưa ưng ý (dài dòng, sai màu, lệch layout) thì phản hồi trực diện.
+- [ ] **Bước 3 - Kiểm thử chéo:** Yêu cầu AI đóng vai QA rà soát lại lỗi logic hoặc lỗi hiển thị.
+- [ ] **Bước 4 - Tinh gọn:** Cắt bỏ các phần thừa, kiểm tra lại văn phong cho tự nhiên.
+- [ ] **Bước 5 - Chốt & Lưu:** Xác nhận kết quả và lưu vết (commit Git hoặc cập nhật tài liệu).
