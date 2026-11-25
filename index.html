@@ -337,6 +337,52 @@
     .doc-content tr:last-child td {
       border-bottom: none;
     }
+    /* Print Optimization for PDF Export */
+    @media print {
+      header, aside, #previewHeader, #tocDrawer, #tocOverlay, #aiAssistantDrawer, #nav-home, #nav-handbook, #nav-youtube, #sidebarToggleBtn, #tocBtn, #aiAssistantBtn, #localhostQuickLink, #quickSearchHint, .copy-btn {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      main, #view-handbook, #previewContainer {
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      #previewContent {
+        max-width: 100% !important;
+        padding-bottom: 0 !important;
+      }
+      .doc-content h1 {
+        margin-top: 0 !important;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #000;
+      }
+      .table-wrapper {
+        box-shadow: none !important;
+        border: 1px solid #333 !important;
+        overflow-x: visible !important;
+      }
+      .doc-content table {
+        min-width: 100% !important;
+        page-break-inside: avoid;
+      }
+      .doc-content pre {
+        border: 1px solid #666 !important;
+        background: #F8FAFC !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+      }
+      .checklist-checkbox {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
   </style>
 </head>
 <body class="h-full bg-white dark:bg-[#090D16] font-body text-[#1E293B] dark:text-[#E2E8F0] transition-colors duration-150 flex flex-col antialiased">
@@ -538,14 +584,23 @@
           
           <!-- Recent Articles Section -->
           <div class="bg-white dark:bg-[#0B0F19] rounded-xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-xs">
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <h2 class="text-sm font-bold font-heading text-slate-900 dark:text-white flex items-center gap-2">
                 <i class="fa-solid fa-clock-rotate-left text-blue-500"></i>
                 <span>Tài Liệu Mới Cập Nhật</span>
               </h2>
-              <button onclick="goToCategory('all')" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">
-                Xem tất cả
-              </button>
+              
+              <!-- Quick Filter Pills on Home -->
+              <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-lg text-[11px] font-medium">
+                <button onclick="setHomeCategoryFilter('all')" id="home-filter-all" class="px-2.5 py-0.5 rounded bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs">Tất cả</button>
+                <button onclick="setHomeCategoryFilter('pinned')" id="home-filter-pinned" class="px-2.5 py-0.5 rounded text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1">
+                  <i class="fa-solid fa-star text-amber-400 text-[10px]"></i>
+                  <span>Đã ghim</span>
+                </button>
+                <button onclick="setHomeCategoryFilter('kinh-nghiem')" id="home-filter-kinh-nghiem" class="px-2.5 py-0.5 rounded text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Kinh nghiệm</button>
+                <button onclick="setHomeCategoryFilter('sua-loi')" id="home-filter-sua-loi" class="px-2.5 py-0.5 rounded text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Sửa lỗi</button>
+                <button onclick="setHomeCategoryFilter('hoc-hoi')" id="home-filter-hoc-hoi" class="px-2.5 py-0.5 rounded text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Học hỏi</button>
+              </div>
             </div>
 
             <div id="homeRecentArticlesList" class="divide-y divide-slate-100 dark:divide-slate-800/60">
@@ -689,6 +744,16 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <div id="previewFilePath" class="truncate max-w-[150px] lg:max-w-[220px] text-slate-400 dark:text-slate-500 hidden md:block text-[11px]"></div>
+          <!-- Pin/Favorite Button -->
+          <button onclick="togglePinCurrentArticle()" id="pinArticleBtn" title="Ghim bài viết này" class="px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-950/40 text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-1 transition-all">
+            <i id="pinArticleIcon" class="fa-regular fa-star"></i>
+            <span id="pinArticleText">Ghim</span>
+          </button>
+          <!-- Print/Export PDF Button -->
+          <button onclick="printCurrentArticle()" id="printArticleBtn" title="In hoặc xuất tài liệu sang PDF" class="px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-1 transition-all">
+            <i class="fa-solid fa-print text-[10px]"></i>
+            <span class="hidden sm:inline">In/PDF</span>
+          </button>
           <!-- Reset Checklist Button (hiển thị khi bài có checklist) -->
           <button onclick="resetArticleChecklist()" id="resetChecklistBtn" title="Đặt lại checklist" class="hidden px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 items-center gap-1 transition-all">
             <i class="fa-solid fa-rotate-right text-[10px]"></i>
@@ -744,6 +809,25 @@
 
       <!-- Reading Scrollable Area -->
       <div id="previewContainer" class="flex-1 overflow-y-auto px-4 py-8 sm:px-8 md:px-12 lg:px-16 scroll-smooth">
+        <!-- Checklist Progress Banner (Hiển thị khi bài có checklist) -->
+        <div id="checklistProgressBanner" class="max-w-4xl mx-auto mb-6 p-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 hidden items-center justify-between gap-4 transition-all">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs shrink-0 font-bold">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-900 dark:text-white">Tiến độ Checklist:</span>
+                <span id="checklistProgressText" class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400">0/0 việc (0%)</span>
+              </div>
+              <div class="w-48 sm:w-64 bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
+                <div id="checklistProgressBar" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:inline italic">Đã lưu tự động</span>
+        </div>
+
         <div id="previewContent" class="max-w-4xl mx-auto doc-content pb-28">
           <!-- Rendered Markdown -->
         </div>
@@ -1023,6 +1107,7 @@
   <script>
     let currentFilter = 'all';
     let currentTopicFilter = 'all';
+    let currentHomeCategoryFilter = 'all';
     let selectedId = null;
     let isSidebarOpen = true;
     let isTOCOpen = false;
@@ -1092,9 +1177,83 @@
       }
     }
 
+    // Helper Pinned Articles in localStorage
+    function getPinnedArticles() {
+      try {
+        return JSON.parse(localStorage.getItem('pinned_articles') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function togglePinArticle(id, event) {
+      if (event) event.stopPropagation();
+      let pins = getPinnedArticles();
+      if (pins.includes(id)) {
+        pins = pins.filter(x => x !== id);
+      } else {
+        pins.push(id);
+      }
+      localStorage.setItem('pinned_articles', JSON.stringify(pins));
+      
+      // Update UI
+      if (currentView === 'home') renderHomeDashboard();
+      if (currentView === 'handbook') {
+        renderList();
+        updatePinButtonState();
+      }
+    }
+
+    function togglePinCurrentArticle() {
+      if (!selectedId) return;
+      togglePinArticle(selectedId);
+    }
+
+    function updatePinButtonState() {
+      const pinBtn = document.getElementById('pinArticleBtn');
+      const pinIcon = document.getElementById('pinArticleIcon');
+      const pinText = document.getElementById('pinArticleText');
+      if (!pinBtn || !selectedId) return;
+
+      const pins = getPinnedArticles();
+      const isPinned = pins.includes(selectedId);
+
+      if (isPinned) {
+        pinIcon.className = "fa-solid fa-star text-amber-400";
+        pinText.innerText = "Đã ghim";
+        pinBtn.className = "px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-300 dark:border-amber-700/60 flex items-center gap-1 transition-all";
+      } else {
+        pinIcon.className = "fa-regular fa-star";
+        pinText.innerText = "Ghim";
+        pinBtn.className = "px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-950/40 text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-1 transition-all";
+      }
+    }
+
+    // Print current article
+    function printCurrentArticle() {
+      window.print();
+    }
+
+    // Filter Category on Home Page
+    function setHomeCategoryFilter(cat) {
+      currentHomeCategoryFilter = cat;
+      ['all', 'pinned', 'kinh-nghiem', 'sua-loi', 'hoc-hoi'].forEach(c => {
+        const btn = document.getElementById('home-filter-' + c);
+        if (btn) {
+          if (c === cat) {
+            btn.className = "px-2.5 py-0.5 rounded bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs";
+          } else {
+            btn.className = "px-2.5 py-0.5 rounded text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white";
+          }
+        }
+      });
+      renderHomeDashboard();
+    }
+
     // Render Home Dashboard stats, topics, tags & recent articles
     function renderHomeDashboard() {
       const articles = (window.ARTICLES_DATABASE || []);
+      const pinnedList = getPinnedArticles();
       
       // 1. Counts
       const knArticles = articles.filter(a => a.category === 'kinh-nghiem');
@@ -1111,13 +1270,21 @@
       if (elSl) elSl.innerText = `${slArticles.length} bài`;
       if (elHh) elHh.innerText = `${hhArticles.length} bài`;
 
-      // 2. Recent Articles List
+      // 2. Recent Articles List (Applying home category filter)
       const recentListContainer = document.getElementById('homeRecentArticlesList');
       if (recentListContainer) {
-        if (articles.length === 0) {
-          recentListContainer.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">Chưa có bài viết nào.</div>';
+        let displayArticles = articles;
+        if (currentHomeCategoryFilter === 'pinned') {
+          displayArticles = articles.filter(a => pinnedList.includes(a.id));
+        } else if (currentHomeCategoryFilter !== 'all') {
+          displayArticles = articles.filter(a => a.category === currentHomeCategoryFilter);
+        }
+
+        if (displayArticles.length === 0) {
+          recentListContainer.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">Không có bài viết nào trong mục này.</div>';
         } else {
-          recentListContainer.innerHTML = articles.map(item => {
+          recentListContainer.innerHTML = displayArticles.map(item => {
+            const isPinned = pinnedList.includes(item.id);
             const catBadgeClass = item.category === 'kinh-nghiem'
               ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
               : (item.category === 'sua-loi' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20');
@@ -1126,12 +1293,16 @@
             return `
               <div onclick="openArticleFromHome('${item.id}')" class="py-3 px-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer flex items-center justify-between gap-3 group">
                 <div class="flex items-center gap-3 min-w-0">
+                  <button onclick="togglePinArticle('${item.id}', event)" title="${isPinned ? 'Bỏ ghim' : 'Ghim bài'}" class="p-1 rounded text-xs transition-colors shrink-0 ${isPinned ? 'text-amber-400 hover:text-slate-400' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}">
+                    <i class="${isPinned ? 'fa-solid fa-star' : 'fa-regular fa-star'}"></i>
+                  </button>
                   <span class="font-mono text-xs font-bold px-2 py-0.5 rounded border shrink-0 ${catBadgeClass}">
                     ${item.id}
                   </span>
                   <div class="min-w-0">
-                    <h4 class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate transition-colors">
-                      ${item.title}
+                    <h4 class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate transition-colors flex items-center gap-1.5">
+                      <span>${item.title}</span>
+                      ${isPinned ? '<span class="text-[9px] font-mono px-1 py-0.2 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-normal">Ghim</span>' : ''}
                     </h4>
                     <div class="flex items-center gap-2 mt-0.5 text-[11px] text-slate-400 font-mono">
                       <span>${catName}</span>
@@ -1480,9 +1651,13 @@
       });
     }
 
-    // Setup Interactive Checklists with LocalStorage Persistence
+    // Setup Interactive Checklists with LocalStorage Persistence & Progress Bar
     function setupInteractiveChecklists(contentElem, articleId) {
       const resetBtn = document.getElementById('resetChecklistBtn');
+      const progressBanner = document.getElementById('checklistProgressBanner');
+      const progressText = document.getElementById('checklistProgressText');
+      const progressBar = document.getElementById('checklistProgressBar');
+
       const storageKey = `checklist_${articleId}`;
       let savedState = {};
       try {
@@ -1493,27 +1668,64 @@
 
       let checklistCount = 0;
       const listItems = contentElem.querySelectorAll('li');
+      const checklistCheckboxes = [];
+
+      function updateProgressUI() {
+        if (!progressBanner || checklistCount === 0) {
+          if (progressBanner) progressBanner.classList.add('hidden');
+          return;
+        }
+        let completedCount = 0;
+        checklistCheckboxes.forEach(cb => {
+          if (cb.checked) completedCount++;
+        });
+
+        const percent = Math.round((completedCount / checklistCount) * 100);
+        progressText.innerText = `${completedCount}/${checklistCount} việc (${percent}%)`;
+        progressBar.style.width = `${percent}%`;
+        
+        if (percent === 100) {
+          progressBar.className = "bg-emerald-500 h-full rounded-full transition-all duration-300";
+        } else {
+          progressBar.className = "bg-blue-600 h-full rounded-full transition-all duration-300";
+        }
+        progressBanner.classList.remove('hidden');
+        progressBanner.classList.add('flex');
+      }
 
       listItems.forEach((li, idx) => {
-        const text = li.innerHTML.trim();
-        // Kiểm tra xem item có phải checklist [ ] hoặc [x] không
-        const isUnchecked = text.startsWith('[ ] ') || text.startsWith('&#91; &#93; ');
-        const isChecked = text.startsWith('[x] ') || text.startsWith('[X] ') || text.startsWith('&#91;x&#93; ');
+        let rawHtml = li.innerHTML.trim();
+        // Kiểm tra xem item có checkbox HTML của marked (vd: <input type="checkbox"...>) hoặc text [ ] / [x] không
+        const hasInputCheckbox = li.querySelector('input[type="checkbox"]');
+        const isUncheckedText = rawHtml.startsWith('[ ] ') || rawHtml.startsWith('&#91; &#93; ');
+        const isCheckedText = rawHtml.startsWith('[x] ') || rawHtml.startsWith('[X] ') || rawHtml.startsWith('&#91;x&#93; ');
 
-        if (isUnchecked || isChecked) {
+        if (hasInputCheckbox || isUncheckedText || isCheckedText) {
           checklistCount++;
-          const cleanText = text.replace(/^(\[ \]|\[x\]|\[X\]|&#91; &#93;|&#91;x&#93;)\s*/, '');
+          let isInitialChecked = false;
+          let cleanHtml = rawHtml;
+
+          if (hasInputCheckbox) {
+            isInitialChecked = hasInputCheckbox.checked;
+            // Xóa input checkbox cũ do marked sinh ra để thay thế bằng UI tương tác chuẩn
+            cleanHtml = rawHtml.replace(/<input[^>]*type=["']checkbox["'][^>]*>/i, '').trim();
+          } else {
+            isInitialChecked = isCheckedText;
+            cleanHtml = rawHtml.replace(/^(\[ \]|\[x\]|\[X\]|&#91; &#93;|&#91;x&#93;)\s*/, '').trim();
+          }
+
           const itemKey = `item_${idx}`;
-          const currentChecked = (itemKey in savedState) ? savedState[itemKey] : isChecked;
+          const currentChecked = (itemKey in savedState) ? savedState[itemKey] : isInitialChecked;
 
           li.className = 'checklist-item list-none';
           li.innerHTML = `
             <input type="checkbox" class="checklist-checkbox" ${currentChecked ? 'checked' : ''} data-key="${itemKey}" />
-            <span class="checklist-text ${currentChecked ? 'checked' : ''}">${cleanText}</span>
+            <span class="checklist-text ${currentChecked ? 'checked' : ''}">${cleanHtml}</span>
           `;
 
           const checkbox = li.querySelector('.checklist-checkbox');
           const spanText = li.querySelector('.checklist-text');
+          checklistCheckboxes.push(checkbox);
 
           const updateCheck = (checked) => {
             checkbox.checked = checked;
@@ -1524,6 +1736,8 @@
             try {
               localStorage.setItem(storageKey, JSON.stringify(savedState));
             } catch (e) {}
+
+            updateProgressUI();
           };
 
           checkbox.onchange = (e) => {
@@ -1539,13 +1753,20 @@
         }
       });
 
-      if (resetBtn) {
-        if (checklistCount > 0) {
+      if (checklistCount > 0) {
+        if (resetBtn) {
           resetBtn.classList.remove('hidden');
           resetBtn.classList.add('flex');
-        } else {
+        }
+        updateProgressUI();
+      } else {
+        if (resetBtn) {
           resetBtn.classList.add('hidden');
           resetBtn.classList.remove('flex');
+        }
+        if (progressBanner) {
+          progressBanner.classList.add('hidden');
+          progressBanner.classList.remove('flex');
         }
       }
     }
@@ -1700,6 +1921,9 @@
 
       // Scroll top
       document.getElementById('previewContainer').scrollTop = 0;
+
+      // Update Pin Button State
+      updatePinButtonState();
 
       // Đóng chế độ edit nếu đang mở bài cũ
       if (isEditingArticle) {
