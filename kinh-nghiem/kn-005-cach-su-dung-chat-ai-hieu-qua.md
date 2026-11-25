@@ -3,7 +3,7 @@
 > **Mã:** `KN-005`  
 > **Chủ đề:** AI  
 > **Áp dụng:** Làm việc với Chat AI và Coding Agents (ChatGPT, Claude, Gemini, Cursor, Antigravity).  
-> **Mục tiêu:** Nắm vững tư duy giao việc, phong cách điều hướng qua feedback, gửi ảnh màn hình và kiểm soát đầu ra.  
+> **Mục tiêu:** Nắm vững tư duy giao việc, phong cách điều hướng qua feedback, gửi ảnh màn hình, những điểm cần cải thiện để tránh rủi ro.  
 > **Ngày ghi:** 2026-11-25  
 > **Tags:** ai, cach-dung-ai, dieu-khien-ai, feedback-loop, screenshot, thuc-chien
 
@@ -56,11 +56,22 @@ Nếu mỗi lần mở chat bạn đều phải gõ lại *"Viết ngắn gọn,
 
 ---
 
-## 4. Những Bẫy Cần Tránh Khi Làm Việc Cùng AI
+## 4. Những Điểm Cần Cải Thiện Khi Giao Việc Cho AI (Self-Improvement)
 
-- ❌ **Im lặng khi AI làm sai:** Nếu thấy AI làm lệch hướng, phải ngắt ngay và chỉnh lại, đừng để AI tiếp tục sinh code trên nền tảng sai.
-- ❌ **Giao phó các quyết định kinh doanh nhạy cảm:** AI có thể tính toán số liệu và đề xuất phương án, nhưng quyền duyệt chi phí quảng cáo hay rủi ro tiền bạc bắt buộc do con người quyết định.
-- ❌ **Đưa thông tin bảo mật vào chat:** Luôn giữ nguyên tắc xóa API Key, mật khẩu, file `.env` trước khi gửi dữ liệu cho AI.
+Dù phong cách ra lệnh nhanh và ngắn gọn mang lại hiệu quả cao, người điều khiển AI cần cải thiện 3 điểm sau để tránh rủi ro hệ thống:
+
+### 4.1. Cẩn trọng với lệnh gõ tắt ở các tác vụ "Phá hủy" (Destructive Actions)
+- Gõ tắt hoặc lỗi chính tả ở lệnh thảo luận bình thường (như *"xóa cái 005 đu"*, *"sủ dụng"*, gõ chữ `t` rồi gửi ảnh) không gây nguy hiểm vì AI có thể tự đoán ngữ cảnh.
+- **Tuy nhiên**, với các lệnh liên quan đến: xóa file (`rm`), xóa dữ liệu bảng (`DROP`, `DELETE`), ghi đè Git (`git reset --hard`, `git push --force`), gõ lệnh quá vắn tắt hoặc không rõ ràng có thể khiến Agent hiểu nhầm và xóa nhầm dữ liệu quan trọng không thể khôi phục.
+- **Nguyên tắc:** Lệnh bình thường có thể gõ vắn tắt, nhưng lệnh xóa/sửa hệ thống lớn bắt buộc phải nêu rõ tên file/đối tượng mục tiêu.
+
+### 4.2. Giữ quyền quyết định các quy tắc nghiệp vụ cốt lõi
+- Câu lệnh *"Bạn chọn đi, tôi tin bạn"* rất tốt khi cần chọn nhanh thư viện CSS, sửa cú pháp code hay format văn bản.
+- **Nhưng với bài toán nghiệp vụ:** Công thức hoa hồng, tỷ lệ hoàn hủy, ngưỡng dừng lỗ quảng cáo, cấu trúc cơ sở dữ liệu... bạn nên là người ra quyết định cuối cùng. AI luôn ưu tiên chọn phương án "tiện làm nhất" về mặt code, chứ không nhất thiết là phương án "tối ưu nhất" cho bài toán tiền bạc của bạn.
+
+### 4.3. Kiểm soát dung lượng ngữ cảnh định kỳ (`/compact`)
+- Trong một phiên làm việc kéo dài qua nhiều lượt cắt tỉa, sửa đổi và gửi ảnh, ngữ cảnh (Context Window) sẽ đầy lên nhanh chóng.
+- Khi thấy AI bắt đầu phản hồi chậm hoặc có dấu hiệu quên các quy tắc đã dặn ở đầu buổi, hãy chủ động dùng lệnh `/compact` để cô đọng lại bộ nhớ trước khi giao các tác vụ phức tạp tiếp theo.
 
 ---
 
