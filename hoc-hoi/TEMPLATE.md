@@ -1,24 +1,33 @@
-# 💡 [MÃ_CHỦ_ĐỀ]: [TÊN CÔNG NGHỆ / KHÁM PHÁ MỚI]
+# 📌 [HH-xxx]: [TIÊU ĐỀ KHÁI NIỆM / KIẾN THỨC NỀN TẢNG]
 
-- **Chủ đề:** [AI | Kỹ thuật | Marketing...]
-- **Ngày tìm hiểu:** YYYY-MM-DD
-- **Nguồn tham khảo:** Link/Sách/Tài liệu
-- **Tags:** #new-tech #learning #research
+- **Chủ đề:** [AI | Google Ads | Kỹ thuật | Affiliate...]
+- **Ngày ghi:** YYYY-MM-DD
+- **Lĩnh vực / Công nghệ:** #tag1 #tag2
+- **Mức độ quan trọng:** ⭐⭐⭐
 
 ---
 
-### 1. Nó là gì và giải quyết vấn đề gì? (What & Why)
-*Tóm tắt ngắn gọn trong 2-3 câu, bản chất của công nghệ/kỹ thuật này.*
+### 1. Khái Niệm & Bản Chất Cốt Lõi (Core Concepts)
+*Giải thích trực diện bản chất khái niệm là gì (What is it) bằng ngôn ngữ kỹ thuật gãy gọn, không ví von hoa mỹ, không văn phong quảng cáo.*
 
-### 2. Điểm nổi bật & So sánh (Pros/Cons & Comparison)
-- **Ưu điểm vượt trội:**
-- **Nhược điểm / Hạn chế:**
-- **So với giải pháp cũ:**
+---
 
-### 3. Ví dụ áp dụng nhanh (Quickstart / Code Snippet)
-```
-[Đoạn code demo hoặc ví dụ thực tế]
-```
+### 2. So Sánh & Phân Biệt Ranh Giới (Comparison & Boundaries)
+*So sánh khái niệm này với các khái niệm tương đương hoặc dễ gây nhầm lẫn.*
 
-### 4. Tiềm năng ứng dụng vào công việc (Actionable Idea)
-*Ý tưởng áp dụng vào các dự án hiện tại của mình.*
+| Khái niệm | Bản chất | Khác biệt mấu chốt |
+| :--- | :--- | :--- |
+| **Khái niệm A** | ... | ... |
+| **Khái niệm B** | ... | ... |
+
+---
+
+### 3. Cơ Chế Hoạt Động (How It Works)
+*Giải thích luồng hoạt động, cấu tạo hoặc kiến trúc bên trong (dùng Flowchart Mermaid hoặc bảng tóm tắt nếu cần).*
+
+---
+
+### 4. Bản Đồ Ứng Dụng (When To Use What)
+- **Khi nào nên dùng A:** ...
+- **Khi nào nên dùng B:** ...
+- **Hiểu lầm thường gặp (Common Misconceptions):** ...

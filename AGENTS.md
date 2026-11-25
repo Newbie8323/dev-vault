@@ -13,10 +13,24 @@
   - **Tiêu đề cực ngắn gọn, tự nhiên:** Không đặt tiêu đề giật gân, đao to búa lớn kiểu "Cẩm Nang Thực Chiến Toàn Diện Từ A-Z", "Bản Chất Sống Còn", "Chìa Khóa Vàng". Chỉ dùng tên trực diện: `Google Ads Cho Traveloka & Trip.com`, `Google Ads Cho Shopee Affiliate`.
   - **Bỏ văn phong quảng cáo / AI:** Cấm dùng các mẫu câu "Not X but Y" ("Không chỉ là X mà còn là Y"), câu chốt một dòng kịch tính ("Đó mới là thắng lợi thực sự"), hoặc câu dạo đầu rườm rà ("Hãy cùng đi sâu vào...").
   - **Vào thẳng việc:** Nêu thẳng tình huống, số liệu, bảng cột và các bước thao tác thực tế. Viết như một kỹ sư ghi chép cho chính mình.
-  - *Phân loại thư mục:*
-    - [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/): Cẩm nang chuyên đề thực chiến, quy trình chuẩn, hướng dẫn toàn diện (Playbooks, Deep Dives).
-    - [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/): Nhật ký xử lý lỗi thực tế, nguyên nhân gốc rễ (Root cause), kịch bản tái hiện tối thiểu, cách khắc phục, checklist phòng ngừa.
-    - [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/): Nghiên cứu công nghệ mới, thử nghiệm ý tưởng, tài liệu tham khảo hay.
+  - *Phân loại & Tiêu chí ranh giới rõ ràng giữa 3 thư mục:*
+    - [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/) (`KN-xxx`): **Quy trình & Phương pháp thực chiến (How-to & SOP)**.
+      - *Bản chất:* Những gì đã làm thực tế, đúc rút thành công thức, quy trình từng bước, bảng thiết lập mẫu, checklist kiểm soát chất lượng.
+      - *Mục đích:* Mở ra làm theo ngay mà không cần suy nghĩ lại từ đầu.
+      - *Ví dụ:* Quy trình chạy Ads Traveloka (`KN-001`), Hướng dẫn phối hợp với AI (`KN-005`).
+    - [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/) (`SL-xxx`): **Phân tích sự cố kỹ thuật & Cách khắc phục (Post-mortems & Troubleshooting)**.
+      - *Bản chất:* Xử lý bug, lỗi phần mềm, hệ thống hỏng, sự cố hiển thị hoặc build code cụ thể.
+      - *Cấu trúc:* Hiện tượng lỗi $\rightarrow$ Nguyên nhân gốc rễ (Root Cause) $\rightarrow$ Giải pháp & Code Diff $\rightarrow$ Checklist phòng ngừa.
+      - *Ví dụ:* Lỗi Markdown KaTeX (`SL-001`), Lỗi vỡ giao diện Flexbox & Parser Node.js (`SL-002`).
+    - [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/) (`HH-xxx`): **Khái niệm, Lý thuyết nền tảng & Nghiên cứu (What & Why / TIL / R&D)**.
+      - *Bản chất:* Tìm hiểu công nghệ mới, giải thích bản chất thuật ngữ, so sánh các trường phái/công cụ, tài liệu lý thuyết tham khảo.
+      - *Mục đích:* Giúp hiểu đúng bản chất để đưa ra quyết định kiến trúc hoặc định hướng học tập, không phải hướng dẫn từng bước.
+      - *Ví dụ:* Phân biệt Chatbot vs AI Agent và hệ sinh thái LLM (`HH-001`).
+
+  - *Quy tắc quyết định nhanh (Decision Flow):*
+    1. Có phải lỗi kỹ thuật cụ thể vừa xảy ra cần sửa không? $\rightarrow$ **`sua-loi/` (`SL-xxx`)**.
+    2. Có phải quy trình làm việc/SOP/checklist để làm theo không? $\rightarrow$ **`kinh-nghiem/` (`KN-xxx`)**.
+    3. Có phải kiến thức, định nghĩa, cơ chế hoạt động, so sánh công nghệ không? $\rightarrow$ **`hoc-hoi/` (`HH-xxx`)**.
 - **Tiêu chuẩn giao diện theo repo `ui-ux-repo` & `impeccable-repo` (Web App & Reader):**
   - **Nhất quán hệ thống Design Token:** Đồng bộ bảng màu Dark Mode hiện đại (nền `#0b0f19`, card `#111827`, border `#1f2937`, accent `#38bdf8`), typography rõ ràng, phân cấp thị giác mạch lạc.
   - **Công thái học (Ergonomics) & Tiện dụng:** Phím tắt tra cứu (`K`), split-view live preview cho editor, modal tập trung, trạng thái loading/skeleton mượt mà.

@@ -1,6 +1,6 @@
-# 🚨 [MÃ_LỖI]: [TÊN LỖI / HIỆN TƯỢNG RÕ RÀNG]
+# 📌 [SL-xxx]: [TIÊU ĐỀ SỰ CỐ / LỖI KỸ THUẬT]
 
-- **Chủ đề:** [Kỹ thuật | API | Hệ thống...]
+- **Chủ đề:** [Kỹ thuật | Google Ads | AI | Hệ thống...]
 - **Ngày ghi:** YYYY-MM-DD
 - **Môi trường & Phiên bản:** OS, Node.js/Python version, Package version...
 - **Mức độ ảnh hưởng:** Critical | High | Medium | Low
@@ -8,21 +8,21 @@
 
 ---
 
-### 1. Hiện tượng & Triệu chứng (Symptom & Feedback Loop)
+### 1. Hiện Tượng & Triệu Chứng (Symptom & Feedback Loop)
 > *Trích dẫn chính xác log lỗi, mã trạng thái HTTP hoặc câu lệnh chạy bị fail.*
 
 ```text
 [Dán chính xác log lỗi hoặc thông báo lỗi tại đây]
 ```
 
-- **Câu lệnh tái hiện lỗi (Minimal Reproducible Command):**
+- **Kịch bản tái hiện tối thiểu (Minimal Reproducible Scenario):**
 ```bash
-# Câu lệnh hoặc kịch bản chạy tối thiểu gây ra lỗi
+# Câu lệnh hoặc thao tác tối thiểu gây ra lỗi
 ```
 
 ---
 
-### 2. Nguyên nhân gốc rễ (Root Cause)
+### 2. Nguyên Nhân Gốc Rễ (Root Cause)
 *Giải thích cơ chế cốt lõi khiến lỗi phát sinh (không đoán mò hay nói chung chung).*
 
 - **Bản chất kỹ thuật:** ...
@@ -30,11 +30,12 @@
 
 ---
 
-### 3. Giải pháp & Các bước khắc phục (Solution & Fix)
+### 3. Giải Pháp & Khắc Phục (Resolution & Code Diff)
 
 #### A. Cách sửa trực tiếp (The Fix)
-```bash
-# Code hoặc lệnh sửa cụ thể
+```diff
+- // Code hoặc cấu hình gây lỗi
++ // Code hoặc cấu hình đã sửa chuẩn
 ```
 
 #### B. Kiểm chứng sau khi sửa (Verification)
@@ -42,7 +43,7 @@
 
 ---
 
-### 4. Checklist phòng ngừa & Bài học hồi quy (Prevention & Regression)
+### 4. Checklist Phòng Ngừa & Bài Học Hồi Quy (Prevention & Regression)
 - [ ] **Rào chắn tự động:** Bổ sung test / lint / type-check để bắt lỗi nếu lặp lại.
 - [ ] **Lưu ý trong tài liệu / config:** ...
 - ⚠️ **Cạm bẫy:** Điểm dễ làm sai khiến lỗi quay trở lại.
