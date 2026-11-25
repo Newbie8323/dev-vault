@@ -181,11 +181,26 @@
       margin: 1.5rem 0;
       border: 1px solid #E2E8F0;
       border-radius: 0.6rem;
-      overflow: hidden;
+      overflow-x: auto;
+      display: block;
+    }
+    .dark .doc-content table {
+      border-color: #1F2937;
     }
     .doc-content table th,
     .doc-content table td {
       padding: 0.75rem 1rem;
+      vertical-align: top;
+    }
+    /* Chống co hẹp cột 1 và cột 2 của các bảng định nghĩa */
+    .doc-content table td:first-child,
+    .doc-content table th:first-child {
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .doc-content table td:nth-child(2),
+    .doc-content table th:nth-child(2) {
+      white-space: nowrap;
     }
     /* Chống rớt dòng cho công thức KaTeX inline */
     .katex {
