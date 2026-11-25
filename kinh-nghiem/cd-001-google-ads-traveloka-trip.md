@@ -1,7 +1,7 @@
 # Google Ads Cho Traveloka & Trip.com
 
 > **Mã:** `CD-001`  
-> **Chủ đề:** Google Ads & Tracking  
+> **Chủ đề:** Google Ads  
 > **Áp dụng:** Traveloka, Trip.com, Agoda, Booking.  
 > **Tình trạng:** Web đối tác, không đo được chuyển đổi về Google Ads.  
 > **Ngày ghi:** 2026-11-23  

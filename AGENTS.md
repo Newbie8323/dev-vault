@@ -35,12 +35,13 @@
 
 3. **Quy chuẩn Metadata & Phân loại chủ đề (Topic Classification):**
    - Mọi tài liệu Markdown bắt buộc có trường **`Chủ đề:`** (hoặc `topic: ...`) ở phần đầu file (ngay sau tiêu đề / mã bài).
-   - Danh sách các chủ đề chuẩn để gom nhóm tra cứu:
-     - `Google Ads & Tracking`: Chiến dịch tìm kiếm, đo lường GCLID, từ khóa phủ định, tối ưu thầu.
-     - `Affiliate Marketing`: Shopee Affiliate, Traveloka, Trip.com, đối soát hoa hồng, P&L.
-     - `Kỹ thuật & Giao diện`: Giao diện web, marked.js, KaTeX, responsive layout, CSS.
-     - `AI & Automation`: Tự động hóa kịch bản, Gemini API, RAG, công cụ sinh liệu.
-   - Khi tạo hoặc cập nhật bài viết, AI bắt buộc điền đúng chủ đề để script `build-data.js` đồng bộ sang giao diện người dùng.
+   - **Tên chủ đề phải cực ngắn gọn (1 - 2 từ):** Tránh đặt tên ghép dài dòng lê thê làm chật hẹp giao diện và khó nhớ.
+   - Các chủ đề mẫu ngắn gọn:
+     - `Google Ads`: Chiến dịch tìm kiếm, từ khóa, phủ định, giá thầu.
+     - `Affiliate`: Shopee, Traveloka, Trip.com, đối soát, hoa hồng.
+     - `Kỹ thuật`: Web App, Marked.js, KaTeX, cấu hình hệ thống.
+     - `AI`: Gemini API, Prompting, RAG, tự động hóa.
+   - Khi tạo hoặc cập nhật bài viết, AI bắt buộc điền đúng chủ đề ngắn để script `build-data.js` đồng bộ sang giao diện người dùng.
 
 ### 3. Đồng Bộ Tra Cứu Tự Động (Automated Dual-Sync Protocol)
 Mỗi khi có cập nhật hoặc tạo mới chuyên đề:

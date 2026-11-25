@@ -51,9 +51,9 @@ FOLDERS.forEach(({ dir, category }) => {
       topic = topicMatch[1].trim().replace(/^`|`$/g, '');
     } else {
       // Gán fallback topic mặc định theo chuyên đề nếu chưa khai báo
-      if (id.startsWith('CD-')) topic = 'Google Ads & Tracking';
-      else if (category === 'sua-loi') topic = 'Kỹ thuật & Giao diện';
-      else if (category === 'hoc-hoi') topic = 'Nghiên cứu & Học hỏi';
+      if (id.startsWith('CD-')) topic = 'Google Ads';
+      else if (category === 'sua-loi') topic = 'Kỹ thuật';
+      else if (category === 'hoc-hoi') topic = 'AI';
     }
 
     // Ngày tạo / cập nhật

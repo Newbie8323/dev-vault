@@ -1,6 +1,6 @@
 # 📌 [MÃ_BÀI]: [TIÊU ĐỀ QUY TRÌNH / KINH NGHIỆM THỰC CHIẾN]
 
-- **Chủ đề:** [TÊN CHỦ ĐỀ: Google Ads & Tracking | Affiliate Marketing | Kỹ thuật & Giao diện | Vận hành...]
+- **Chủ đề:** [Google Ads | Affiliate | Kỹ thuật | AI...]
 - **Ngày ghi:** YYYY-MM-DD
 - **Lĩnh vực / Công nghệ:** #tag1 #tag2
 - **Mức độ quan trọng:** ⭐⭐⭐
