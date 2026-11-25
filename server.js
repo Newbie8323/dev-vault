@@ -180,6 +180,51 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // API 3: Cập nhật nội dung bài viết hiện tại (In-place Editor)
+  if (reqPath === '/api/update-article' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const { relPath, content } = payload;
+        if (!relPath || typeof content !== 'string') {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Thiếu đường dẫn bài viết hoặc nội dung.' }));
+        }
+
+        const safeRel = path.normalize(relPath).replace(/^(\.\.[\/\\])+/, '');
+        const targetPath = path.join(ROOT, safeRel);
+
+        // Kiểm tra an toàn: chỉ cho phép ghi đè các file trong thư mục kin-nghiem, sua-loi, hoc-hoi
+        const allowedDirs = ['kinh-nghiem', 'sua-loi', 'hoc-hoi'];
+        const isAllowed = allowedDirs.some(dir => targetPath.startsWith(path.join(ROOT, dir)));
+        if (!isAllowed) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Không có quyền chỉnh sửa đường dẫn này.' }));
+        }
+
+        fs.writeFileSync(targetPath, content, 'utf8');
+
+        // Chạy build-data.js đồng bộ lại data.js
+        exec('node build-data.js', { cwd: ROOT }, (buildErr) => {
+          if (buildErr) {
+            console.error('[ERROR] Lỗi khi chạy build-data.js:', buildErr);
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            success: true,
+            message: 'Đã lưu và đồng bộ thành công!'
+          }));
+        });
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Lỗi cập nhật bài viết: ' + err.message }));
+      }
+    });
+    return;
+  }
+
   // Phục vụ file tĩnh (HTML, CSS, JS, Markdown)
   let staticPath = reqPath;
   if (staticPath === '/') staticPath = '/index.html';
