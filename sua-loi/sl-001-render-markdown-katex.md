@@ -4,7 +4,7 @@
 - **Ngày ghi:** 2026-11-23
 - **Môi trường:** Vanilla JS, Marked.js, KaTeX, Windows Local Browser
 - **Mức độ ảnh hưởng:** High (Ảnh hưởng trực tiếp khả năng đọc tài liệu)
-- **Tags:** #ui #markdown-render #katex #cors #sl-001
+- **Tags:** ui, markdown-render, katex, cors, sl-001
 
 ---
 
