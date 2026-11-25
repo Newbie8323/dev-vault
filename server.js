@@ -13,6 +13,19 @@ const { YoutubeTranscript } = require('youtube-transcript');
 const PORT = 3000;
 const ROOT = __dirname;
 
+// Hàm đọc Gemini API Key từ file .env nếu có
+function getEnvApiKey() {
+  const envPath = path.join(ROOT, '.env');
+  if (fs.existsSync(envPath)) {
+    try {
+      const content = fs.readFileSync(envPath, 'utf8');
+      const match = content.match(/^GEMINI_API_KEY=(.+)$/m);
+      if (match) return match[1].trim();
+    } catch (e) {}
+  }
+  return '';
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -80,6 +93,13 @@ const server = http.createServer(async (req, res) => {
 
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
   const reqPath = decodeURI(parsedUrl.pathname);
+
+  // API 0: Lấy API Key từ .env (nếu frontend chưa lưu)
+  if (reqPath === '/api/config/gemini-key' && req.method === 'GET') {
+    const key = getEnvApiKey();
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ key }));
+  }
 
   // API 1: Bóc tách transcript và metadata từ link YouTube
   if (reqPath === '/api/youtube/transcript' && req.method === 'POST') {

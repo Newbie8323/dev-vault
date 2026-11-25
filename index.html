@@ -711,8 +711,22 @@
       checkApiKeyStatus();
       closeApiKeyModal();
     }
-    function checkApiKeyStatus() {
-      const key = localStorage.getItem('gemini_api_key');
+    async function checkApiKeyStatus() {
+      let key = localStorage.getItem('gemini_api_key');
+      
+      // Nếu chưa có trong localStorage, tự động hỏi server xem có file .env ẩn không
+      if (!key) {
+        try {
+          const cfgUrl = window.location.protocol === 'file:' ? 'http://localhost:3000/api/config/gemini-key' : '/api/config/gemini-key';
+          const res = await fetch(cfgUrl);
+          const data = await res.json();
+          if (data && data.key) {
+            key = data.key;
+            localStorage.setItem('gemini_api_key', key);
+          }
+        } catch (e) {}
+      }
+
       const badge = document.getElementById('apiKeyStatus');
       if (badge) {
         badge.innerText = key ? 'API Key ✓' : 'Cài API Key';
