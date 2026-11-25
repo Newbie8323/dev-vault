@@ -1,8 +1,11 @@
 # Google Ads Cho Shopee Affiliate
 
 > **Mã:** `CD-002`  
+> **Chủ đề:** Affiliate Marketing  
 > **Áp dụng:** Tiếp thị liên kết Shopee.  
-> **Tình trạng:** Không sửa được web Shopee, nhưng tải ngược được file đơn hàng vào Google Ads (Offline Conversion Import).
+> **Tình trạng:** Không sửa được web Shopee, nhưng tải ngược được file đơn hàng vào Google Ads (Offline Conversion Import).  
+> **Ngày ghi:** 2026-11-23  
+> **Tags:** google-ads, shopee-affiliate, offline-conversions, oci
 
 ---
 

@@ -6,12 +6,12 @@ Sổ tay hướng dẫn thực chiến, tra cứu nhanh và ghi chép xử lý l
 
 ## Danh Mục Hướng Dẫn
 
-| Mã | Tên tài liệu | Chủ đề | Tags |
-| :---: | :--- | :---: | :--- |
-| **CD-001** | [Google Ads Cho Traveloka & Trip.com](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-001-google-ads-traveloka-trip.md) | Kinh nghiệm | `google-ads`, `traveloka`, `trip-com`, `blackbox` |
-| **CD-002** | [Google Ads Cho Shopee Affiliate](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-002-google-ads-shopee-oci.md) | Kinh nghiệm | `google-ads`, `shopee-affiliate`, `offline-conversions`, `oci` |
-| **CD-003** | [Lọc Từ Khóa Phủ Định & N-Gram Search Terms](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-003-loc-tu-khoa-phu-dinh.md) | Kinh nghiệm | `google-ads`, `search-terms`, `negative-keywords`, `n-gram` |
-| **SL-001** | [Lỗi Render Markdown & KaTeX Trên Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/sl-001-render-markdown-katex.md) | Sửa lỗi | `ui`, `markdown-render`, `katex`, `cors` |
+| Mã | Tên tài liệu | Phân loại | Chủ đề | Tags |
+| :---: | :--- | :---: | :---: | :--- |
+| **CD-001** | [Google Ads Cho Traveloka & Trip.com](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-001-google-ads-traveloka-trip.md) | Kinh nghiệm | `Google Ads & Tracking` | `google-ads`, `traveloka`, `trip-com`, `blackbox` |
+| **CD-002** | [Google Ads Cho Shopee Affiliate](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-002-google-ads-shopee-oci.md) | Kinh nghiệm | `Affiliate Marketing` | `google-ads`, `shopee-affiliate`, `offline-conversions`, `oci` |
+| **CD-003** | [Lọc Từ Khóa Phủ Định & N-Gram Search Terms](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/cd-003-loc-tu-khoa-phu-dinh.md) | Kinh nghiệm | `Google Ads & Tracking` | `google-ads`, `search-terms`, `negative-keywords`, `n-gram` |
+| **SL-001** | [Lỗi Render Markdown & KaTeX Trên Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/sl-001-render-markdown-katex.md) | Sửa lỗi | `Kỹ thuật & Giao diện` | `ui`, `markdown-render`, `katex`, `cors` |
 
 ---
 

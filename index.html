@@ -311,6 +311,18 @@
           <button onclick="setFilter('sua-loi')" id="tab-sua-loi" class="flex-1 py-1 text-[11px] font-medium rounded text-center transition-all text-slate-500 hover:text-slate-900 dark:hover:text-white">Sửa lỗi</button>
           <button onclick="setFilter('hoc-hoi')" id="tab-hoc-hoi" class="flex-1 py-1 text-[11px] font-medium rounded text-center transition-all text-slate-500 hover:text-slate-900 dark:hover:text-white">Học hỏi</button>
         </div>
+
+        <!-- Topic Filter Selector -->
+        <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/60 flex items-center gap-1.5">
+          <i class="fa-solid fa-layer-group text-[10px] text-slate-400"></i>
+          <select 
+            id="topicFilterSelect" 
+            onchange="setTopicFilter(this.value)" 
+            class="flex-1 text-[11px] bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/60 rounded px-2 py-1 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-blue-500 font-sans cursor-pointer"
+          >
+            <option value="all">Tất cả chủ đề</option>
+          </select>
+        </div>
       </div>
 
       <!-- Compact Article Row List -->
@@ -328,6 +340,7 @@
           <span id="previewId" class="font-bold text-blue-500"></span>
           <span>•</span>
           <span id="previewCategory" class="capitalize"></span>
+          <span id="previewTopicBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-sans font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"></span>
           <span id="previewDateSeparator">•</span>
           <span id="previewDate"></span>
         </div>
@@ -661,6 +674,7 @@
 
   <script>
     let currentFilter = 'all';
+    let currentTopicFilter = 'all';
     let selectedId = null;
     let isSidebarOpen = true;
     let isTOCOpen = false;
@@ -786,7 +800,7 @@
       return key;
     }
 
-    // Set Filter
+    // Set Filter Category
     function setFilter(cat) {
       currentFilter = cat;
       ['all', 'kinh-nghiem', 'sua-loi', 'hoc-hoi'].forEach(c => {
@@ -797,7 +811,40 @@
           btn.className = "flex-1 py-1 text-[11px] font-medium rounded text-center transition-all text-slate-500 hover:text-slate-900 dark:hover:text-white";
         }
       });
+      updateTopicDropdown();
       renderList();
+    }
+
+    // Set Topic Filter
+    function setTopicFilter(topicVal) {
+      currentTopicFilter = topicVal;
+      renderList();
+    }
+
+    // Cập nhật danh sách chủ đề theo category đang chọn
+    function updateTopicDropdown() {
+      const selectElem = document.getElementById('topicFilterSelect');
+      if (!selectElem) return;
+
+      const articles = (window.ARTICLES_DATABASE || []).filter(item => {
+        return currentFilter === 'all' || item.category === currentFilter;
+      });
+
+      const topics = Array.from(new Set(articles.map(a => a.topic).filter(Boolean))).sort();
+      
+      let html = '<option value="all">Tất cả chủ đề (' + articles.length + ')</option>';
+      topics.forEach(t => {
+        const count = articles.filter(a => a.topic === t).length;
+        html += `<option value="${t}">${t} (${count})</option>`;
+      });
+
+      selectElem.innerHTML = html;
+      if (topics.includes(currentTopicFilter)) {
+        selectElem.value = currentTopicFilter;
+      } else {
+        currentTopicFilter = 'all';
+        selectElem.value = 'all';
+      }
     }
 
     // Clear Search
@@ -821,11 +868,13 @@
       const listContainer = document.getElementById('articleList');
       const articles = (window.ARTICLES_DATABASE || []).filter(item => {
         const matchCat = currentFilter === 'all' || item.category === currentFilter;
+        const matchTopic = currentTopicFilter === 'all' || item.topic === currentTopicFilter;
         const matchQuery = !query || 
           (item.id && item.id.toLowerCase().includes(query)) ||
           (item.title && item.title.toLowerCase().includes(query)) ||
+          (item.topic && item.topic.toLowerCase().includes(query)) ||
           (item.summary && item.summary.toLowerCase().includes(query));
-        return matchCat && matchQuery;
+        return matchCat && matchTopic && matchQuery;
       });
 
       if (articles.length === 0) {
@@ -846,14 +895,17 @@
         return `
           <button 
             onclick="selectArticle('${item.id}')"
-            class="w-full text-left px-2.5 py-1.5 rounded-md flex items-baseline gap-2 transition-colors ${
+            class="w-full text-left px-2.5 py-1.5 rounded-md flex flex-col gap-0.5 transition-colors ${
               isSelected 
                 ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 font-medium' 
                 : 'hover:bg-slate-200/50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300'
             }"
           >
-            <span class="text-[11px] font-mono shrink-0 font-bold ${catBadgeClass}">${item.id}</span>
-            <span class="text-xs truncate flex-1 leading-snug">${item.title}</span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono shrink-0 font-bold ${catBadgeClass}">${item.id}</span>
+              <span class="text-xs truncate flex-1 leading-snug">${item.title}</span>
+            </div>
+            ${item.topic ? `<div class="text-[10px] text-slate-400 dark:text-slate-500 flex items-center gap-1 pl-0.5"><i class="fa-solid fa-tag text-[8px] opacity-70"></i><span>${item.topic}</span></div>` : ''}
           </button>
         `;
       }).join('');
@@ -914,6 +966,7 @@
       const header = document.getElementById('previewHeader');
       const idElem = document.getElementById('previewId');
       const categoryElem = document.getElementById('previewCategory');
+      const topicBadgeElem = document.getElementById('previewTopicBadge');
       const dateElem = document.getElementById('previewDate');
       const dateSep = document.getElementById('previewDateSeparator');
       const pathElem = document.getElementById('previewFilePath');
@@ -923,6 +976,13 @@
       idElem.innerText = item.id;
       categoryElem.innerText = item.category === 'kinh-nghiem' ? 'Kinh nghiệm' : (item.category === 'sua-loi' ? 'Sửa lỗi' : 'Học hỏi');
       
+      if (item.topic) {
+        topicBadgeElem.innerText = item.topic;
+        topicBadgeElem.classList.remove('hidden');
+      } else {
+        topicBadgeElem.classList.add('hidden');
+      }
+
       if (item.date) {
         dateElem.innerText = item.date;
         dateElem.classList.remove('hidden');
@@ -1593,6 +1653,7 @@ Quy chuẩn phong cách (Anti-AI Slop & Humanizer):
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       checkLocalhostStatus();
+      updateTopicDropdown();
       renderList();
       const articles = (window.ARTICLES_DATABASE || []);
       if (articles.length > 0) {

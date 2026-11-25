@@ -43,6 +43,19 @@ FOLDERS.forEach(({ dir, category }) => {
     const titleMatch = content.match(/^#\s+(?:\[[A-Z0-9-]+\]\s*)?(.+)$/m);
     if (titleMatch) title = titleMatch[1].trim();
 
+    // Chủ đề (Topic)
+    let topic = 'Chung';
+    const topicMatch = content.match(/Chủ đề:\*\*\s*(.+)$/m) ||
+                       content.match(/^topic:\s*["']?([^"'\n\r]+)["']?/m);
+    if (topicMatch) {
+      topic = topicMatch[1].trim().replace(/^`|`$/g, '');
+    } else {
+      // Gán fallback topic mặc định theo chuyên đề nếu chưa khai báo
+      if (id.startsWith('CD-')) topic = 'Google Ads & Tracking';
+      else if (category === 'sua-loi') topic = 'Kỹ thuật & Giao diện';
+      else if (category === 'hoc-hoi') topic = 'Nghiên cứu & Học hỏi';
+    }
+
     // Ngày tạo / cập nhật
     let date = '2026-11-23';
     const dateMatch = content.match(/Ngày ghi:\*\*\s*([0-9-]+)/i) || content.match(/Ngày tìm hiểu:\*\*\s*([0-9-]+)/i);
@@ -71,6 +84,7 @@ FOLDERS.forEach(({ dir, category }) => {
     articles.push({
       id,
       category,
+      topic,
       title,
       date,
       tags: Array.from(new Set(tags)).filter(Boolean),

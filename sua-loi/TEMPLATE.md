@@ -1,5 +1,6 @@
 # 🚨 [MÃ_LỖI]: [TÊN LỖI / HIỆN TƯỢNG RÕ RÀNG]
 
+- **Chủ đề:** [TÊN CHỦ ĐỀ: Kỹ thuật & Giao diện | API & Backend | Hệ thống & Môi trường...]
 - **Ngày ghi:** YYYY-MM-DD
 - **Môi trường & Phiên bản:** OS, Node.js/Python version, Package version...
 - **Mức độ ảnh hưởng:** Critical | High | Medium | Low

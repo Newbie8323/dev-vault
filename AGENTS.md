@@ -33,6 +33,15 @@
      - *Ví dụ xấu:* `cd-001-cam-nang-thuc-chien-google-ads-khi-khong-can-thiep-website.md` (quá dài, khó nhớ, khó gõ).
      - *Ví dụ chuẩn:* `cd-001-google-ads-blackbox.md` hoặc `cd-002-facebook-ads-pixel.md`.
 
+3. **Quy chuẩn Metadata & Phân loại chủ đề (Topic Classification):**
+   - Mọi tài liệu Markdown bắt buộc có trường **`Chủ đề:`** (hoặc `topic: ...`) ở phần đầu file (ngay sau tiêu đề / mã bài).
+   - Danh sách các chủ đề chuẩn để gom nhóm tra cứu:
+     - `Google Ads & Tracking`: Chiến dịch tìm kiếm, đo lường GCLID, từ khóa phủ định, tối ưu thầu.
+     - `Affiliate Marketing`: Shopee Affiliate, Traveloka, Trip.com, đối soát hoa hồng, P&L.
+     - `Kỹ thuật & Giao diện`: Giao diện web, marked.js, KaTeX, responsive layout, CSS.
+     - `AI & Automation`: Tự động hóa kịch bản, Gemini API, RAG, công cụ sinh liệu.
+   - Khi tạo hoặc cập nhật bài viết, AI bắt buộc điền đúng chủ đề để script `build-data.js` đồng bộ sang giao diện người dùng.
+
 ### 3. Đồng Bộ Tra Cứu Tự Động (Automated Dual-Sync Protocol)
 Mỗi khi có cập nhật hoặc tạo mới chuyên đề:
 1. Cập nhật [`README.md`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/README.md) làm bảng mục lục tra cứu nhanh trong VS Code / Git.

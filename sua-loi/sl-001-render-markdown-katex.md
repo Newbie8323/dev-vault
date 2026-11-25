@@ -1,5 +1,6 @@
 # [SL-001] Lỗi Render Markdown & Công Thức KaTeX Trên Giao Diện Web
 
+- **Chủ đề:** Kỹ thuật & Giao diện
 - **Ngày ghi:** 2026-11-23
 - **Môi trường:** Vanilla JS, Marked.js, KaTeX, Windows Local Browser
 - **Mức độ ảnh hưởng:** High (Ảnh hưởng trực tiếp khả năng đọc tài liệu)

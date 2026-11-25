@@ -1,8 +1,11 @@
 # Lọc Từ Khóa Phủ Định & N-Gram Search Terms
 
 > **Mã:** `CD-003`  
+> **Chủ đề:** Google Ads & Tracking  
 > **Áp dụng:** Chiến dịch Google Ads Tìm kiếm (Search), Dynamic Search Ads (DSA), Smart Bidding.  
-> **Mục tiêu:** Cắt giảm lãng phí ngân sách từ cụm từ tìm kiếm rác, mở rộng phủ định theo cụm N-gram và kiểm soát chất lượng click.
+> **Mục tiêu:** Cắt giảm lãng phí ngân sách từ cụm từ tìm kiếm rác, mở rộng phủ định theo cụm N-gram và kiểm soát chất lượng click.  
+> **Ngày ghi:** 2026-11-23  
+> **Tags:** google-ads, search-terms, negative-keywords, n-gram
 
 ---
 

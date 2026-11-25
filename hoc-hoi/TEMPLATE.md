@@ -1,5 +1,6 @@
 # 💡 [MÃ_CHỦ_ĐỀ]: [TÊN CÔNG NGHỆ / KHÁM PHÁ MỚI]
 
+- **Chủ đề:** [TÊN CHỦ ĐỀ: AI & Automation | Kỹ thuật & Công nghệ | Chiến lược Marketing...]
 - **Ngày tìm hiểu:** YYYY-MM-DD
 - **Nguồn tham khảo:** Link/Sách/Tài liệu
 - **Tags:** #new-tech #learning #research
