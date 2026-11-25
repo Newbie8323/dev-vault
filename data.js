@@ -1,6 +1,6 @@
 /**
  * CƠ SỞ DỮ LIỆU GHI CHÉP (Tự động sinh bởi build-data.js)
- * Cập nhật lúc: 2026-11-25T03:30:47.960Z
+ * Cập nhật lúc: 2026-11-25T03:34:49.456Z
  */
 window.ARTICLES_DATABASE = [
   {
