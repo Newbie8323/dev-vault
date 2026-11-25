@@ -183,6 +183,17 @@
       border-radius: 0.6rem;
       overflow: hidden;
     }
+    .doc-content table th,
+    .doc-content table td {
+      padding: 0.75rem 1rem;
+    }
+    /* Chống rớt dòng cho công thức KaTeX inline */
+    .katex {
+      white-space: nowrap !important;
+    }
+    .doc-content table td .katex-display {
+      margin: 0.25rem 0;
+    }
 
     /* Interactive Checklist Styling */
     .checklist-item {

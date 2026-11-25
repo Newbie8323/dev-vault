@@ -42,8 +42,8 @@ Hệ thống chỉ số Google Ads được chia làm 4 tầng bậc từ ngoài
 | Chỉ số | Ký hiệu / Công thức | Bản chất kỹ thuật | Cách áp dụng thực tế |
 | :--- | :--- | :--- | :--- |
 | **Lượt nhấp (Clicks)** | `Clicks` | Số lần người dùng bấm vào mẫu quảng cáo để chuyển hướng về trang đích. | Đo lưu lượng truy cập thực tế đổ về website hoặc link affiliate. |
-| **Tỷ lệ nhấp (Click-Through Rate)** | `CTR` = $\frac{\text{Clicks}}{\text{Impr}} \times 100\%$ | Tỷ lệ người nhìn thấy quảng cáo quyết định bấm vào xem. | **Đo độ hấp dẫn của mẫu quảng cáo:**<br>- Mạng Tìm kiếm chuẩn: CTR từ $5\% - 12\%$ là tốt.<br>- CTR $< 3\%$: Tiêu đề chưa khớp với từ khóa tìm kiếm hoặc thông điệp quá chán. |
-| **Giá mỗi lượt nhấp trung bình** | `Avg. CPC` = $\frac{\text{Cost}}{\text{Clicks}}$ | Số tiền trung bình bạn phải trả cho Google trên mỗi một lần khách bấm vào link. | **Kiểm soát dòng tiền:** Phải luôn giữ Avg. CPC thấp hơn biên lợi nhuận kỳ vọng của 1 click. |
+| **Tỷ lệ nhấp (Click-Through Rate)** | $\text{CTR} = \frac{\text{Clicks}}{\text{Impr}} \times 100\%$ | Tỷ lệ người nhìn thấy quảng cáo quyết định bấm vào xem. | **Đo độ hấp dẫn của mẫu quảng cáo:**<br>- Mạng Tìm kiếm chuẩn: CTR từ $5\% - 12\%$ là tốt.<br>- CTR $< 3\%$: Tiêu đề chưa khớp với từ khóa tìm kiếm hoặc thông điệp quá chán. |
+| **Giá mỗi lượt nhấp trung bình** | $\text{Avg. CPC} = \frac{\text{Cost}}{\text{Clicks}}$ | Số tiền trung bình bạn phải trả cho Google trên mỗi một lần khách bấm vào link. | **Kiểm soát dòng tiền:** Phải luôn giữ Avg. CPC thấp hơn biên lợi nhuận kỳ vọng của 1 click. |
 | **Chi phí (Cost)** | $\text{Cost} = \sum \text{CPC thực tế}$ | Tổng số tiền Google đã trừ vào thẻ ngân sách của bạn trong kỳ báo cáo. | Dùng để theo dõi tốc độ tiêu tiền trong ngày/tháng so với hạn mức ngân sách cho phép. |
 
 ---
