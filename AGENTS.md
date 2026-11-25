@@ -17,6 +17,10 @@
     - [`kinh-nghiem/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/): Cẩm nang chuyên đề thực chiến, quy trình chuẩn, hướng dẫn toàn diện (Playbooks, Deep Dives).
     - [`sua-loi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/): Nhật ký xử lý lỗi thực tế, nguyên nhân gốc rễ (Root cause), kịch bản tái hiện tối thiểu, cách khắc phục, checklist phòng ngừa.
     - [`hoc-hoi/`](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/): Nghiên cứu công nghệ mới, thử nghiệm ý tưởng, tài liệu tham khảo hay.
+- **Tiêu chuẩn giao diện theo repo `ui-ux-repo` & `impeccable-repo` (Web App & Reader):**
+  - **Nhất quán hệ thống Design Token:** Đồng bộ bảng màu Dark Mode hiện đại (nền `#0b0f19`, card `#111827`, border `#1f2937`, accent `#38bdf8`), typography rõ ràng, phân cấp thị giác mạch lạc.
+  - **Công thái học (Ergonomics) & Tiện dụng:** Phím tắt tra cứu (`K`), split-view live preview cho editor, modal tập trung, trạng thái loading/skeleton mượt mà.
+  - **Trải nghiệm đọc tối ưu:** Độ rộng cột đọc bài chuẩn (prose max-w-4xl), bảng biểu responsive, code block có nút sao chép nhanh, công thức KaTeX sắc nét.
 
 ### 2. Quy Chuẩn Đóng Gói Chuyên Đề (Topic Consolidation Protocol)
 1. **Rà soát trước khi tạo mới:**
