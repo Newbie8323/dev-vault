@@ -357,7 +357,11 @@
 
       <!-- Main Navigation Tabs -->
       <div class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-lg ml-2 sm:ml-4 text-xs font-medium">
-        <button onclick="switchView('handbook')" id="nav-handbook" class="px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5">
+        <button onclick="switchView('home')" id="nav-home" class="px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5">
+          <i class="fa-solid fa-house text-[11px]"></i>
+          <span>Tổng quan</span>
+        </button>
+        <button onclick="switchView('handbook')" id="nav-handbook" class="px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
           <i class="fa-solid fa-book-bookmark text-[11px]"></i>
           <span>Cẩm nang</span>
         </button>
@@ -400,6 +404,218 @@
       </button>
     </div>
   </header>
+
+  <!-- ==================== VIEW 0: TRANG CHỦ TỔNG QUAN (HOME / DASHBOARD) ==================== -->
+  <div id="view-home" class="flex-1 overflow-y-auto w-full h-[calc(100vh-48px)] bg-[#F8FAFC] dark:bg-[#070B12]">
+    <div class="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 text-white p-6 sm:p-10 shadow-xl shadow-blue-500/10 border border-blue-500/20">
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-white/10 backdrop-blur-md border border-white/20 text-blue-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>HỆ THỐNG QUẢN TRỊ TRI THỨC VÀ QUY TRÌNH THỰC CHIẾN</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading leading-tight">
+            Cẩm Nang Làm Việc & Sổ Tay Vận Hành
+          </h1>
+          <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed font-body">
+            Nơi chuẩn hóa toàn bộ quy trình SOP, phân tích sự cố kỹ thuật và lưu trữ kiến thức nghiên cứu thực chiến. Tìm kiếm giải pháp nhanh chóng, đọc và ứng dụng trực tiếp.
+          </p>
+          
+          <!-- Home Quick Search & Stats Pill -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1 max-w-md">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input 
+                type="text" 
+                id="homeSearchInput" 
+                placeholder="Tìm quy trình, mã lỗi (VD: Google Ads, HH-002, Token)..." 
+                class="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white rounded-xl shadow-lg border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-300 font-body placeholder-slate-400"
+                onkeydown="if(event.key==='Enter') executeHomeSearch()"
+              />
+            </div>
+            <button onclick="executeHomeSearch()" class="px-5 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs sm:text-sm font-semibold transition-all shadow-md flex items-center justify-center gap-2">
+              <span>Tìm kiếm</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+            <button onclick="openCreateArticleModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium border border-white/20 backdrop-blur-md transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus text-xs"></i>
+              <span>Viết bài mới</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Decorative background glow -->
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-blue-400/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute right-40 -top-20 w-60 h-60 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none"></div>
+      </div>
+
+      <!-- Quick Stats & 3 Core Knowledge Pillars -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-bold font-heading text-slate-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-shapes text-blue-500"></i>
+            <span>3 Trụ Cột Tri Thức</span>
+          </h2>
+          <span class="text-xs text-slate-400 font-mono" id="homeTotalArticlesCount">8 tài liệu</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Pillar 1: Kinh nghiệm -->
+          <div onclick="goToCategory('kinh-nghiem')" class="cursor-pointer group p-5 rounded-xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-slate-800/80 hover:border-blue-500 dark:hover:border-blue-500/80 transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20" id="homeCountKinhNghiem">4 bài</span>
+              </div>
+              <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                Kinh Nghiệm (KN-xxx)
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                Quy trình, phương pháp thực chiến, checklist SOP từng bước đã kiểm chứng để áp dụng ngay.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400">
+              <span>Khám phá quy trình</span>
+              <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Sửa lỗi -->
+          <div onclick="goToCategory('sua-loi')" class="cursor-pointer group p-5 rounded-xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-slate-800/80 hover:border-amber-500 dark:hover:border-amber-500/80 transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-wrench"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20" id="homeCountSuaLoi">2 bài</span>
+              </div>
+              <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                Sửa Lỗi (SL-xxx)
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                Phân tích sự cố kỹ thuật, nguyên nhân gốc rễ (Root Cause) và các bước xử lý triệt để.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-amber-600 dark:text-amber-400">
+              <span>Xem nhật ký sự cố</span>
+              <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Học hỏi -->
+          <div onclick="goToCategory('hoc-hoi')" class="cursor-pointer group p-5 rounded-xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500 dark:hover:border-emerald-500/80 transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" id="homeCountHocHoi">2 bài</span>
+              </div>
+              <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                Học Hỏi (HH-xxx)
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                Khái niệm nền tảng, định nghĩa chỉ số, nghiên cứu công nghệ mới và kiến thức cốt lõi.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <span>Tra cứu kiến thức</span>
+              <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2 Columns: Topics & Recent Articles -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left 2 Cols: Bài viết nổi bật & Danh mục phân loại -->
+        <div class="lg:col-span-2 space-y-6">
+          
+          <!-- Recent Articles Section -->
+          <div class="bg-white dark:bg-[#0B0F19] rounded-xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-sm font-bold font-heading text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-blue-500"></i>
+                <span>Tài Liệu Mới Cập Nhật</span>
+              </h2>
+              <button onclick="goToCategory('all')" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">
+                Xem tất cả
+              </button>
+            </div>
+
+            <div id="homeRecentArticlesList" class="divide-y divide-slate-100 dark:divide-slate-800/60">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Feature Highlight: YouTube Learning Banner -->
+          <div class="rounded-xl border border-red-500/20 bg-gradient-to-r from-red-500/5 via-slate-50 to-white dark:from-red-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-brands fa-youtube"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Trung Tâm Học Tập YouTube</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dán link video để tự động bóc tách phụ đề, tóm tắt bài học và chuyển hóa thành quy trình.</p>
+              </div>
+            </div>
+            <button onclick="switchView('youtube')" class="shrink-0 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all shadow-xs">
+              <span>Mở phòng học</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right 1 Col: Chủ đề (Topics) & Quick Tags -->
+        <div class="space-y-6">
+          
+          <!-- Topic Grouping Card -->
+          <div class="bg-white dark:bg-[#0B0F19] rounded-xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-xs">
+            <h2 class="text-sm font-bold font-heading text-slate-900 dark:text-white flex items-center gap-2 mb-3">
+              <i class="fa-solid fa-layer-group text-blue-500"></i>
+              <span>Chủ Đề Trọng Tâm</span>
+            </h2>
+            <div id="homeTopicsList" class="space-y-2">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Hot Tags Card -->
+          <div class="bg-white dark:bg-[#0B0F19] rounded-xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-xs">
+            <h2 class="text-sm font-bold font-heading text-slate-900 dark:text-white flex items-center gap-2 mb-3">
+              <i class="fa-solid fa-tags text-blue-500"></i>
+              <span>Từ Khóa Phổ Biến</span>
+            </h2>
+            <div id="homeTagsList" class="flex flex-wrap gap-1.5">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Quick Guidelines Box -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 text-xs text-slate-600 dark:text-slate-400 space-y-2">
+            <div class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-info text-blue-500"></i>
+              <span>Quy tắc viết tài liệu:</span>
+            </div>
+            <ul class="space-y-1 pl-4 list-disc text-[11px] leading-relaxed">
+              <li>Mỗi bài tập trung vào <strong>1 kỹ năng hoặc 1 lỗi cụ thể</strong>.</li>
+              <li>Chủ đề ngắn gọn 1-2 từ (Google Ads, AI, Kỹ thuật...).</li>
+              <li>Viết thực chiến, có checklist [ ] và không lan man.</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
 
   <!-- ==================== VIEW 1: CẨM NANG LÀM VIỆC ==================== -->
   <div id="view-handbook" class="flex-1 flex overflow-hidden w-full relative">
@@ -811,41 +1027,212 @@
     let isSidebarOpen = true;
     let isTOCOpen = false;
     let isAiDrawerOpen = false;
-    let currentView = 'handbook';
+    let currentView = 'home';
 
     // Video State
     let currentVideoData = null;
     let currentAiSummary = '';
 
-    // Switch between Handbook and YouTube View
+    // Switch between Home, Handbook and YouTube View
     function switchView(viewName) {
       currentView = viewName;
+      const homeView = document.getElementById('view-home');
       const handbookView = document.getElementById('view-handbook');
       const youtubeView = document.getElementById('view-youtube');
+      
+      const navHome = document.getElementById('nav-home');
       const navHandbook = document.getElementById('nav-handbook');
       const navYoutube = document.getElementById('nav-youtube');
+      
       const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
       const tocBtn = document.getElementById('tocBtn');
       const quickSearchHint = document.getElementById('quickSearchHint');
 
-      if (viewName === 'handbook') {
-        handbookView.classList.remove('hidden');
-        youtubeView.classList.add('hidden');
-        sidebarToggleBtn.classList.remove('hidden');
-        tocBtn.classList.remove('hidden');
-        quickSearchHint.classList.remove('hidden');
+      const activeClass = "px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5";
+      const inactiveClass = "px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5";
 
-        navHandbook.className = "px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5";
-        navYoutube.className = "px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5";
+      if (viewName === 'home') {
+        if (homeView) homeView.classList.remove('hidden');
+        if (handbookView) handbookView.classList.add('hidden');
+        if (youtubeView) youtubeView.classList.add('hidden');
+
+        if (sidebarToggleBtn) sidebarToggleBtn.classList.add('hidden');
+        if (tocBtn) tocBtn.classList.add('hidden');
+        if (quickSearchHint) quickSearchHint.classList.remove('hidden');
+
+        if (navHome) navHome.className = activeClass;
+        if (navHandbook) navHandbook.className = inactiveClass;
+        if (navYoutube) navYoutube.className = inactiveClass;
+
+        renderHomeDashboard();
+      } else if (viewName === 'handbook') {
+        if (homeView) homeView.classList.add('hidden');
+        if (handbookView) handbookView.classList.remove('hidden');
+        if (youtubeView) youtubeView.classList.add('hidden');
+
+        if (sidebarToggleBtn) sidebarToggleBtn.classList.remove('hidden');
+        if (tocBtn) tocBtn.classList.remove('hidden');
+        if (quickSearchHint) quickSearchHint.classList.remove('hidden');
+
+        if (navHome) navHome.className = inactiveClass;
+        if (navHandbook) navHandbook.className = activeClass;
+        if (navYoutube) navYoutube.className = inactiveClass;
       } else {
-        handbookView.classList.add('hidden');
-        youtubeView.classList.remove('hidden');
-        sidebarToggleBtn.classList.add('hidden');
-        tocBtn.classList.add('hidden');
-        quickSearchHint.classList.add('hidden');
+        if (homeView) homeView.classList.add('hidden');
+        if (handbookView) handbookView.classList.add('hidden');
+        if (youtubeView) youtubeView.classList.remove('hidden');
 
-        navYoutube.className = "px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5";
-        navHandbook.className = "px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5";
+        if (sidebarToggleBtn) sidebarToggleBtn.classList.add('hidden');
+        if (tocBtn) tocBtn.classList.add('hidden');
+        if (quickSearchHint) quickSearchHint.classList.add('hidden');
+
+        if (navHome) navHome.className = inactiveClass;
+        if (navHandbook) navHandbook.className = inactiveClass;
+        if (navYoutube) navYoutube.className = activeClass;
+      }
+    }
+
+    // Render Home Dashboard stats, topics, tags & recent articles
+    function renderHomeDashboard() {
+      const articles = (window.ARTICLES_DATABASE || []);
+      
+      // 1. Counts
+      const knArticles = articles.filter(a => a.category === 'kinh-nghiem');
+      const slArticles = articles.filter(a => a.category === 'sua-loi');
+      const hhArticles = articles.filter(a => a.category === 'hoc-hoi');
+
+      const elTotal = document.getElementById('homeTotalArticlesCount');
+      const elKn = document.getElementById('homeCountKinhNghiem');
+      const elSl = document.getElementById('homeCountSuaLoi');
+      const elHh = document.getElementById('homeCountHocHoi');
+
+      if (elTotal) elTotal.innerText = `${articles.length} tài liệu`;
+      if (elKn) elKn.innerText = `${knArticles.length} bài`;
+      if (elSl) elSl.innerText = `${slArticles.length} bài`;
+      if (elHh) elHh.innerText = `${hhArticles.length} bài`;
+
+      // 2. Recent Articles List
+      const recentListContainer = document.getElementById('homeRecentArticlesList');
+      if (recentListContainer) {
+        if (articles.length === 0) {
+          recentListContainer.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">Chưa có bài viết nào.</div>';
+        } else {
+          recentListContainer.innerHTML = articles.map(item => {
+            const catBadgeClass = item.category === 'kinh-nghiem'
+              ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
+              : (item.category === 'sua-loi' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20');
+            const catName = item.category === 'kinh-nghiem' ? 'Kinh nghiệm' : (item.category === 'sua-loi' ? 'Sửa lỗi' : 'Học hỏi');
+            
+            return `
+              <div onclick="openArticleFromHome('${item.id}')" class="py-3 px-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer flex items-center justify-between gap-3 group">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded border shrink-0 ${catBadgeClass}">
+                    ${item.id}
+                  </span>
+                  <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate transition-colors">
+                      ${item.title}
+                    </h4>
+                    <div class="flex items-center gap-2 mt-0.5 text-[11px] text-slate-400 font-mono">
+                      <span>${catName}</span>
+                      ${item.topic ? `<span>•</span><span class="text-slate-500 dark:text-slate-400 font-sans">${item.topic}</span>` : ''}
+                      ${item.date ? `<span>•</span><span>${item.date}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="shrink-0 flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors hidden sm:inline">Đọc</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-slate-300 group-hover:text-blue-500 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all"></i>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // 3. Topics Summary
+      const topicsContainer = document.getElementById('homeTopicsList');
+      if (topicsContainer) {
+        const topicCounts = {};
+        articles.forEach(a => {
+          if (a.topic) topicCounts[a.topic] = (topicCounts[a.topic] || 0) + 1;
+        });
+
+        const sortedTopics = Object.keys(topicCounts).sort((a, b) => topicCounts[b] - topicCounts[a]);
+        if (sortedTopics.length === 0) {
+          topicsContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Chưa có chủ đề.</p>';
+        } else {
+          topicsContainer.innerHTML = sortedTopics.map(top => {
+            return `
+              <div onclick="goToTopic('${top}')" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer group text-xs">
+                <span class="text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 font-medium flex items-center gap-2">
+                  <i class="fa-solid fa-folder text-slate-400 group-hover:text-blue-500"></i>
+                  ${top}
+                </span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-blue-50 dark:group-hover:bg-blue-950/40 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                  ${topicCounts[top]} bài
+                </span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // 4. Hot Tags List
+      const tagsContainer = document.getElementById('homeTagsList');
+      if (tagsContainer) {
+        const tagSet = new Set();
+        articles.forEach(a => {
+          if (Array.isArray(a.tags)) a.tags.forEach(t => tagSet.add(t));
+        });
+        const tags = Array.from(tagSet).slice(0, 15);
+        if (tags.length === 0) {
+          tagsContainer.innerHTML = '<span class="text-xs text-slate-400 italic">Chưa có thẻ.</span>';
+        } else {
+          tagsContainer.innerHTML = tags.map(t => `
+            <button onclick="goToTag('${t}')" class="px-2 py-1 rounded-md text-[11px] font-mono bg-slate-100 hover:bg-blue-50 dark:bg-slate-800/80 dark:hover:bg-blue-950/40 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-200/60 dark:border-slate-700/60 transition-colors">
+              #${t}
+            </button>
+          `).join('');
+        }
+      }
+    }
+
+    // Direct navigations from Home
+    function openArticleFromHome(id) {
+      switchView('handbook');
+      selectArticle(id);
+    }
+
+    function goToCategory(cat) {
+      switchView('handbook');
+      setFilter(cat);
+    }
+
+    function goToTopic(topicName) {
+      switchView('handbook');
+      setFilter('all');
+      setTopicFilter(topicName);
+    }
+
+    function goToTag(tagName) {
+      switchView('handbook');
+      filterByTag(tagName);
+    }
+
+    function executeHomeSearch() {
+      const input = document.getElementById('homeSearchInput');
+      const val = input ? input.value.trim() : '';
+      if (!val) {
+        switchView('handbook');
+        return;
+      }
+      switchView('handbook');
+      const handbookSearch = document.getElementById('searchInput');
+      if (handbookSearch) {
+        handbookSearch.value = val;
+        renderList();
+        handbookSearch.focus();
       }
     }
 
@@ -1939,13 +2326,26 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
       checkLocalhostStatus();
       updateTopicDropdown();
       renderList();
+      
       const articles = (window.ARTICLES_DATABASE || []);
       const urlParams = new URLSearchParams(window.location.search);
       const targetId = urlParams.get('id');
+      const viewParam = urlParams.get('view');
+
       if (targetId && articles.some(a => a.id === targetId)) {
+        switchView('handbook');
         selectArticle(targetId);
-      } else if (articles.length > 0) {
-        selectArticle(articles[0].id);
+      } else if (viewParam === 'handbook') {
+        switchView('handbook');
+        if (articles.length > 0) selectArticle(articles[0].id);
+      } else if (viewParam === 'youtube') {
+        switchView('youtube');
+      } else {
+        // Mặc định vào Trang chủ Tổng quan
+        switchView('home');
+        if (articles.length > 0) {
+          selectedId = articles[0].id; // chuẩn bị sẵn
+        }
       }
     });
   </script>
