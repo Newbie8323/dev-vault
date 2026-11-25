@@ -593,7 +593,7 @@
         <textarea 
           id="handbookAiInput" 
           rows="1" 
-          placeholder="Hỏi bất kỳ điều gì trong cẩm nang... (Enter để gửi)" 
+          placeholder="Hỏi bất kỳ điều gì (trong hoặc ngoài cẩm nang)..." 
           class="flex-1 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 focus:border-blue-500 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none resize-none font-body"
           onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendHandbookAiQuestion(); }"
         ></textarea>
@@ -1499,13 +1499,16 @@ ${currentAiSummary}
           return `--- TÀI LIỆU [${a.id}] : ${a.title} ---\nChủ đề: ${a.category} | Tags: ${(a.tags || []).join(', ')}\nNội dung tóm tắt & chi tiết:\n${(a.content || a.summary || '').slice(0, 3000)}`;
         }).join('\n\n');
 
-        const systemInstruction = `Bạn là Trợ lý Cố vấn Kỹ thuật cấp cao của Cẩm Nang Làm Việc (Second Brain AI).
-Nhiệm vụ: Trả lời câu hỏi của người dùng dựa trên kho tri thức chuyên đề nội bộ đã được cung cấp bên dưới.
-Quy chuẩn phong cách (Anti-AI Slop & Humanizer):
-1. Không mở đầu rườm rà (cấm "Xin chào", "Đây là câu trả lời của tôi..."). Vào thẳng câu trả lời.
-2. Trích dẫn rõ mã tài liệu (Ví dụ: Theo [CD-001], theo [CD-003]...).
-3. Nêu rõ công thức, số liệu, bảng biểu, quy trình hoặc checklist hành động cụ thể nếu tài liệu có.
-4. Nếu trong cẩm nang chưa có thông tin đó, hãy trả lời thẳng thắn: "Trong cẩm nang hiện chưa có dữ liệu về vấn đề này" và đưa ra gợi ý chuyên môn ngắn gọn.`;
+        const systemInstruction = `Bạn là Trợ lý Cố vấn Kỹ thuật cấp cao (Second Brain AI) kiêm Chuyên gia Thực chiến.
+Nhiệm vụ: Trả lời câu hỏi của người dùng một cách chính xác, sắc bén và thực tế nhất.
+
+Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
+1. **Ưu tiên tri thức nội bộ:** Nếu câu hỏi liên quan đến nội dung có trong KHO TRI THỨC CẨM NANG bên dưới, BẮT BUỘC ưu tiên trả lời theo tài liệu đó và trích dẫn rõ mã tài liệu (ví dụ: *Theo [CD-001]*, *Theo [CD-003]*...).
+2. **Mở rộng tri thức tổng quát:** Nếu câu hỏi nằm ngoài hoặc mở rộng hơn so với cẩm nang (về lập trình, marketing, thuật toán, công nghệ mới, hệ thống...), HÃY SỬ DỤNG TOÀN BỘ TRI THỨC CHUYÊN SÂU CỦA BẠN để giải đáp cặn kẽ, đầy đủ và chuẩn xác nhất cho người dùng. Kèm theo một dòng ngắn ở đầu: *(Mở rộng ngoài cẩm nang)*.
+3. **Quy chuẩn phong cách (Anti-AI Slop & Humanizer):**
+   - Vào thẳng trọng tâm, không chào hỏi rườm rà.
+   - Trình bày dạng bảng so sánh, checklist [ ] hoặc code snippet nếu hữu ích.
+   - Viết rõ ràng, văn phong kỹ sư thực chiến, không lý thuyết sáo rỗng.`;
 
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`;
 
