@@ -9,11 +9,11 @@ tags: ["ai", "quy-tac", "agents", "prompting", "anti-slop", "bao-mat"]
 
 # Nguyên tắc làm việc với AI: Lưu ý cốt lõi, Prompting & Kiểm soát Agent
 
-Tài liệu quy định các nguyên tắc, lưu ý cốt lõi và phương pháp làm việc hiệu quả với các công cụ AI (Gemini, Claude, ChatGPT, Cursor, GitHub Copilot, Roo/Cline hay Antigravity Agent) nhằm tối ưu hiệu suất, tránh ảo giác (Hallucination) và bảo mật tuyệt đối dữ liệu dự án.
+Tài liệu quy định các nguyên tắc, lưu ý cốt lõi và phương pháp làm việc với các công cụ AI (Gemini, Claude, ChatGPT, Cursor, Roo/Cline hay Antigravity Agent) nhằm tối ưu hiệu suất, tránh ảo giác (Hallucination) và bảo mật tuyệt đối dữ liệu dự án.
 
 ---
 
-## 1. Lưu ý sống còn: "3 Không & 3 Phải"
+## 1. Lưu ý cốt lõi: "3 Không & 3 Phải"
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
