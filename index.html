@@ -174,33 +174,75 @@
       border-left-color: #3B82F6;
     }
 
-    .doc-content table {
+    /* Table Styling với container cuộn ngang và độ rộng tối thiểu bảo vệ cột */
+    .table-wrapper {
       width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
+      overflow-x: auto;
       margin: 1.5rem 0;
       border: 1px solid #E2E8F0;
       border-radius: 0.6rem;
-      overflow-x: auto;
-      display: block;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
-    .dark .doc-content table {
+    .dark .table-wrapper {
       border-color: #1F2937;
+      box-shadow: none;
+    }
+    .doc-content table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: collapse;
+      margin: 0;
+      border: none;
+      table-layout: fixed;
     }
     .doc-content table th,
     .doc-content table td {
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1rem;
       vertical-align: top;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+      line-height: 1.6;
+      word-break: break-word;
     }
-    /* Chống co hẹp cột 1 và cột 2 của các bảng định nghĩa */
-    .doc-content table td:first-child,
-    .doc-content table th:first-child {
-      white-space: nowrap;
-      font-weight: 500;
+    .dark .doc-content table th,
+    .dark .doc-content table td {
+      border-bottom-color: #1F2937;
     }
-    .doc-content table td:nth-child(2),
-    .doc-content table th:nth-child(2) {
+    .doc-content table th {
+      background: #F8FAFC;
+      font-weight: 600;
+      color: #334155;
       white-space: nowrap;
+    }
+    .dark .doc-content table th {
+      background: #0F172A;
+      color: #CBD5E1;
+    }
+    .doc-content table tr:last-child td {
+      border-bottom: none;
+    }
+    /* Phân bổ tỷ lệ cột hoàn hảo theo grid cố định: 20% | 18% | 27% | 35% */
+    .doc-content table th:nth-child(1),
+    .doc-content table td:nth-child(1) {
+      width: 22%;
+      font-weight: 600;
+      white-space: normal;
+    }
+    .doc-content table th:nth-child(2),
+    .doc-content table td:nth-child(2) {
+      width: 18%;
+      white-space: normal;
+    }
+    .doc-content table th:nth-child(3),
+    .doc-content table td:nth-child(3) {
+      width: 28%;
+      white-space: normal;
+    }
+    .doc-content table th:nth-child(4),
+    .doc-content table td:nth-child(4) {
+      width: 32%;
+      white-space: normal;
     }
     /* Chống rớt dòng cho công thức KaTeX inline */
     .katex {
@@ -485,8 +527,8 @@
       </div>
 
       <!-- Reading Scrollable Area -->
-      <div id="previewContainer" class="flex-1 overflow-y-auto px-6 py-8 sm:px-10 md:px-16 lg:px-20 scroll-smooth">
-        <div id="previewContent" class="max-w-3xl mx-auto doc-content pb-28">
+      <div id="previewContainer" class="flex-1 overflow-y-auto px-4 py-8 sm:px-8 md:px-12 lg:px-16 scroll-smooth">
+        <div id="previewContent" class="max-w-4xl mx-auto doc-content pb-28">
           <!-- Rendered Markdown -->
         </div>
       </div>
@@ -1223,6 +1265,16 @@
       }
       contentElem.innerHTML = marked.parse(rawText);
 
+      // Bọc table bằng table-wrapper để cuộn ngang và giữ nguyên bố cục cột
+      contentElem.querySelectorAll('table').forEach(tbl => {
+        if (!tbl.parentElement.classList.contains('table-wrapper')) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          tbl.parentNode.insertBefore(wrapper, tbl);
+          wrapper.appendChild(tbl);
+        }
+      });
+
       // Interactive Checklists
       setupInteractiveChecklists(contentElem, item.id);
 
@@ -1888,7 +1940,11 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
       updateTopicDropdown();
       renderList();
       const articles = (window.ARTICLES_DATABASE || []);
-      if (articles.length > 0) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetId = urlParams.get('id');
+      if (targetId && articles.some(a => a.id === targetId)) {
+        selectArticle(targetId);
+      } else if (articles.length > 0) {
         selectArticle(articles[0].id);
       }
     });
