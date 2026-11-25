@@ -15,6 +15,7 @@ Sổ tay hướng dẫn thực chiến, tra cứu nhanh và ghi chép xử lý l
 | **KN-005** | [Cách Sử Dụng Chat AI Hiệu Quả & Tránh Bị Lừa](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/kinh-nghiem/kn-005-cach-su-dung-chat-ai-hieu-qua.md) | Kinh nghiệm | `AI` | `ai`, `chat-ai`, `chatgpt`, `gemini`, `claude`, `prompting`, `kinh-nghiem` |
 | **SL-001** | [Lỗi Render Markdown & KaTeX Trên Web](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/sl-001-render-markdown-katex.md) | Sửa lỗi | `Kỹ thuật` | `ui`, `markdown-render`, `katex`, `cors` |
 | **SL-002** | [Xử Lý Lỗi Vỡ Giao Diện & Parse Dữ Liệu](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/sua-loi/sl-002-loi-vo-giao-dien-va-parse-du-lieu.md) | Sửa lỗi | `Kỹ thuật` | `ui`, `bug-fix`, `flexbox`, `text-wrap`, `regex`, `parser` |
+| **HH-001** | [Các Khái Niệm Cốt Lõi Về AI & Hệ Sinh Thái LLM](file:///E:/DevSpace/Main_Projects/C%E1%BA%A9m%20nang%20l%C3%A0m%20vi%E1%BB%87c/hoc-hoi/hh-001-cac-khai-niem-cot-loi-ve-ai.md) | Học hỏi | `AI` | `ai`, `hoc-hoi`, `chatbot`, `ai-agent`, `llm`, `rag`, `function-calling` |
 
 ---
 
