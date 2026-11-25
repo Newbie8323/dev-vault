@@ -183,6 +183,64 @@
       border-radius: 0.6rem;
       overflow: hidden;
     }
+
+    /* Interactive Checklist Styling */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin: 0.35rem 0;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.375rem;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .checklist-item:hover {
+      background-color: rgba(59, 130, 246, 0.05);
+    }
+    .dark .checklist-item:hover {
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+    .checklist-checkbox {
+      margin-top: 0.25rem;
+      width: 15px;
+      height: 15px;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      accent-color: #2563EB;
+      shrink: 0;
+    }
+    .checklist-text.checked {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    /* Clickable Tag Badges */
+    .clickable-tag {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.25rem;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(59, 130, 246, 0.08);
+      color: #2563EB;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      transition: all 0.15s ease;
+      margin-right: 0.3rem;
+    }
+    .dark .clickable-tag {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60A5FA;
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+    .clickable-tag:hover {
+      background: #2563EB;
+      color: #FFFFFF !important;
+      border-color: #2563EB;
+      transform: translateY(-1px);
+    }
     .dark .doc-content table {
       border-color: #1E293B;
     }
@@ -346,6 +404,11 @@
         </div>
         <div class="flex items-center gap-3">
           <div id="previewFilePath" class="truncate max-w-[200px] text-slate-400 dark:text-slate-500 hidden sm:block"></div>
+          <!-- Reset Checklist Button (hiển thị khi bài có checklist) -->
+          <button onclick="resetArticleChecklist()" id="resetChecklistBtn" title="Đặt lại checklist" class="hidden px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 items-center gap-1 transition-all">
+            <i class="fa-solid fa-rotate-right text-[10px]"></i>
+            <span>Reset Checklist</span>
+          </button>
           <!-- Edit Article Button -->
           <button onclick="toggleArticleEdit()" id="editArticleBtn" title="Chỉnh sửa bài này" class="px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-1 transition-all">
             <i class="fa-regular fa-pen-to-square"></i>
@@ -866,14 +929,17 @@
       }
 
       const listContainer = document.getElementById('articleList');
+      const cleanQuery = query.replace(/^#/, '');
       const articles = (window.ARTICLES_DATABASE || []).filter(item => {
         const matchCat = currentFilter === 'all' || item.category === currentFilter;
         const matchTopic = currentTopicFilter === 'all' || item.topic === currentTopicFilter;
+        const matchTags = Array.isArray(item.tags) && item.tags.some(t => t.toLowerCase().includes(cleanQuery));
         const matchQuery = !query || 
           (item.id && item.id.toLowerCase().includes(query)) ||
           (item.title && item.title.toLowerCase().includes(query)) ||
           (item.topic && item.topic.toLowerCase().includes(query)) ||
-          (item.summary && item.summary.toLowerCase().includes(query));
+          (item.summary && item.summary.toLowerCase().includes(query)) ||
+          matchTags;
         return matchCat && matchTopic && matchQuery;
       });
 
@@ -955,6 +1021,118 @@
       });
     }
 
+    // Setup Interactive Checklists with LocalStorage Persistence
+    function setupInteractiveChecklists(contentElem, articleId) {
+      const resetBtn = document.getElementById('resetChecklistBtn');
+      const storageKey = `checklist_${articleId}`;
+      let savedState = {};
+      try {
+        savedState = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch (e) {
+        savedState = {};
+      }
+
+      let checklistCount = 0;
+      const listItems = contentElem.querySelectorAll('li');
+
+      listItems.forEach((li, idx) => {
+        const text = li.innerHTML.trim();
+        // Kiểm tra xem item có phải checklist [ ] hoặc [x] không
+        const isUnchecked = text.startsWith('[ ] ') || text.startsWith('&#91; &#93; ');
+        const isChecked = text.startsWith('[x] ') || text.startsWith('[X] ') || text.startsWith('&#91;x&#93; ');
+
+        if (isUnchecked || isChecked) {
+          checklistCount++;
+          const cleanText = text.replace(/^(\[ \]|\[x\]|\[X\]|&#91; &#93;|&#91;x&#93;)\s*/, '');
+          const itemKey = `item_${idx}`;
+          const currentChecked = (itemKey in savedState) ? savedState[itemKey] : isChecked;
+
+          li.className = 'checklist-item list-none';
+          li.innerHTML = `
+            <input type="checkbox" class="checklist-checkbox" ${currentChecked ? 'checked' : ''} data-key="${itemKey}" />
+            <span class="checklist-text ${currentChecked ? 'checked' : ''}">${cleanText}</span>
+          `;
+
+          const checkbox = li.querySelector('.checklist-checkbox');
+          const spanText = li.querySelector('.checklist-text');
+
+          const updateCheck = (checked) => {
+            checkbox.checked = checked;
+            if (checked) spanText.classList.add('checked');
+            else spanText.classList.remove('checked');
+
+            savedState[itemKey] = checked;
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(savedState));
+            } catch (e) {}
+          };
+
+          checkbox.onchange = (e) => {
+            e.stopPropagation();
+            updateCheck(checkbox.checked);
+          };
+
+          li.onclick = (e) => {
+            if (e.target !== checkbox && !e.target.closest('a') && !e.target.closest('button')) {
+              updateCheck(!checkbox.checked);
+            }
+          };
+        }
+      });
+
+      if (resetBtn) {
+        if (checklistCount > 0) {
+          resetBtn.classList.remove('hidden');
+          resetBtn.classList.add('flex');
+        } else {
+          resetBtn.classList.add('hidden');
+          resetBtn.classList.remove('flex');
+        }
+      }
+    }
+
+    // Reset Checklist for current article
+    function resetArticleChecklist() {
+      if (!selectedId) return;
+      if (!confirm('Bạn có chắc muốn đặt lại toàn bộ checklist về trạng thái ban đầu?')) return;
+      const storageKey = `checklist_${selectedId}`;
+      localStorage.removeItem(storageKey);
+      selectArticle(selectedId);
+    }
+
+    // Setup Clickable Tags inside article content
+    function setupClickableTags(contentElem) {
+      // Tìm các thẻ <strong> hoặc code chứa từ khóa tag hoặc text "#tag"
+      const walker = document.createTreeWalker(contentElem, NodeFilter.SHOW_TEXT, null, false);
+      const nodesToReplace = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && !['PRE', 'CODE', 'A', 'BUTTON'].includes(node.parentElement.tagName)) {
+          if (node.nodeValue && /#([a-zA-Z0-9_-]+)/.test(node.nodeValue)) {
+            nodesToReplace.push(node);
+          }
+        }
+      }
+
+      nodesToReplace.forEach(textNode => {
+        const span = document.createElement('span');
+        span.innerHTML = textNode.nodeValue.replace(/#([a-zA-Z0-9_-]+)/g, (match, tag) => {
+          return `<span class="clickable-tag" onclick="filterByTag('${tag}')" title="Lọc theo tag #${tag}">#${tag}</span>`;
+        });
+        textNode.replaceWith(span);
+      });
+    }
+
+    // Filter article by tag
+    function filterByTag(tagName) {
+      const input = document.getElementById('searchInput');
+      if (input) {
+        input.value = `#${tagName}`;
+        renderList();
+        input.focus();
+      }
+    }
+
     // Select & Render Article
     function selectArticle(id) {
       selectedId = id;
@@ -999,6 +1177,12 @@
         rawText = rawText.replace(/\\n/g, '\n');
       }
       contentElem.innerHTML = marked.parse(rawText);
+
+      // Interactive Checklists
+      setupInteractiveChecklists(contentElem, item.id);
+
+      // Clickable Tags
+      setupClickableTags(contentElem);
 
       // Generate TOC
       generateTOC(contentElem);
