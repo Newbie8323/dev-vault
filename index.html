@@ -413,7 +413,7 @@
         </button>
         <button onclick="switchView('youtube')" id="nav-youtube" class="px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
           <i class="fa-brands fa-youtube text-red-500 text-xs"></i>
-          <span>Học qua YouTube</span>
+          <span>Video Hub</span>
         </button>
       </div>
     </div>
@@ -615,12 +615,12 @@
                 <i class="fa-brands fa-youtube"></i>
               </div>
               <div>
-                <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Trung Tâm Học Tập YouTube</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dán link video để tự động bóc tách phụ đề, tóm tắt bài học và chuyển hóa thành quy trình.</p>
+                <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Video Hub & Hướng Dẫn Thực Hành</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Không gian riêng biệt lưu trữ video tập luyện, kỹ thuật, SOP thực hành có phân loại và tóm tắt AI.</p>
               </div>
             </div>
             <button onclick="switchView('youtube')" class="shrink-0 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all shadow-xs">
-              <span>Mở phòng học</span>
+              <span>Mở Video Hub</span>
               <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </button>
           </div>
@@ -853,35 +853,90 @@
     </main>
   </div>
 
-  <!-- ==================== VIEW 2: YOUTUBE LEARNING HUB ==================== -->
+  <!-- ==================== VIEW 2: VIDEO HUB ==================== -->
   <div id="view-youtube" class="flex-1 hidden flex flex-col md:flex-row overflow-hidden w-full h-[calc(100vh-48px)] bg-slate-50 dark:bg-[#090D16]">
     
-    <!-- Left Column: Video & Transcript (50% - 55%) -->
-    <div class="w-full md:w-7/12 border-r border-slate-200 dark:border-slate-800/80 flex flex-col h-full bg-white dark:bg-[#0B0F19]">
+    <!-- Left Column: Video Playlists & Saved Collections (280px - 320px) -->
+    <div class="w-full md:w-80 border-r border-slate-200 dark:border-slate-800/80 flex flex-col h-full bg-slate-50 dark:bg-[#0B0F19] shrink-0">
       
-      <!-- YouTube Input Header -->
-      <div class="p-3 border-b border-slate-100 dark:border-slate-800/80 flex items-center gap-2">
+      <!-- Video Playlist Header -->
+      <div class="p-3 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-md bg-red-500/10 text-red-500 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-list-ul"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-xs text-slate-900 dark:text-white">Bộ Sưu Tập Video</h3>
+            <p class="text-[10px] text-slate-400">Tập luyện & Kỹ thuật</p>
+          </div>
+        </div>
+        <button onclick="openAddVideoModal()" title="Thêm video mới vào danh sách" class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[11px] font-medium flex items-center gap-1 shadow-xs transition-all">
+          <i class="fa-solid fa-plus text-[10px]"></i>
+          <span>Thêm</span>
+        </button>
+      </div>
+
+      <!-- Playlist Category Tabs -->
+      <div class="p-2 border-b border-slate-200/80 dark:border-slate-800/80 flex gap-1 overflow-x-auto text-[11px]">
+        <button onclick="filterVideoCategory('all')" id="btn-video-cat-all" class="px-2.5 py-1 rounded-md font-medium transition-all bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-xs shrink-0">
+          Tất cả
+        </button>
+        <button onclick="filterVideoCategory('workout')" id="btn-video-cat-workout" class="px-2.5 py-1 rounded-md font-medium transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white shrink-0">
+          🏋️ Tập luyện
+        </button>
+        <button onclick="filterVideoCategory('technique')" id="btn-video-cat-technique" class="px-2.5 py-1 rounded-md font-medium transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white shrink-0">
+          📐 Kỹ thuật
+        </button>
+        <button onclick="filterVideoCategory('sop')" id="btn-video-cat-sop" class="px-2.5 py-1 rounded-md font-medium transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white shrink-0">
+          📋 Hướng dẫn
+        </button>
+      </div>
+
+      <!-- Video Items Scroll Area -->
+      <div id="videoPlaylistItems" class="flex-1 overflow-y-auto p-2 space-y-1.5 text-xs">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Bottom Status Bar -->
+      <div class="p-2.5 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1322] flex items-center justify-between text-[11px] text-slate-400">
+        <span id="videoTotalCount">0 video đã lưu</span>
+        <button onclick="exportVideoData()" class="hover:text-blue-500 flex items-center gap-1" title="Sao chép JSON danh sách video">
+          <i class="fa-solid fa-download text-[10px]"></i>
+          <span>Xuất DS</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Center Column: Video Player & Subtitles/Notes (45% - 50%) -->
+    <div class="flex-1 flex flex-col h-full bg-white dark:bg-[#090D16] border-r border-slate-200 dark:border-slate-800/80 min-w-0">
+      
+      <!-- Video Input / URL Bar -->
+      <div class="p-2.5 border-b border-slate-100 dark:border-slate-800/80 flex items-center gap-2 bg-slate-50/50 dark:bg-slate-900/30">
         <div class="relative flex-1">
           <i class="fa-brands fa-youtube absolute left-3 top-1/2 -translate-y-1/2 text-red-500 text-sm"></i>
           <input 
             type="text" 
             id="ytUrlInput" 
             placeholder="Dán link video YouTube (hoặc video ID)..." 
-            class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 focus:border-blue-500 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none font-mono"
+            class="w-full pl-9 pr-3 py-1.5 text-xs bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 focus:border-blue-500 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none font-mono"
             onkeydown="if(event.key==='Enter') loadYouTubeVideo()"
           />
         </div>
-        <button onclick="loadYouTubeVideo()" id="ytLoadBtn" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all shadow-xs">
-          <i class="fa-solid fa-cloud-arrow-down"></i>
-          <span>Nạp video</span>
+        <button onclick="loadYouTubeVideo()" id="ytLoadBtn" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all shadow-xs shrink-0">
+          <i class="fa-solid fa-play"></i>
+          <span>Phát video</span>
+        </button>
+        <button onclick="bookmarkCurrentLoadedVideo()" id="ytBookmarkBtn" title="Lưu video này vào bộ sưu tập" class="p-1.5 text-slate-500 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all border border-slate-200 dark:border-slate-700 shrink-0">
+          <i class="fa-regular fa-bookmark text-sm"></i>
         </button>
       </div>
 
       <!-- Embedded Player Area -->
-      <div class="bg-black shrink-0 relative aspect-video w-full max-h-[320px] flex items-center justify-center">
+      <div class="bg-black shrink-0 relative aspect-video w-full max-h-[360px] flex items-center justify-center">
         <div id="ytPlayerPlaceholder" class="text-center p-6 text-slate-500">
           <i class="fa-brands fa-youtube text-4xl text-slate-600 mb-2"></i>
-          <p class="text-xs">Chưa có video nào. Nhập link YouTube ở trên để bắt đầu học.</p>
+          <p class="text-xs">Chọn video từ danh sách bên trái hoặc dán link ở trên để bắt đầu xem.</p>
         </div>
         <div id="ytPlayerContainer" class="w-full h-full hidden">
           <!-- iframe injected here -->
@@ -889,9 +944,14 @@
       </div>
 
       <!-- Video Info & Meta -->
-      <div id="ytMetaBar" class="p-3 border-b border-slate-100 dark:border-slate-800/80 hidden">
-        <h3 id="ytVideoTitle" class="font-heading font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate"></h3>
-        <p id="ytVideoAuthor" class="text-[11px] text-slate-400 font-mono mt-0.5"></p>
+      <div id="ytMetaBar" class="p-3 border-b border-slate-100 dark:border-slate-800/80 hidden flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="ytVideoTitle" class="font-heading font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate"></h3>
+          <p id="ytVideoAuthor" class="text-[11px] text-slate-400 font-mono mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="ytCurrentCategoryBadge" class="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></span>
+        </div>
       </div>
 
       <!-- Transcript Container with Timestamps -->
@@ -916,8 +976,8 @@
 
     </div>
 
-    <!-- Right Column: AI Assistant & Knowledge Extraction (45% - 50%) -->
-    <div class="w-full md:w-5/12 flex flex-col h-full bg-white dark:bg-[#090D16]">
+    <!-- Right Column: AI Assistant & Dedicated Video Notes (320px - 380px) -->
+    <div class="w-full md:w-96 flex flex-col h-full bg-white dark:bg-[#090D16] shrink-0">
       
       <!-- Right Header -->
       <div class="p-3 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
@@ -926,34 +986,34 @@
           <span class="font-heading font-bold text-xs text-slate-900 dark:text-white">Trợ Lý Phân Tích & Đúc Kết</span>
         </div>
         <!-- Button Save to Handbook -->
-        <button onclick="saveLessonToHandbook()" id="saveLessonBtn" class="hidden px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-medium flex items-center gap-1 transition-all">
+        <button onclick="saveLessonToHandbook()" id="saveLessonBtn" class="hidden px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-medium flex items-center gap-1 transition-all">
           <i class="fa-solid fa-file-circle-check text-[11px]"></i>
-          <span>Lưu vào Cẩm Nang</span>
+          <span>Lưu Cẩm Nang</span>
         </button>
       </div>
 
       <!-- Quick Action Chips (Lệnh học nhanh) -->
       <div class="p-2 border-b border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1 bg-slate-50/50 dark:bg-slate-900/30 text-[11px]">
-        <button onclick="quickPrompt('core_lessons')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
-          🎯 Rút 5 bài học cốt lõi
+        <button onclick="quickPrompt('workout_routine')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300" title="Rút checklist động tác tập luyện">
+          🏋️ Lịch tập & Động tác
         </button>
-        <button onclick="quickPrompt('action_table')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
-          📊 Bảng công thức & Checklist
+        <button onclick="quickPrompt('core_lessons')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
+          🎯 5 bài học cốt lõi
         </button>
         <button onclick="quickPrompt('critical_analysis')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
-          ⚠️ Lỗi sai & Cảnh báo
+          ⚠️ Lỗi sai cần tránh
         </button>
       </div>
 
       <!-- AI Chat / Notes Display -->
       <div id="aiChatArea" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs doc-content">
         <div id="aiWelcomeCard" class="p-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center">
-          <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-500 mx-auto flex items-center justify-center mb-2">
-            <i class="fa-solid fa-graduation-cap"></i>
+          <div class="w-10 h-10 rounded-full bg-red-50 dark:bg-red-900/30 text-red-500 mx-auto flex items-center justify-center mb-2">
+            <i class="fa-brands fa-youtube"></i>
           </div>
-          <h4 class="font-heading font-semibold text-xs text-slate-800 dark:text-slate-200 mb-1">Học nhanh từ Video</h4>
+          <h4 class="font-heading font-semibold text-xs text-slate-800 dark:text-slate-200 mb-1">Không Gian Video Hub</h4>
           <p class="text-slate-400 text-[11px] leading-relaxed max-w-xs mx-auto">
-            Nhập link YouTube để AI tự động đọc lời thoại, rút ra các bài học quan trọng nhất và giải đáp thắc mắc của bạn theo mốc thời gian.
+            Lưu trữ danh sách video bài tập, kỹ năng riêng biệt. Chọn video từ menu bên trái để xem trực tiếp hoặc yêu cầu AI bóc tách các mốc thời gian động tác.
           </p>
         </div>
       </div>
@@ -964,7 +1024,7 @@
           <textarea 
             id="aiUserInput" 
             rows="1" 
-            placeholder="Hỏi về nội dung video hoặc yêu cầu tóm tắt..." 
+            placeholder="Hỏi về bài tập, kỹ thuật hoặc mốc thời gian..." 
             class="flex-1 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 focus:border-blue-500 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none resize-none font-body"
             onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendAiQuestion(); }"
           ></textarea>
@@ -976,6 +1036,60 @@
 
     </div>
 
+  </div>
+
+  <!-- MODAL: THÊM VIDEO MỚI VÀO DANH SÁCH RIÊNG -->
+  <div id="addVideoModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center hidden p-4">
+    <div class="bg-white dark:bg-[#0B0F19] rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in duration-200">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center text-xs">
+            <i class="fa-brands fa-youtube"></i>
+          </div>
+          <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Thêm Video Vào Bộ Sưu Tập</h3>
+        </div>
+        <button onclick="closeAddVideoModal()" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3.5 text-xs">
+        <div>
+          <label class="block font-medium text-slate-700 dark:text-slate-300 mb-1">Đường dẫn YouTube <span class="text-red-500">*</span></label>
+          <input type="text" id="modalVideoUrl" placeholder="https://www.youtube.com/watch?v=... hoặc video ID" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 font-mono text-xs" />
+        </div>
+
+        <div>
+          <label class="block font-medium text-slate-700 dark:text-slate-300 mb-1">Tiêu đề gợi nhớ <span class="text-slate-400 font-normal">(bỏ trống sẽ tự động lấy từ video)</span></label>
+          <input type="text" id="modalVideoTitle" placeholder="Ví dụ: Lịch tập ngực & tay sau chuẩn Form" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 text-xs" />
+        </div>
+
+        <div>
+          <label class="block font-medium text-slate-700 dark:text-slate-300 mb-1">Phân loại danh sách</label>
+          <select id="modalVideoCategory" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 text-xs">
+            <option value="workout">🏋️ Tập luyện (Workout / Fitness)</option>
+            <option value="technique">📐 Kỹ thuật & Chuyên môn</option>
+            <option value="sop">📋 Hướng dẫn thực hành (SOP / Tutorial)</option>
+            <option value="other">📌 Khác</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-medium text-slate-700 dark:text-slate-300 mb-1">Ghi chú nhanh <span class="text-slate-400 font-normal">(Tùy chọn)</span></label>
+          <input type="text" id="modalVideoNotes" placeholder="Ví dụ: Tập vào thứ 3 - 5 - 7, chú ý set cuối..." class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 text-xs" />
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex justify-end gap-2">
+        <button onclick="closeAddVideoModal()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">
+          Hủy bỏ
+        </button>
+        <button onclick="submitAddVideo()" class="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-medium text-xs flex items-center gap-1.5 shadow-xs">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>Lưu vào danh sách</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- AI CHAT DRAWER (Hỏi đáp toàn Cẩm nang) -->
@@ -1174,6 +1288,8 @@
         if (navHome) navHome.className = inactiveClass;
         if (navHandbook) navHandbook.className = inactiveClass;
         if (navYoutube) navYoutube.className = activeClass;
+
+        renderVideoPlaylists();
       }
     }
 
@@ -2038,7 +2154,232 @@
       }
     }
 
-    // ==================== YOUTUBE LEARNING FUNCTIONS ====================
+    // ==================== VIDEO HUB & PLAYLIST SYSTEM ====================
+    const DEFAULT_VIDEOS = [
+      {
+        id: "v-001",
+        videoId: "fX4K_qL5g0Y",
+        title: "Giáo Án Tập Gym Tăng Cơ Cho Người Mới Bắt Đầu",
+        author: "Fitness Coach",
+        category: "workout",
+        notes: "Lịch tập toàn thân (Full Body 3 buổi/tuần), chú ý khởi động khớp cổ tay và khớp vai."
+      },
+      {
+        id: "v-002",
+        videoId: "IODxDxX7oi4",
+        title: "Kỹ Thuật Hít Thở & Gồng Core Khi Squat / Deadlift",
+        author: "Strength Academy",
+        category: "technique",
+        notes: "Kỹ thuật Valsalva Maneuver, nén bụng bảo vệ thắt lưng khi chịu tải nặng."
+      },
+      {
+        id: "v-003",
+        videoId: "kJQP7kiw5Fk",
+        title: "Quy Trình Khởi Động Động & Kéo Giãn Phục Hồi Sau Tập",
+        author: "Mobility & Warmup",
+        category: "sop",
+        notes: "Checklist 7 động tác Dynamic Warmup 10 phút trước khi bước vào tạ chính."
+      }
+    ];
+
+    let currentVideoCategoryFilter = 'all';
+
+    function getSavedVideos() {
+      try {
+        const stored = localStorage.getItem('user_video_collection');
+        if (stored) return JSON.parse(stored);
+        // Lưu danh sách mặc định nếu chưa có
+        localStorage.setItem('user_video_collection', JSON.stringify(DEFAULT_VIDEOS));
+        return DEFAULT_VIDEOS;
+      } catch (e) {
+        return DEFAULT_VIDEOS;
+      }
+    }
+
+    function saveVideosToStorage(videos) {
+      localStorage.setItem('user_video_collection', JSON.stringify(videos));
+    }
+
+    function renderVideoPlaylists() {
+      const container = document.getElementById('videoPlaylistItems');
+      const counter = document.getElementById('videoTotalCount');
+      if (!container) return;
+
+      const videos = getSavedVideos();
+      if (counter) counter.innerText = `${videos.length} video đã lưu`;
+
+      let filtered = videos;
+      if (currentVideoCategoryFilter !== 'all') {
+        filtered = videos.filter(v => v.category === currentVideoCategoryFilter);
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center text-slate-400">
+            <i class="fa-solid fa-film text-2xl mb-2 opacity-50"></i>
+            <p class="text-xs">Chưa có video nào trong danh mục này.</p>
+            <button onclick="openAddVideoModal()" class="mt-2 text-blue-500 hover:underline text-[11px]">Bấm vào đây để thêm</button>
+          </div>
+        `;
+        return;
+      }
+
+      const catBadges = {
+        workout: '<span class="px-1.5 py-0.5 rounded text-[9px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 font-medium">🏋️ Tập luyện</span>',
+        technique: '<span class="px-1.5 py-0.5 rounded text-[9px] bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-medium">📐 Kỹ thuật</span>',
+        sop: '<span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-medium">📋 Hướng dẫn</span>',
+        other: '<span class="px-1.5 py-0.5 rounded text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">📌 Khác</span>'
+      };
+
+      container.innerHTML = filtered.map(v => {
+        const isCurrent = currentVideoData && currentVideoData.videoId === v.videoId;
+        const activeCls = isCurrent 
+          ? "border-red-500/50 bg-red-50/50 dark:bg-red-950/30 ring-1 ring-red-500/30" 
+          : "border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0E1526] hover:border-slate-300 dark:hover:border-slate-700";
+        
+        return `
+          <div onclick="selectPlayVideo('${v.videoId}')" class="p-2.5 rounded-xl border ${activeCls} cursor-pointer transition-all group relative">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 mb-1">
+                  ${catBadges[v.category] || catBadges.other}
+                  <span class="text-[10px] text-slate-400 font-mono truncate">${v.author || 'YouTube'}</span>
+                </div>
+                <h4 class="font-medium text-xs text-slate-900 dark:text-white line-clamp-2 group-hover:text-red-500 transition-colors">${v.title}</h4>
+                ${v.notes ? `<p class="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-1"><i class="fa-regular fa-note-sticky mr-1"></i>${v.notes}</p>` : ''}
+              </div>
+              <button onclick="deleteVideoItem('${v.id}', event)" title="Xóa khỏi bộ sưu tập" class="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-all shrink-0">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterVideoCategory(cat) {
+      currentVideoCategoryFilter = cat;
+      const cats = ['all', 'workout', 'technique', 'sop'];
+      cats.forEach(c => {
+        const btn = document.getElementById(`btn-video-cat-${c}`);
+        if (!btn) return;
+        if (c === cat) {
+          btn.className = "px-2.5 py-1 rounded-md font-medium transition-all bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-xs shrink-0";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-md font-medium transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white shrink-0";
+        }
+      });
+      renderVideoPlaylists();
+    }
+
+    function selectPlayVideo(videoId) {
+      const input = document.getElementById('ytUrlInput');
+      if (input) input.value = `https://www.youtube.com/watch?v=${videoId}`;
+      loadYouTubeVideo();
+    }
+
+    function openAddVideoModal() {
+      document.getElementById('modalVideoUrl').value = '';
+      document.getElementById('modalVideoTitle').value = '';
+      document.getElementById('modalVideoNotes').value = '';
+      document.getElementById('modalVideoCategory').value = 'workout';
+      document.getElementById('addVideoModal').classList.remove('hidden');
+      document.getElementById('modalVideoUrl').focus();
+    }
+
+    function closeAddVideoModal() {
+      document.getElementById('addVideoModal').classList.add('hidden');
+    }
+
+    function extractVideoIdSafe(urlOrId) {
+      if (!urlOrId) return null;
+      const str = urlOrId.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+      const match = str.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function submitAddVideo() {
+      const urlInput = document.getElementById('modalVideoUrl').value.trim();
+      const titleInput = document.getElementById('modalVideoTitle').value.trim();
+      const category = document.getElementById('modalVideoCategory').value;
+      const notes = document.getElementById('modalVideoNotes').value.trim();
+
+      const vid = extractVideoIdSafe(urlInput);
+      if (!vid) {
+        alert('Vui lòng nhập link YouTube hợp lệ hoặc video ID (11 ký tự).');
+        return;
+      }
+
+      const videos = getSavedVideos();
+      // Check trùng lặp
+      if (videos.some(v => v.videoId === vid)) {
+        alert('Video này đã có trong danh sách của bạn rồi!');
+        return;
+      }
+
+      const newVideo = {
+        id: 'v-' + Date.now(),
+        videoId: vid,
+        title: titleInput || `YouTube Video (${vid})`,
+        author: 'YouTube',
+        category: category || 'workout',
+        notes: notes || ''
+      };
+
+      videos.unshift(newVideo);
+      saveVideosToStorage(videos);
+      closeAddVideoModal();
+      renderVideoPlaylists();
+
+      // Tự động phát luôn video vừa thêm
+      selectPlayVideo(vid);
+    }
+
+    function deleteVideoItem(id, event) {
+      if (event) event.stopPropagation();
+      if (!confirm('Bạn có chắc muốn xóa video này khỏi danh sách riêng không?')) return;
+      let videos = getSavedVideos();
+      videos = videos.filter(v => v.id !== id);
+      saveVideosToStorage(videos);
+      renderVideoPlaylists();
+    }
+
+    function bookmarkCurrentLoadedVideo() {
+      if (!currentVideoData || !currentVideoData.videoId) {
+        alert('Chưa có video nào đang được nạp.');
+        return;
+      }
+
+      const videos = getSavedVideos();
+      const existing = videos.find(v => v.videoId === currentVideoData.videoId);
+      if (existing) {
+        alert('Video này đã nằm trong bộ sưu tập của bạn rồi.');
+        return;
+      }
+
+      const newVideo = {
+        id: 'v-' + Date.now(),
+        videoId: currentVideoData.videoId,
+        title: currentVideoData.title,
+        author: currentVideoData.author,
+        category: 'workout', // mặc định là tập luyện
+        notes: 'Được lưu nhanh từ trình phát video'
+      };
+
+      videos.unshift(newVideo);
+      saveVideosToStorage(videos);
+      renderVideoPlaylists();
+      alert(`Đã lưu "${currentVideoData.title}" vào danh sách video của bạn!`);
+    }
+
+    function exportVideoData() {
+      const videos = getSavedVideos();
+      const json = JSON.stringify(videos, null, 2);
+      navigator.clipboard.writeText(json).then(() => {
+        alert('Đã sao chép dữ liệu JSON danh sách video vào Clipboard! Bạn có thể lưu lại để sao lưu.');
+      });
+    }
 
     // Load Video & Transcript
     async function loadYouTubeVideo() {
@@ -2077,6 +2418,9 @@
         document.getElementById('ytMetaBar').classList.remove('hidden');
         document.getElementById('ytVideoTitle').innerText = data.title;
         document.getElementById('ytVideoAuthor').innerText = data.author;
+
+        // Cập nhật lại playlist để highlight bài đang phát
+        renderVideoPlaylists();
 
         // Render Transcript List
         const list = document.getElementById('ytTranscriptList');
@@ -2188,7 +2532,9 @@ Nguyên tắc viết theo Humanizer (Anti-AI Slop):
         return;
       }
       let p = '';
-      if (type === 'core_lessons') {
+      if (type === 'workout_routine') {
+        p = 'Bóc tách lịch tập luyện, danh sách bài tập/động tác, số hiệp (sets), số lần (reps) hoặc thời gian nghỉ nếu có từ video này. Trình bày dưới dạng bảng hoặc checklist có mốc thời gian (timestamp) cụ thể.';
+      } else if (type === 'core_lessons') {
         p = 'Rút ra 3-5 bài học cốt lõi nhất từ video này. Kèm mốc thời gian (timestamp) cụ thể và bảng tóm tắt ngắn gọn.';
       } else if (type === 'action_table') {
         p = 'Trích xuất toàn bộ công thức, thông số kỹ thuật, quy trình từng bước hoặc checklist hành động thực tế có trong video.';
