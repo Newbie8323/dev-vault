@@ -143,36 +143,50 @@ const server = http.createServer(async (req, res) => {
           return res.end(JSON.stringify({ error: 'Thiếu trường contents trong payload.' }));
         }
 
-        const model = payload.model || 'gemini-2.5-flash';
-        const postData = JSON.stringify({
-          contents,
-          generationConfig: payload.generationConfig || { temperature: 0.2, maxOutputTokens: 3000 }
-        });
-
-        const geminiReq = https.request({
-          hostname: 'generativelanguage.googleapis.com',
-          path: `/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Content-Length': Buffer.byteLength(postData)
+        // Candidate models theo thứ tự ổn định: gemini-3.5-flash-lite -> gemini-3.8-flash
+        const candidateModels = [payload.model, 'gemini-3.5-flash-lite', 'gemini-3.8-flash'].filter(Boolean);
+        
+        async function trySend(models) {
+          if (models.length === 0) {
+            res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+            return res.end(JSON.stringify({ error: 'Các mô hình AI hiện đang quá tải, vui lòng thử lại sau giây lát.' }));
           }
-        }, (geminiRes) => {
-          let resData = '';
-          geminiRes.on('data', chunk => resData += chunk);
-          geminiRes.on('end', () => {
-            res.writeHead(geminiRes.statusCode || 200, { 'Content-Type': 'application/json; charset=utf-8' });
-            res.end(resData);
+          const curModel = models[0];
+          const postData = JSON.stringify({
+            contents,
+            generationConfig: payload.generationConfig || { temperature: 0.2, maxOutputTokens: 3000 }
           });
-        });
 
-        geminiReq.on('error', (reqErr) => {
-          res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
-          res.end(JSON.stringify({ error: 'Lỗi kết nối tới Gemini API: ' + reqErr.message }));
-        });
+          const geminiReq = https.request({
+            hostname: 'generativelanguage.googleapis.com',
+            path: `/v1beta/models/${curModel}:generateContent?key=${encodeURIComponent(key)}`,
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Content-Length': Buffer.byteLength(postData)
+            }
+          }, (geminiRes) => {
+            let resData = '';
+            geminiRes.on('data', chunk => resData += chunk);
+            geminiRes.on('end', () => {
+              if (geminiRes.statusCode === 503 || geminiRes.statusCode === 429) {
+                console.warn(`[GEMINI WARN] Model ${curModel} trả về ${geminiRes.statusCode}, thử model tiếp theo...`);
+                return trySend(models.slice(1));
+              }
+              res.writeHead(geminiRes.statusCode || 200, { 'Content-Type': 'application/json; charset=utf-8' });
+              res.end(resData);
+            });
+          });
 
-        geminiReq.write(postData);
-        geminiReq.end();
+          geminiReq.on('error', () => {
+            trySend(models.slice(1));
+          });
+
+          geminiReq.write(postData);
+          geminiReq.end();
+        }
+
+        trySend(candidateModels);
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ error: 'Lỗi máy chủ: ' + err.message }));
