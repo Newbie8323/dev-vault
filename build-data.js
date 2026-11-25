@@ -34,13 +34,15 @@ FOLDERS.forEach(({ dir, category }) => {
     let id = file.replace('.md', '').toUpperCase();
     const idMatch = content.match(/^#\s*\[([A-Z0-9-]+)\]/i) || 
                     content.match(/>\s*\*\*Mã:\*\*\s*`?([A-Z0-9-]+)`?/i) ||
+                    content.match(/^id:\s*["']?([A-Z0-9-]+)["']?/im) ||
                     content.match(/Mã tài liệu:\*\*\s*`?([A-Z0-9-]+)`?/i) || 
                     file.match(/^([a-z0-9-]+)/i);
     if (idMatch) id = idMatch[1].toUpperCase();
 
     // Tiêu đề
     let title = file.replace('.md', '');
-    const titleMatch = content.match(/^#\s+(?:\[[A-Z0-9-]+\]\s*)?(.+)$/m);
+    const titleMatch = content.match(/^title:\s*["']([^"'\n\r]+)["']/m) ||
+                       content.match(/^#\s+(?:\[[A-Z0-9-]+\]\s*)?(.+)$/m);
     if (titleMatch) title = titleMatch[1].trim();
 
     // Chủ đề (Topic)
