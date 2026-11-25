@@ -1,84 +1,94 @@
-# Cách Làm Việc & Điều Khiển AI Hiệu Quả
+# Phương Pháp Phối Hợp & Kiểm Soát AI Trong Quy Trình Kỹ Thuật
 
 > **Mã:** `KN-005`  
 > **Chủ đề:** AI  
-> **Áp dụng:** Làm việc với Chat AI và Coding Agents (ChatGPT, Claude, Gemini, Cursor, Antigravity).  
-> **Mục tiêu:** Nắm vững tư duy giao việc, phong cách điều hướng qua feedback, gửi ảnh màn hình, những điểm cần cải thiện để tránh rủi ro.  
+> **Áp dụng:** Tương tác với LLMs và Coding Agents (ChatGPT, Claude, Gemini, Cursor, Antigravity).  
+> **Mục tiêu:** Chuẩn hóa quy trình giao việc, phân tích cơ chế nhân quả (Nguyên nhân - Kết quả) và kiểm soát rủi ro khi làm việc cùng AI.  
 > **Ngày ghi:** 2026-11-25  
-> **Tags:** ai, cach-dung-ai, dieu-khien-ai, feedback-loop, screenshot, thuc-chien
+> **Tags:** ai, quy-trinh, nguyen-nhan-ket-qua, feedback-loop, kiem-soat-agent, SOP
 
 ---
 
-## 1. Tư Duy Cốt Lõi: Xem AI Là "Cộng Sự Chuyên Cần", Không Phải "Nhà Tiên Tri"
+## 1. Bản Chất Kỹ Thuật Của Mô Hình LLM
 
-Thực tế làm việc cho thấy: Bạn **không cần phải gõ một câu lệnh (Prompt) dài cả trang giấy** thì AI mới làm được việc. Cách người dùng thực chiến sử dụng AI hiệu quả luôn dựa trên 3 nguyên tắc:
+Để khai thác tối đa hiệu năng của AI và tránh các kỳ vọng sai lệch, đội ngũ cần nắm rõ bản chất vận hành của các mô hình ngôn ngữ lớn (LLM):
 
-- **AI biết nhiều công cụ nhưng không có ngữ cảnh thực tế của bạn:** Nó không biết bạn thích font chữ nào, quy tắc dự án ra sao trừ khi bạn chỉ ra hoặc có file quy chuẩn trước.
-- **Làm việc theo vòng lặp (Feedback Loop):** Ra yêu cầu ngắn gọn $\rightarrow$ Xem kết quả $\rightarrow$ Bắt lỗi và yêu cầu chỉnh tiếp.
-- **Thẳng thắn chê và chỉ rõ điểm sai:** Khi AI làm lệch ý, đừng ngần ngại nói thẳng *"Không phải kiểu này"*, *"Bỏ phần đó đi"*, *"Sửa lại theo cách X"*. AI học ngữ cảnh chỉnh sửa cực nhanh qua từng lượt phản hồi.
-
----
-
-## 2. Các Kỹ Thuật Điều Khiển AI Thực Tế (Proven Workflows)
-
-### 2.1. Đưa ra lựa chọn thay vì tự nghĩ giải pháp (Options & Decision-making)
-Khi gặp một vấn đề chưa rõ hướng giải quyết, đừng ép bản thân phải nghĩ sẵn giải pháp. Hãy bảo AI liệt kê các lựa chọn:
-> **Câu lệnh thực tế:** *"Vấn đề này xử lý thế nào? Cho tôi 2-3 phương án ưu và nhược điểm."*  
-> Sau khi AI đưa ra cách 1 và cách 2, bạn chỉ cần chốt: *"Làm cách 1"* hoặc *"Bạn chọn đi, tôi tin bạn"*.
-
-### 2.2. Giao tiếp bằng Ảnh chụp màn hình (Visual Feedback)
-Mô tả giao diện bằng lời thường rất tốn thời gian và dễ hiểu lầm. Cách nhanh nhất là:
-- **Chụp ảnh chỗ bị lỗi** (bị vỡ dòng, sai màu, lệch vị trí, icon xấu) và gửi thẳng vào khung chat.
-- Kèm theo câu lệnh ngắn: *"Chỗ này bị lỗi, sửa lại giúp tôi"* hoặc *"Chỉnh lại giống ảnh này"*.
-- AI thị giác (Multimodal) sẽ tự so sánh ảnh chụp với code hiện tại để tìm đúng file và dòng CSS/HTML cần sửa.
-
-### 2.3. Điều khiển theo kiểu "Cắt tỉa" (Iterative Pruning)
-Đừng cố bắt AI làm hoàn hảo 100% trong một lần trả lời:
-1. **Lượt 1 - Dựng khung thô:** Yêu cầu AI tạo bài viết hoặc tính năng cơ bản.
-2. **Lượt 2 - Cắt bỏ phần thừa:** Thấy phần nào dài dòng hoặc không đúng ý, bảo ngay: *"Xóa mục 005 đi"*, *"Bỏ đoạn giải thích dạo đầu"*.
-3. **Lượt 3 - Nắn lại cách dùng từ:** *"Check lại nội dung và cách dùng từ, viết ngắn lại như người đi làm nói chuyện"*.
-
-### 2.4. Đóng vai để kiểm tra chéo (Role-Playing Review)
-Một trong những cách khai thác AI tốt nhất là bắt nó tự kiểm tra sản phẩm của chính nó hoặc của dự án:
-> **Câu lệnh thực tế:** *"Đóng vai QA kiểm thử lại toàn bộ dự án"*, hoặc *"Đóng vai khách hàng khó tính đọc lại bài viết này xem có chỗ nào khó hiểu không"*.
+| Đặc tính kỹ thuật | Cơ chế hoạt động | Hệ quả trong thực tế |
+| :--- | :--- | :--- |
+| **Dự đoán Token tiếp theo (Next Token Prediction)** | Mô hình tính toán xác suất từ tiếp theo dựa trên văn cảnh (Context Window) đã có. | AI không sở hữu "suy nghĩ độc lập". Chất lượng đầu ra phụ thuộc hoàn toàn vào cấu trúc dữ kiện đầu vào. |
+| **Ảo giác thông tin (Hallucination)** | Khi dữ liệu thiếu hoặc bị nhiễu, mô hình tự bù đắp bằng các token có xác suất xuất hiện cao thay vì báo lỗi. | AI có thể bịa ra tham số, tên hàm hoặc điều khoản luật nghe rất hợp lý nhưng sai hoàn toàn về logic. |
+| **Xu hướng tán đồng (Sycophancy)** | Mô hình được huấn luyện theo phản hồi con người (RLHF), có xu hướng thỏa hiệp với giả thiết của người hỏi. | Nếu người hỏi đưa ra tiền đề sai, AI có xu hướng tìm luận điểm để chứng minh tiền đề đó là đúng. |
 
 ---
 
-## 3. Cách Dùng File Quy Chuẩn (AGENTS.md / Rules) Để Không Phải Nhắc Lại
+## 2. Phân Tích Cơ Chế "Nguyên Nhân - Kết Quả" Trong Tương Tác AI
 
-Nếu mỗi lần mở chat bạn đều phải gõ lại *"Viết ngắn gọn, không dùng từ sáo rỗng, code phải theo chuẩn X"*, bạn sẽ rất mệt. Giải pháp là tạo sẵn một file luật tại thư mục gốc:
+Hiệu quả làm việc với AI không phụ thuộc vào độ dài của câu lệnh, mà phụ thuộc vào việc kiểm soát các mối quan hệ Nhân - Quả trong luồng thông tin:
 
-| Điều khoản trong File Luật | Tác dụng thực tế |
-| :--- | :--- |
-| **Quy định vai trò & văn phong** | AI tự động bỏ văn mẫu quảng cáo, vào thẳng vấn đề kỹ thuật. |
-| **Quy định cấu trúc đặt tên (Naming)** | AI tự biết dùng tiền tố `KN-xxx`, tên file kebab-case, không đặt tên linh tinh. |
-| **Quy định tự động kiểm tra (Pipeline)** | AI tự chạy lệnh build data và git status sau khi viết bài mà không cần nhắc. |
+```
+┌─────────────────────────┐       Tạo ra       ┌─────────────────────────┐
+│     HÀNH VI ĐẦU VÀO     │ ─────────────────> │     KẾT QUẢ ĐẦU RA      │
+│ (Prompt / Context / UI) │                    │ (Code / Data / Văn bản) │
+└─────────────────────────┘                    └─────────────────────────┘
+```
+
+### 2.1. Về Ngữ cảnh & Dữ liệu (Context Management)
+- **Nguyên nhân:** Cung cấp câu hỏi chung chung, không kèm bối cảnh dự án hoặc các ràng buộc kỹ thuật.  
+  $\rightarrow$ **Kết quả:** AI sinh ra văn mẫu lý thuyết sáo rỗng (AI Slop), đưa ra giải pháp "chuẩn sách giáo khoa" nhưng không tương thích với codebase hiện tại.
+- **Nguyên nhân:** Cung cấp thừa thãi file log hoặc mã nguồn không liên quan.  
+  $\rightarrow$ **Kết quả:** Tràn bộ nhớ đệm (Context Window saturation), AI bị phân tâm (Distraction) và bỏ sót các ràng buộc quan trọng nhất.
+
+### 2.2. Về Phương thức phản hồi (Feedback Loop)
+- **Nguyên nhân:** Ra lệnh một lần và kỳ vọng kết quả hoàn hảo ngay lập tức.  
+  $\rightarrow$ **Kết quả:** Tốn nhiều thời gian đọc lại một văn bản/đoạn code dài nhưng sai lệch hoàn toàn về định hướng.
+- **Nguyên nhân:** Áp dụng mô hình "Cắt tỉa theo chu kỳ" (Iterative Pruning: Khung thô $\rightarrow$ Bắt lỗi $\rightarrow$ Tinh chỉnh).  
+  $\rightarrow$ **Kết quả:** Tiết kiệm thời gian, định hướng thuật toán bám sát mục tiêu thực tế qua từng bước nhỏ.
+
+### 2.3. Về Phương thức mô tả trực quan (Visual Context)
+- **Nguyên nhân:** Dùng văn bản thuần túy để mô tả lỗi vị trí, căn lề, vỡ font hoặc lệch bố cục.  
+  $\rightarrow$ **Kết quả:** Tốn từ ngữ nhưng AI vẫn suy luận sai vị trí CSS/DOM cần sửa.
+- **Nguyên nhân:** Cung cấp ảnh chụp màn hình (Screenshot) khoanh vùng trực tiếp lỗi hiển thị.  
+  $\rightarrow$ **Kết quả:** Mô hình thị giác đối soát điểm khác biệt giữa ảnh thực tế và cấu trúc mã nguồn, định vị chính xác selector cần cập nhật trong vài giây.
 
 ---
 
-## 4. Những Điểm Cần Cải Thiện Khi Giao Việc Cho AI (Self-Improvement)
+## 3. Các Phương Pháp Thực Thi Đã Được Chuẩn Hóa
 
-Dù phong cách ra lệnh nhanh và ngắn gọn mang lại hiệu quả cao, người điều khiển AI cần cải thiện 3 điểm sau để tránh rủi ro hệ thống:
+### 3.1. Kỹ thuật "Lựa chọn phương án" (Option-based Decision)
+Thay vì tự định hình toàn bộ giải pháp kỹ thuật, yêu cầu AI đề xuất các hướng giải quyết kèm phân tích đánh đổi (trade-offs):
+- **Cấu trúc lệnh:** *"Đưa ra 2-3 phương án xử lý vấn đề [X], phân tích ưu/nhược điểm và chi phí thực thi của từng phương án."*
+- **Ý nghĩa:** Giúp người phụ trách có góc nhìn toàn diện để đưa ra quyết định mà không mất thời gian nghiên cứu tài liệu từ đầu.
 
-### 4.1. Cẩn trọng với lệnh gõ tắt ở các tác vụ "Phá hủy" (Destructive Actions)
-- Gõ tắt hoặc lỗi chính tả ở lệnh thảo luận bình thường (như *"xóa cái 005 đu"*, *"sủ dụng"*, gõ chữ `t` rồi gửi ảnh) không gây nguy hiểm vì AI có thể tự đoán ngữ cảnh.
-- **Tuy nhiên**, với các lệnh liên quan đến: xóa file (`rm`), xóa dữ liệu bảng (`DROP`, `DELETE`), ghi đè Git (`git reset --hard`, `git push --force`), gõ lệnh quá vắn tắt hoặc không rõ ràng có thể khiến Agent hiểu nhầm và xóa nhầm dữ liệu quan trọng không thể khôi phục.
-- **Nguyên tắc:** Lệnh bình thường có thể gõ vắn tắt, nhưng lệnh xóa/sửa hệ thống lớn bắt buộc phải nêu rõ tên file/đối tượng mục tiêu.
+### 3.2. Đóng vai kiểm thử chéo (Role-Playing Audit)
+Buộc mô hình tự phản biện và tìm lỗi trong chính sản phẩm do nó hoặc con người tạo ra:
+- **Cấu trúc lệnh:** *"Đóng vai QA Engineer / Security Auditor. Rà soát đoạn mã / tài liệu này dưới góc độ lỗ hổng bảo mật, lỗi chia cho 0 và các trường hợp biên (Edge Cases)."*
+- **Ý nghĩa:** Tách biệt vai trò "Phát triển" và "Kiểm thử", giảm thiểu điểm mù nhận thức (Cognitive Blindspots).
 
-### 4.2. Giữ quyền quyết định các quy tắc nghiệp vụ cốt lõi
-- Câu lệnh *"Bạn chọn đi, tôi tin bạn"* rất tốt khi cần chọn nhanh thư viện CSS, sửa cú pháp code hay format văn bản.
-- **Nhưng với bài toán nghiệp vụ:** Công thức hoa hồng, tỷ lệ hoàn hủy, ngưỡng dừng lỗ quảng cáo, cấu trúc cơ sở dữ liệu... bạn nên là người ra quyết định cuối cùng. AI luôn ưu tiên chọn phương án "tiện làm nhất" về mặt code, chứ không nhất thiết là phương án "tối ưu nhất" cho bài toán tiền bạc của bạn.
-
-### 4.3. Kiểm soát dung lượng ngữ cảnh định kỳ (`/compact`)
-- Trong một phiên làm việc kéo dài qua nhiều lượt cắt tỉa, sửa đổi và gửi ảnh, ngữ cảnh (Context Window) sẽ đầy lên nhanh chóng.
-- Khi thấy AI bắt đầu phản hồi chậm hoặc có dấu hiệu quên các quy tắc đã dặn ở đầu buổi, hãy chủ động dùng lệnh `/compact` để cô đọng lại bộ nhớ trước khi giao các tác vụ phức tạp tiếp theo.
+### 3.3. Sử dụng tệp quy chuẩn dự án (`AGENTS.md` / System Rules)
+Thay vì nhắc lại các yêu cầu định dạng trong từng phiên làm việc, thiết lập một tệp quy chuẩn tại thư mục gốc:
+- Quy định tiêu chuẩn đặt tên (Naming convention: kebab-case, tiền tố `KN-`, `SL-`).
+- Quy định văn phong kỹ thuật (ngắn gọn, trực diện, không dùng từ ngữ quảng cáo).
+- Quy định kịch bản kiểm thử tự động (chạy build script và git diff trước khi hoàn tất).
 
 ---
 
-## 5. Checklist Vòng Lặp Làm Việc Chuẩn Với AI
+## 4. Quản Trị Rủi Ro & Các Điểm Cần Kiểm Soát Chặt Chẽ
 
-- [ ] **Bước 1 - Giao việc:** Nêu mục tiêu ngắn gọn, có thể đưa ảnh hoặc file mẫu nếu có.
-- [ ] **Bước 2 - Phản hồi (Feedback):** Thấy chỗ nào chưa ưng ý (dài dòng, sai màu, lệch layout) thì phản hồi trực diện.
-- [ ] **Bước 3 - Kiểm thử chéo:** Yêu cầu AI đóng vai QA rà soát lại lỗi logic hoặc lỗi hiển thị.
-- [ ] **Bước 4 - Tinh gọn:** Cắt bỏ các phần thừa, kiểm tra lại văn phong cho tự nhiên.
-- [ ] **Bước 5 - Chốt & Lưu:** Xác nhận kết quả và lưu vết (commit Git hoặc cập nhật tài liệu).
+Để đảm bảo an toàn hệ thống khi làm việc cùng các Coding Agents có quyền can thiệp filesystem và terminal:
+
+| Khu vực rủi ro | Cơ chế phát sinh lỗi | Biện pháp kiểm soát bắt buộc |
+| :--- | :--- | :--- |
+| **Lệnh phá hủy (Destructive Actions)** | Gõ lệnh quá vắn tắt hoặc sai lỗi chính tả khi yêu cầu xóa file (`rm`), xóa bảng dữ liệu, reset Git (`git reset --hard`). AI có thể suy luận nhầm mục tiêu. | **Bắt buộc nêu tường minh đối tượng:** Không dùng đại từ mơ hồ (*"xóa cái đó đi"*). Phải ghi rõ tên file/bảng (*"Xóa file kn-005 cũ"*). |
+| **Quyết định nghiệp vụ cốt lõi (Business Logic)** | Giao phó toàn bộ quyền quyết định (*"Bạn chọn đi"*) cho AI ở các phần tính toán tài chính, công thức P&L, tỷ lệ hoàn hủy hoặc bảo mật. AI sẽ chọn cách "dễ code nhất" thay vì "tối ưu nhất về kinh tế". | **Con người giữ quyền phê duyệt (Human-in-the-loop):** AI chỉ đóng vai trò phân tích dữ liệu và đề xuất; nhân sự phụ trách bắt buộc phải chốt tiêu chí và công thức. |
+| **Rò rỉ dữ liệu (Secret Leakage)** | Vô tình dán API Key, token đăng nhập, file `.env` hoặc thông tin cá nhân khách hàng (PII) vào ngữ cảnh chat công cộng. | **Cơ chế ẩn danh hóa (Anonymization):** Thay thế dữ liệu thật bằng biến giả lập (`EXAMPLE_KEY`, `Khách A`) trước khi gửi. |
+| **Tràn ngữ cảnh (Context Drift)** | Phiên làm việc kéo dài hơn 20 lượt trao đổi khiến AI tích tụ dữ liệu rác và dần quên các quy tắc cốt lõi đã dặn ở đầu phiên. | **Định kỳ nén ngữ cảnh:** Sử dụng lệnh `/compact` hoặc khởi tạo phiên chat mới cho từng đầu việc độc lập. |
+
+---
+
+## 5. Quy Trình Phối Hợp 5 Bước (SOP)
+
+- [ ] **Bước 1 - Định hình:** Xác định mục tiêu rõ ràng, cung cấp đúng và đủ tài liệu/ảnh chụp liên quan.
+- [ ] **Bước 2 - Thực thi ban đầu:** Để AI triển khai khung sườn thô, không cầu toàn ngay từ lượt đầu.
+- [ ] **Bước 3 - Cắt tỉa & Điều chỉnh:** Loại bỏ các phần không phù hợp, nắn chỉnh logic và văn phong bám sát thực tế.
+- [ ] **Bước 4 - Kiểm chứng (Sanity Check):** Rà soát `git diff`, kiểm tra các trường hợp biên và chạy thử nghiệm cục bộ.
+- [ ] **Bước 5 - Đóng gói & Lưu trữ:** Cập nhật tài liệu quy trình, build dữ liệu đồng bộ và commit phiên bản.
