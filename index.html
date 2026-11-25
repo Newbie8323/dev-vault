@@ -262,6 +262,12 @@
         <span class="hidden sm:inline">Mục lục</span>
       </button>
 
+      <!-- AI Assistant Button (Hỏi đáp toàn cẩm nang) -->
+      <button onclick="toggleAiAssistant()" id="aiAssistantBtn" title="Trợ lý AI hỏi đáp cẩm nang (Phím K)" class="h-8 px-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/50 text-blue-600 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60 flex items-center gap-1.5 text-xs font-medium transition-all">
+        <i class="fa-solid fa-wand-magic-sparkles text-[11px]"></i>
+        <span class="hidden sm:inline">Hỏi AI</span>
+      </button>
+
       <!-- Gemini API Key Config Button -->
       <button onclick="openApiKeyModal()" title="Cài đặt Gemini API Key" class="h-8 px-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5 text-xs font-mono transition-all">
         <i class="fa-solid fa-key text-[11px] text-amber-500"></i>
@@ -479,6 +485,64 @@
 
   </div>
 
+  <!-- AI CHAT DRAWER (Hỏi đáp toàn Cẩm nang) -->
+  <aside id="aiAssistantDrawer" class="fixed top-12 right-0 bottom-0 w-96 max-w-[90vw] bg-white dark:bg-[#0B0F19] border-l border-slate-200 dark:border-slate-800 z-50 flex flex-col translate-x-full transition-transform duration-200 ease-in-out shadow-2xl">
+    <div class="p-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-md bg-blue-500/10 text-blue-500 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-xs text-slate-900 dark:text-white">Trợ Lý Cẩm Nang AI</h3>
+          <p class="text-[10px] text-slate-400">Tra cứu nhanh từ dữ liệu nội bộ</p>
+        </div>
+      </div>
+      <button onclick="toggleAiAssistant()" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center justify-center transition-all">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+
+    <!-- Quick Question Chips -->
+    <div class="p-2 border-b border-slate-100 dark:border-slate-800 flex flex-wrap gap-1 bg-slate-50/50 dark:bg-slate-900/30 text-[11px]">
+      <button onclick="askHandbookAi('Cách tính Max CPC cho chiến dịch Blackbox như Traveloka?')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
+        💡 Max CPC Traveloka?
+      </button>
+      <button onclick="askHandbookAi('Bóc tách N-gram và danh sách từ khóa phủ định rác gồm những từ nào?')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
+        🚫 N-gram & Phủ định?
+      </button>
+      <button onclick="askHandbookAi('Cơ chế OCI đo lường Shopee Affiliate hoạt động ra sao?')" class="px-2 py-1 bg-white dark:bg-slate-800 hover:border-blue-500 border border-slate-200 dark:border-slate-700/60 rounded text-slate-700 dark:text-slate-300">
+        🛒 OCI Shopee Affiliate?
+      </button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="handbookChatArea" class="flex-1 overflow-y-auto p-3.5 space-y-3.5 text-xs doc-content">
+      <div class="p-3.5 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center">
+        <i class="fa-solid fa-brain text-blue-500 text-xl mb-2"></i>
+        <h4 class="font-heading font-semibold text-xs text-slate-800 dark:text-slate-200 mb-1">Hỏi Đáp Toàn Bộ Cẩm Nang</h4>
+        <p class="text-slate-400 text-[11px] leading-relaxed">
+          Đặt câu hỏi để AI đối chiếu trực tiếp dữ liệu từ các chuyên đề CD, SL, HH và giải đáp tức thì kèm công thức.
+        </p>
+      </div>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="p-3 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0B0F19]">
+      <div class="flex items-center gap-2">
+        <textarea 
+          id="handbookAiInput" 
+          rows="1" 
+          placeholder="Hỏi bất kỳ điều gì trong cẩm nang... (Enter để gửi)" 
+          class="flex-1 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 focus:border-blue-500 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none resize-none font-body"
+          onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendHandbookAiQuestion(); }"
+        ></textarea>
+        <button onclick="sendHandbookAiQuestion()" id="handbookAiSendBtn" class="w-8 h-8 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center transition-all shrink-0">
+          <i class="fa-solid fa-arrow-up text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
   <!-- API KEY MODAL -->
   <div id="apiKeyModal" class="fixed inset-0 bg-black/40 dark:bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 rounded-xl p-6 max-w-md w-full shadow-2xl">
@@ -523,6 +587,7 @@
     let selectedId = null;
     let isSidebarOpen = true;
     let isTOCOpen = false;
+    let isAiDrawerOpen = false;
     let currentView = 'handbook';
 
     // Video State
@@ -578,11 +643,31 @@
       const overlay = document.getElementById('tocOverlay');
       isTOCOpen = !isTOCOpen;
       if (isTOCOpen) {
+        if (isAiDrawerOpen) toggleAiAssistant();
         drawer.classList.remove('translate-x-full');
         overlay.classList.remove('hidden');
       } else {
         drawer.classList.add('translate-x-full');
         overlay.classList.add('hidden');
+      }
+    }
+
+    // Toggle AI Assistant Drawer
+    function toggleAiAssistant() {
+      const drawer = document.getElementById('aiAssistantDrawer');
+      const overlay = document.getElementById('tocOverlay');
+      isAiDrawerOpen = !isAiDrawerOpen;
+      if (isAiDrawerOpen) {
+        if (isTOCOpen) toggleTOC();
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+        setTimeout(() => {
+          const input = document.getElementById('handbookAiInput');
+          if (input) input.focus();
+        }, 150);
+      } else {
+        drawer.classList.add('translate-x-full');
+        if (!isTOCOpen) overlay.classList.add('hidden');
       }
     }
 
@@ -1130,7 +1215,113 @@ ${currentAiSummary}
       }
     }
 
-    // Keyboard Shortcuts (/)
+    // ==================== HANDBOOK AI RAG SYSTEM ====================
+
+    function askHandbookAi(sampleQuestion) {
+      const input = document.getElementById('handbookAiInput');
+      if (input) {
+        input.value = sampleQuestion;
+        sendHandbookAiQuestion();
+      }
+    }
+
+    async function sendHandbookAiQuestion() {
+      const input = document.getElementById('handbookAiInput');
+      const question = input.value.trim();
+      if (!question) return;
+      input.value = '';
+
+      const chatArea = document.getElementById('handbookChatArea');
+      const sendBtn = document.getElementById('handbookAiSendBtn');
+
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i>';
+
+      // 1. User Message
+      const userBox = document.createElement('div');
+      userBox.className = 'p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 border border-blue-200/50 dark:border-blue-900/50 text-xs';
+      userBox.innerHTML = `<strong>Bạn:</strong> ${question}`;
+      chatArea.appendChild(userBox);
+
+      // 2. AI Loading Box
+      const aiBox = document.createElement('div');
+      aiBox.className = 'p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs leading-relaxed';
+      aiBox.innerHTML = '<span class="text-slate-400 font-mono"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Đang đối chiếu Cẩm nang...</span>';
+      chatArea.appendChild(aiBox);
+      chatArea.scrollTop = chatArea.scrollHeight;
+
+      try {
+        const key = localStorage.getItem('gemini_api_key');
+        if (!key) {
+          openApiKeyModal();
+          throw new Error('Vui lòng cài đặt Gemini API Key để sử dụng tính năng này.');
+        }
+
+        // 3. Prepare Knowledge Base Context (RAG)
+        const articles = window.ARTICLES_DATABASE || [];
+        const knowledgeBaseText = articles.map(a => {
+          return `--- TÀI LIỆU [${a.id}] : ${a.title} ---\nChủ đề: ${a.category} | Tags: ${(a.tags || []).join(', ')}\nNội dung tóm tắt & chi tiết:\n${(a.content || a.summary || '').slice(0, 3000)}`;
+        }).join('\n\n');
+
+        const systemInstruction = `Bạn là Trợ lý Cố vấn Kỹ thuật cấp cao của Cẩm Nang Làm Việc (Second Brain AI).
+Nhiệm vụ: Trả lời câu hỏi của người dùng dựa trên kho tri thức chuyên đề nội bộ đã được cung cấp bên dưới.
+Quy chuẩn phong cách (Anti-AI Slop & Humanizer):
+1. Không mở đầu rườm rà (cấm "Xin chào", "Đây là câu trả lời của tôi..."). Vào thẳng câu trả lời.
+2. Trích dẫn rõ mã tài liệu (Ví dụ: Theo [CD-001], theo [CD-003]...).
+3. Nêu rõ công thức, số liệu, bảng biểu, quy trình hoặc checklist hành động cụ thể nếu tài liệu có.
+4. Nếu trong cẩm nang chưa có thông tin đó, hãy trả lời thẳng thắn: "Trong cẩm nang hiện chưa có dữ liệu về vấn đề này" và đưa ra gợi ý chuyên môn ngắn gọn.`;
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`;
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: 'user',
+                parts: [{
+                  text: `${systemInstruction}\n\nKHO TRI THỨC NỘI BỘ (CẨM NANG LÀM VIỆC):\n${knowledgeBaseText}\n\nCÂU HỎI CỦA NGƯỜI DÙNG:\n${question}`
+                }]
+              }
+            ]
+          })
+        });
+
+        const resData = await res.json();
+        if (resData.error) {
+          throw new Error(resData.error.message || 'Lỗi gọi Gemini API');
+        }
+
+        const text = resData.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Không nhận được câu trả lời từ AI.');
+
+        aiBox.innerHTML = marked.parse(text);
+        addCopyButtons(aiBox);
+
+        // KaTeX Math
+        if (window.renderMathInElement) {
+          try {
+            renderMathInElement(aiBox, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {}
+        }
+
+      } catch (err) {
+        aiBox.innerHTML = `<span class="text-rose-500 font-mono"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${err.message}</span>`;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = '<i class="fa-solid fa-arrow-up text-xs"></i>';
+        chatArea.scrollTop = chatArea.scrollHeight;
+      }
+    }
+
+    // Keyboard Shortcuts (/, [, K)
     window.addEventListener('keydown', (e) => {
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         e.preventDefault();
@@ -1142,6 +1333,10 @@ ${currentAiSummary}
       } else if (e.key === '[' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         e.preventDefault();
         if (currentView === 'handbook') toggleSidebar();
+      } else if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey || document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA')) {
+        if (!e.ctrlKey && !e.metaKey && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+        e.preventDefault();
+        toggleAiAssistant();
       }
     });
 
