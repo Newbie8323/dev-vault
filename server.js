@@ -225,6 +225,95 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // API 4: Tạo bài viết mới theo Category & Template
+  if (reqPath === '/api/create-article' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const { category, title } = payload;
+        if (!category || !title) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Vui lòng cung cấp danh mục và tiêu đề bài viết.' }));
+        }
+
+        const allowedDirs = {
+          'kinh-nghiem': { prefix: 'CD', dir: 'kinh-nghiem' },
+          'sua-loi': { prefix: 'SL', dir: 'sua-loi' },
+          'hoc-hoi': { prefix: 'HH', dir: 'hoc-hoi' }
+        };
+
+        const catInfo = allowedDirs[category];
+        if (!catInfo) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Danh mục không hợp lệ.' }));
+        }
+
+        const catDirPath = path.join(ROOT, catInfo.dir);
+        if (!fs.existsSync(catDirPath)) fs.mkdirSync(catDirPath, { recursive: true });
+
+        // Tìm mã số tiếp theo
+        const files = fs.readdirSync(catDirPath);
+        let maxNum = 0;
+        const numRegex = new RegExp(`^${catInfo.prefix.toLowerCase()}-(\\d+)`, 'i');
+        files.forEach(f => {
+          const m = f.match(numRegex);
+          if (m) {
+            const val = parseInt(m[1], 10);
+            if (val > maxNum) maxNum = val;
+          }
+        });
+        const nextNum = String(maxNum + 1).padStart(3, '0');
+        const nextId = `${catInfo.prefix}-${nextNum}`;
+
+        // Tạo slug từ tiêu đề
+        const slug = title.toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '')
+          .slice(0, 50);
+
+        const filename = `${catInfo.prefix.toLowerCase()}-${nextNum}-${slug || 'bai-moi'}.md`;
+        const filePath = path.join(catDirPath, filename);
+
+        // Đọc Template mẫu
+        const templatePath = path.join(catDirPath, 'TEMPLATE.md');
+        let initialContent = '';
+        if (fs.existsSync(templatePath)) {
+          initialContent = fs.readFileSync(templatePath, 'utf8');
+          // Thay thế tiêu đề và mã bài
+          const today = new Date().toISOString().slice(0, 10);
+          initialContent = initialContent
+            .replace(/\[MÃ_BÀI\]|\[MÃ_CHỦ_ĐỀ\]|\[MÃ_LỖI\]/g, nextId)
+            .replace(/\[TIÊU ĐỀ.*?\]|\[TÊN CÔNG NGHỆ.*?\]|\[TÊN LỖI.*?\]/g, title)
+            .replace(/YYYY-MM-DD/g, today);
+        } else {
+          initialContent = `# ${title}\n\n> **Mã:** \`${nextId}\`  \n\n---\n\n## 1. Nội dung\n- Ghi chép tại đây...`;
+        }
+
+        fs.writeFileSync(filePath, initialContent, 'utf8');
+
+        // Đồng bộ dữ liệu
+        exec('node build-data.js', { cwd: ROOT }, (buildErr) => {
+          if (buildErr) console.error('[ERROR] Lỗi khi chạy build-data.js:', buildErr);
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            success: true,
+            id: nextId,
+            path: path.relative(ROOT, filePath).replace(/\\/g, '/'),
+            content: initialContent
+          }));
+        });
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Lỗi tạo bài viết: ' + err.message }));
+      }
+    });
+    return;
+  }
+
   // Phục vụ file tĩnh (HTML, CSS, JS, Markdown)
   let staticPath = reqPath;
   if (staticPath === '/') staticPath = '/index.html';
@@ -244,6 +333,14 @@ const server = http.createServer(async (req, res) => {
     });
     res.end(data);
   });
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('[UNCAUGHT EXCEPTION]:', err);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('[UNHANDLED REJECTION]:', reason);
 });
 
 server.listen(PORT, () => {
