@@ -1,10 +1,10 @@
-# 📌 [SL-003]: Lệch Mốc Ô Bắt Đầu Do Mất Cache LocalStorage (Start Cells Desynchronization)
+# [SL-003] Lệch Mốc Ô Bắt Đầu Do Mất Cache LocalStorage
 
 - **Chủ đề:** Kỹ thuật
 - **Ngày ghi:** 2026-11-26
 - **Môi trường & Phiên bản:** Vanilla JS, Google Sheets Web App, Web Storage API (LocalStorage)
 - **Mức độ ảnh hưởng:** High
-- **Tags:** #bug #localstorage #cache-desync #form-autofill #google-sheets
+- **Tags:** bug-fix, localstorage, cache-desync, form-autofill, google-sheets
 
 ---
 

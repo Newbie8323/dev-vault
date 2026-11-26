@@ -2,7 +2,7 @@
 
 - **Chủ đề:** [AI | Google Ads | Kỹ thuật | Affiliate...]
 - **Ngày ghi:** YYYY-MM-DD
-- **Lĩnh vực / Công nghệ:** #tag1 #tag2
+- **Tags:** ai, llm, rag (Đối soát danh mục chuẩn tại TAGS-TAXONOMY.md)
 - **Mức độ quan trọng:** ⭐⭐⭐
 
 ---

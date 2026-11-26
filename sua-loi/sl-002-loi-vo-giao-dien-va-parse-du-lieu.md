@@ -4,7 +4,7 @@
 - **Ngày ghi:** 2026-11-25
 - **Môi trường:** Vanilla JS, Tailwind CSS, Node.js Build Script, Local Web Server
 - **Mức độ ảnh hưởng:** Medium (Ảnh hưởng thẩm mỹ giao diện và độ chính xác của thanh điều hướng)
-- **Tags:** ui, bug-fix, flexbox, text-wrap, regex, parser, build-script
+> **Tags:** ui, bug-fix, flexbox, text-wrap, regex, parser, build-script
 
 ---
 

@@ -1,11 +1,15 @@
-# AGENT RULES & OPERATIONAL PRINCIPLES (Cẩm Nang Làm Việc)
+# AGENT RULES & OPERATIONAL PRINCIPLES (DevVault)
 
-> Nghiêm ngặt tuân thủ: Tiết kiệm token, Zero Hallucination, Zero Secret Leakage, Tư Duy Chuyên Đề Tổng Hợp (Topic-Driven), Chống Viết Nhật Ký Vụn Vặt (Anti-Log Slop).
+> [!CAUTION]
+> ## QUY TẮC TỐI THƯỢNG (BẮT BUỘC TUÂN THỦ TRƯỚC TIÊN - PRIORITY #0)
+> **NẾU KHÔNG HIỂU RÕ HOẶC THIẾU NGỮ CẢNH: TUYỆT ĐỐI KHÔNG ĐOÁN MÒ, PHẢI DỪNG LẠI VÀ HỎI LẠI CHO CHẮC CHẮN!**
+> 
+> - Khi nhận yêu cầu tạo chuyên đề, sửa lỗi hay cập nhật tài liệu nhưng chưa rõ phạm vi, mã chủ đề hoặc ngữ cảnh: DỪNG LẠI HỎI NGAY, không tự ý đoán mò rồi tạo file sai vị trí.
 
 ---
 
 ### 1. Mục Đích & Bản Chất Dự Án (Work Handbook & Knowledge Base)
-- **Tâm thế hoạt động:** Đây là kho lưu trữ **Cẩm nang làm việc, sổ tay chuyên đề thực chiến (Playbooks/Guides), phân tích sự cố (Post-mortems), và nghiên cứu công nghệ (TIL/R&D)** của người dùng.
+- **Tâm thế hoạt động:** Đây là kho lưu trữ **DevVault (Sổ tay chuyên đề thực chiến, phân tích sự cố Post-mortems, và nghiên cứu công nghệ TIL/R&D)** của người dùng.
 - **Tiêu chí nội dung (Topic-Driven thay vì Chat-Log):**
   - **CẤM xé nhỏ kiến thức thành từng mẩu vụn:** Không tạo file cho từng câu hỏi/câu trả lời lẻ tẻ trong đoạn hội thoại.
   - **Gom tri thức theo CHUYÊN ĐỀ HOÀN CHỈNH:** Mọi câu hỏi phát sinh, trao đổi chi tiết, mẹo thao tác, lỗi thường gặp thuộc cùng một vấn đề/chủ đề PHẢI được cập nhật, bổ sung trực tiếp vào **DUY NHẤT một tài liệu chuyên đề chuyên sâu** (`CD-xxx` hoặc `KN-xxx` theo chủ đề).
@@ -56,6 +60,14 @@
      - `Kỹ thuật`: Web App, Marked.js, KaTeX, cấu hình hệ thống.
      - `AI`: Gemini API, Prompting, RAG, tự động hóa.
    - Khi tạo hoặc cập nhật bài viết, AI bắt buộc điền đúng chủ đề ngắn để script `build-data.js` đồng bộ sang giao diện người dùng.
+
+4. **Quy chuẩn Đồng bộ Thẻ # (Tags Protocol - Single Source of Truth):**
+   - Mọi bài viết PHẢI khai báo trường `> **Tags:** tag1, tag2, tag3` ở phần thông tin đầu bài.
+   - **Bắt buộc đối soát với từ điển chuẩn [`TAGS-TAXONOMY.md`](file:///E:/DevSpace/Main_Projects/DevVault/TAGS-TAXONOMY.md):**
+     - Tuyệt đối KHÔNG tự ý tạo tag đồng nghĩa, tag tự do, tag viết hoa hay tag có dấu tiếng Việt.
+     - Dùng định dạng `kebab-case` chữ thường (ví dụ: `google-ads`, `search-terms`, `bug-fix`).
+     - Mỗi bài gắn từ **2 đến 5 tags** theo công thức 3 lớp: *(1) Lĩnh vực chủ đạo* $\rightarrow$ *(2) Khái niệm/Kỹ thuật cốt lõi* $\rightarrow$ *(3) Hành động/Quy trình*.
+     - Nếu có thuật ngữ công nghệ mới chưa có trong từ điển: Thêm ngay tag đó vào `TAGS-TAXONOMY.md` trước khi gắn vào bài.
 
 ### 3. Đồng Bộ Tra Cứu Tự Động (Automated Dual-Sync Protocol)
 Mỗi khi có cập nhật hoặc tạo mới chuyên đề:

@@ -32,18 +32,19 @@ FOLDERS.forEach(({ dir, category }) => {
 
     // Parse thông tin ID
     let id = file.replace('.md', '').toUpperCase();
-    const idMatch = content.match(/^#\s*\[([A-Z0-9-]+)\]/i) || 
+    const idMatch = content.match(/^#\s*\[([A-Z0-9-]+)\]/im) || 
+                    content.match(/^#\s*[^\n\r]*?\[([A-Z0-9-]+)\]/im) ||
                     content.match(/>\s*\*\*Mã:\*\*\s*`?([A-Z0-9-]+)`?/i) ||
                     content.match(/^id:\s*["']?([A-Z0-9-]+)["']?/im) ||
                     content.match(/Mã tài liệu:\*\*\s*`?([A-Z0-9-]+)`?/i) || 
-                    file.match(/^([a-z0-9-]+)/i);
+                    file.match(/^([a-z0-9]+-[a-z0-9]+)/i);
     if (idMatch) id = idMatch[1].toUpperCase();
 
     // Tiêu đề
     let title = file.replace('.md', '');
     const titleMatch = content.match(/^title:\s*["']([^"'\n\r]+)["']/m) ||
-                       content.match(/^#\s+(?:\[[A-Z0-9-]+\]\s*)?(.+)$/m);
-    if (titleMatch) title = titleMatch[1].trim();
+                       content.match(/^#\s+(?:[^\n\r]*?\[[A-Z0-9-]+\]:?\s*)?(.+)$/m);
+    if (titleMatch) title = titleMatch[1].replace(/^[^\w\s\u00C0-\u1EF9]+/, '').trim();
 
     // Chủ đề (Topic)
     let topic = 'Chung';
@@ -64,12 +65,18 @@ FOLDERS.forEach(({ dir, category }) => {
     if (dateMatch) date = dateMatch[1].trim();
 
     // Tags
-    let tags = [category];
-    const tagsMatch = content.match(/Tags:\*\*\s*(.+)$/m) || content.match(/#([a-z0-9-]+)/gi);
-    if (tagsMatch) {
-      if (typeof tagsMatch[1] === 'string') {
-        tags = tagsMatch[1].split(',').map(t => t.trim().replace(/^`|`$/g, '').replace(/^#/, ''));
-      }
+    let tags = [];
+    const tagsMatch = content.match(/Tags:\*\*\s*(.+)$/m) || 
+                      content.match(/^tags:\s*\[?(.*?)\]?$/im);
+    if (tagsMatch && tagsMatch[1]) {
+      // Tách theo dấu phẩy hoặc khoảng trắng (hỗ trợ cả dạng #tag1 #tag2 lẫn tag1, tag2)
+      const rawTags = tagsMatch[1].split(/[,#\s]+/);
+      tags = rawTags
+        .map(t => t.trim().toLowerCase().replace(/^[`'"]+|[`'"]+$/g, ''))
+        .filter(t => t.length > 0 && !['tags', 'tag', dir, category].includes(t));
+    }
+    if (tags.length === 0) {
+      tags = [category];
     }
 
     // Tóm tắt ngắn

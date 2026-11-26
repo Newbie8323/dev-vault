@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Cẩm Nang Làm Việc</title>
+  <title>DevVault - Cẩm Nang Làm Việc</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
@@ -737,17 +737,17 @@
     <main class="flex-1 flex flex-col h-[calc(100vh-48px)] overflow-hidden bg-white dark:bg-[#090D16] relative">
       
       <!-- Top Minimal Meta Bar -->
-      <div id="previewHeader" class="min-h-9 py-1 px-4 sm:px-8 border-b border-slate-100 dark:border-slate-800/80 bg-white/70 dark:bg-[#090D16]/70 backdrop-blur-xs flex items-center justify-between gap-3 shrink-0 hidden text-xs font-mono text-slate-400">
-        <div class="flex items-center gap-2 flex-wrap min-w-0 py-0.5">
+      <div id="previewHeader" class="min-h-9 py-1.5 px-4 sm:px-8 border-b border-slate-100 dark:border-slate-800/80 bg-white/70 dark:bg-[#090D16]/70 backdrop-blur-xs flex flex-wrap items-center justify-between gap-y-2 gap-x-4 shrink-0 hidden text-xs font-mono text-slate-400">
+        <div class="flex items-center gap-2 flex-wrap min-w-0">
           <span id="previewId" class="font-bold text-blue-500 whitespace-nowrap"></span>
           <span class="whitespace-nowrap">•</span>
           <span id="previewCategory" class="capitalize whitespace-nowrap"></span>
           <span id="previewTopicBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-sans font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 whitespace-nowrap"></span>
           <span id="previewDateSeparator" class="whitespace-nowrap">•</span>
           <span id="previewDate" class="whitespace-nowrap"></span>
-          <div id="previewTagsContainer" class="flex items-center gap-1 flex-wrap ml-1"></div>
+          <div id="previewTagsContainer" class="flex items-center gap-1.5 flex-wrap"></div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-2 shrink-0 ml-auto">
           <div id="previewFilePath" class="truncate max-w-[150px] lg:max-w-[220px] text-slate-400 dark:text-slate-500 hidden md:block text-[11px]"></div>
           <!-- Pin/Favorite Button -->
           <button onclick="togglePinCurrentArticle()" id="pinArticleBtn" title="Ghim bài viết này" class="px-2 py-0.5 rounded text-[11px] font-sans font-medium bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-950/40 text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-1 transition-all">
@@ -1751,30 +1751,67 @@
         return;
       }
 
-      listContainer.innerHTML = articles.map(item => {
-        const isSelected = item.id === selectedId;
-        const catBadgeClass = item.category === 'kinh-nghiem'
-          ? 'text-blue-500 dark:text-blue-400'
-          : (item.category === 'sua-loi' ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-500 dark:text-emerald-400');
-        
+      // Gom nhóm bài viết theo Chủ đề (Topic)
+      const groups = {};
+      articles.forEach(item => {
+        const topicName = item.topic || 'Chung';
+        if (!groups[topicName]) {
+          groups[topicName] = [];
+        }
+        groups[topicName].push(item);
+      });
+
+      const topicKeys = Object.keys(groups).sort();
+
+      listContainer.innerHTML = topicKeys.map(topic => {
+        const items = groups[topic];
+        const topicIcon = topic.toLowerCase().includes('google') ? 'fa-brands fa-google text-blue-500' :
+                          topic.toLowerCase().includes('ai') ? 'fa-solid fa-robot text-purple-500' :
+                          topic.toLowerCase().includes('video') ? 'fa-solid fa-video text-rose-500' :
+                          topic.toLowerCase().includes('kỹ thuật') ? 'fa-solid fa-code text-emerald-500' :
+                          'fa-solid fa-folder text-amber-500';
+
+        const itemsHtml = items.map(item => {
+          const isSelected = item.id === selectedId;
+          const catLabel = item.category === 'kinh-nghiem' ? 'Kinh nghiệm' : (item.category === 'sua-loi' ? 'Sửa lỗi' : 'Học hỏi');
+          const catBadgeClass = item.category === 'kinh-nghiem'
+            ? 'text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20'
+            : (item.category === 'sua-loi' ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20' : 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20');
+          
+          return `
+            <button 
+              onclick="selectArticle('${item.id}')"
+              class="w-full text-left px-2.5 py-1.5 rounded-lg flex flex-col gap-0.5 transition-all ${
+                isSelected 
+                  ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 font-medium shadow-xs' 
+                  : 'hover:bg-slate-100 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
+              }"
+            >
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[10px] font-mono shrink-0 font-bold ${catBadgeClass} px-1.5 py-0.2 rounded border">${item.id}</span>
+                <span class="text-xs truncate flex-1 leading-snug font-medium">${item.title}</span>
+              </div>
+              <div class="flex items-center gap-2 pl-0.5 text-[10px] text-slate-400 dark:text-slate-500">
+                <span class="text-[9px] uppercase tracking-wider font-semibold opacity-75">${catLabel}</span>
+                ${Array.isArray(item.tags) && item.tags.length > 0 ? `<span class="opacity-30">•</span>` + item.tags.slice(0, 3).map(t => `<span class="hover:text-blue-500 cursor-pointer" onclick="event.stopPropagation(); filterByTag('${t}')">#${t}</span>`).join(' ') : ''}
+              </div>
+            </button>
+          `;
+        }).join('');
+
         return `
-          <button 
-            onclick="selectArticle('${item.id}')"
-            class="w-full text-left px-2.5 py-1.5 rounded-md flex flex-col gap-0.5 transition-colors ${
-              isSelected 
-                ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 font-medium' 
-                : 'hover:bg-slate-200/50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300'
-            }"
-          >
-            <div class="flex items-baseline gap-2">
-              <span class="text-[11px] font-mono shrink-0 font-bold ${catBadgeClass}">${item.id}</span>
-              <span class="text-xs truncate flex-1 leading-snug">${item.title}</span>
+          <div class="mb-3">
+            <div class="flex items-center justify-between px-2 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider bg-slate-50 dark:bg-slate-800/40 rounded-md mb-1 border border-slate-100 dark:border-slate-800/60">
+              <span class="flex items-center gap-1.5">
+                <i class="${topicIcon} text-[11px]"></i>
+                <span>${topic}</span>
+              </span>
+              <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-200/60 dark:bg-slate-700/60 text-slate-500 dark:text-slate-400">${items.length}</span>
             </div>
-            <div class="flex items-center gap-1.5 flex-wrap pl-0.5 text-[10px] text-slate-400 dark:text-slate-500">
-              ${item.topic ? `<span class="flex items-center gap-1"><i class="fa-solid fa-layer-group text-[8px] opacity-70"></i>${item.topic}</span>` : ''}
-              ${Array.isArray(item.tags) && item.tags.length > 0 ? `<span class="opacity-40">•</span>` + item.tags.slice(0, 3).map(t => `<span class="hover:text-blue-500 cursor-pointer" onclick="event.stopPropagation(); filterByTag('${t}')">#${t}</span>`).join(' ') : ''}
+            <div class="space-y-0.5 pl-1">
+              ${itemsHtml}
             </div>
-          </button>
+          </div>
         `;
       }).join('');
     }
@@ -2027,7 +2064,7 @@
       if (tagsContainer) {
         if (Array.isArray(item.tags) && item.tags.length > 0) {
           tagsContainer.innerHTML = item.tags.map(t => 
-            `<button onclick="filterByTag('${t}')" title="Lọc bài có tag #${t}" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-blue-900/40 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300 transition-colors">#${t}</button>`
+            `<button onclick="filterByTag('${t}')" title="Lọc bài có tag #${t}" class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-blue-900/40 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300 transition-colors">#${t}</button>`
           ).join('');
           tagsContainer.classList.remove('hidden');
         } else {
