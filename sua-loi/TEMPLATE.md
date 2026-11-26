@@ -4,7 +4,7 @@
 - **Ngày ghi:** YYYY-MM-DD
 - **Môi trường & Phiên bản:** OS, Node.js/Python version, Package version...
 - **Mức độ ảnh hưởng:** Critical | High | Medium | Low
-- **Tags:** ui, bug-fix, localstorage (Đối soát danh mục chuẩn tại TAGS-TAXONOMY.md)
+- **Tags:** ui, bug-fix, localstorage (Đối soát danh mục chuẩn tại docs/standards/TAGS-TAXONOMY.md)
 
 ---
 

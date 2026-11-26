@@ -1787,13 +1787,12 @@
                   : 'hover:bg-slate-100 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
               }"
             >
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="text-[10px] font-mono shrink-0 font-bold ${catBadgeClass} px-1.5 py-0.2 rounded border">${item.id}</span>
-                <span class="text-xs truncate flex-1 leading-snug font-medium">${item.title}</span>
+              <div class="flex items-start gap-1.5 min-w-0">
+                <span class="text-[10px] font-mono shrink-0 font-bold ${catBadgeClass} px-1.5 py-0.2 rounded border mt-0.5">${item.id}</span>
+                <span class="text-xs break-words flex-1 leading-snug font-medium">${item.title}</span>
               </div>
               <div class="flex items-center gap-2 pl-0.5 text-[10px] text-slate-400 dark:text-slate-500">
                 <span class="text-[9px] uppercase tracking-wider font-semibold opacity-75">${catLabel}</span>
-                ${Array.isArray(item.tags) && item.tags.length > 0 ? `<span class="opacity-30">•</span>` + item.tags.slice(0, 3).map(t => `<span class="hover:text-blue-500 cursor-pointer" onclick="event.stopPropagation(); filterByTag('${t}')">#${t}</span>`).join(' ') : ''}
               </div>
             </button>
           `;

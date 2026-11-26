@@ -2,7 +2,7 @@
 
 - **Chủ đề:** [Google Ads | Affiliate | Kỹ thuật | AI...]
 - **Ngày ghi:** YYYY-MM-DD
-- **Tags:** google-ads, search-terms, optimization (Đối soát danh mục chuẩn tại TAGS-TAXONOMY.md)
+- **Tags:** google-ads, search-terms, optimization (Đối soát danh mục chuẩn tại docs/standards/TAGS-TAXONOMY.md)
 - **Mức độ quan trọng:** ⭐⭐⭐
 
 ---
