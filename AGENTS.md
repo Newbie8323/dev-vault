@@ -20,7 +20,8 @@ Khi người dùng yêu cầu: *viết bài mới, ghi chú kinh nghiệm, phân
    - Tiêu chuẩn hành văn Anti-AI Slop (tiêu đề súc tích, không quảng cáo, vào thẳng vấn đề).
    - Phân loại chuẩn 3 thư mục: `kinh-nghiem/` (`KN-xxx`), `sua-loi/` (`SL-xxx`), `hoc-hoi/` (`HH-xxx`).
    - Nguyên tắc gom bài (Topic Consolidation) - update in-place thay vì tạo vụn vặt.
-2. 🏷️ **Từ điển phân loại Tags chuẩn:** [`docs/standards/TAGS-TAXONOMY.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TAGS-TAXONOMY.md)
+2. 📋 **Khung mẫu bài viết chuẩn (Templates):** [`docs/standards/TEMPLATES.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TEMPLATES.md)
+3. 🏷️ **Từ điển phân loại Tags chuẩn:** [`docs/standards/TAGS-TAXONOMY.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TAGS-TAXONOMY.md)
    - Bắt buộc đối soát bảng từ điển, gắn 2 - 5 tags theo công thức 3 lớp.
    - Cấm tạo tag đồng nghĩa, tag tự do, tag viết hoa hay có dấu.
 
@@ -34,7 +35,7 @@ Khi người dùng yêu cầu: *viết bài mới, ghi chú kinh nghiệm, phân
 Mỗi khi có cập nhật hoặc tạo mới chuyên đề/tài liệu:
 1. **Mục lục tra cứu:** Cập nhật bảng tổng hợp trong [`README.md`](file:///E:/DevSpace/Main_Projects/DevVault/README.md).
 2. **Đồng bộ tự động:** Chạy lệnh `node build-data.js` để tự động quét toàn bộ markdown sang [`data.js`](file:///E:/DevSpace/Main_Projects/DevVault/data.js) (tuyệt đối không sửa tay `data.js`).
-3. **Khởi chạy xem trước:** Mở web reader qua `start.bat` hoặc `node server.js` (`http://localhost:3000`).
+3. **Khởi chạy xem trước:** Mở web reader qua `run-app.vbs` (chạy ngầm không cửa sổ đen) hoặc `node server.js` (`http://localhost:3000`).
 4. **Lưu vết Git:** Commit thay đổi với thông điệp rõ ràng theo chuẩn Conventional Commits.
 
 ---

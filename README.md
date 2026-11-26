@@ -22,4 +22,4 @@ Sổ tay hướng dẫn thực chiến, tra cứu nhanh và ghi chép xử lý l
 ---
 
 ## Cách Khởi Động Web Tra Cứu
-- Nhấp đúp vào `start.bat` để mở trang đọc trên trình duyệt tại `http://localhost:3000/`.
+- Nhấp đúp vào biểu tượng **DevVault** ngoài màn hình Desktop (hoặc chạy `run-app.vbs` trong thư mục) để mở ứng dụng chạy ngầm không cửa sổ đen tại `http://localhost:3000/`.

@@ -19,7 +19,7 @@ Tài liệu này là **kim chỉ nam bắt buộc** mà AI và người dùng ph
     - **`hoc-hoi/` (`HH-xxx`):** `[Khái niệm cốt lõi] + [Phạm vi / Ứng dụng]`  
       *Ví dụ:* `[HH-001] Khái Niệm Cốt Lõi: Chatbot, Agent & LLM`, `[HH-002] Chỉ Số Cốt Lõi Google Ads & Thực Tế`.
     - **`kinh-nghiem/` (`KN-xxx`):** `[Hành động / Quy trình] + [Đối tượng]`  
-      *Ví dụ:* `[KN-001] Google Ads Cho Traveloka & Trip.com`, `[KN-005] Ma Trận Chỉ Số & Tối Ưu Google Ads`.
+      *Ví dụ:* `[KN-001] Google Ads Cho Traveloka & Trip.com`, `[KN-003] Lọc Từ Khóa Phủ Định & N-Gram Search Terms`.
 
 ---
 
