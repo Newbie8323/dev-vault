@@ -1,4 +1,4 @@
-# [SL-003] Lệch Mốc Ô Bắt Đầu Do Mất Cache LocalStorage
+# [SL-003] Lỗi Lệch Mốc Ô Do Mất Cache LocalStorage
 
 - **Chủ đề:** Kỹ thuật
 - **Ngày ghi:** 2026-11-26

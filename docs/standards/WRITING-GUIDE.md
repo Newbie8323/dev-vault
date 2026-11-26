@@ -11,9 +11,15 @@ Tài liệu này là **kim chỉ nam bắt buộc** mà AI và người dùng ph
   - ❌ CẤM các mẫu câu "Not X but Y" (*"Không chỉ là X mà còn là Y"*).
   - ❌ CẤM các câu chốt kịch tính (*"Đó mới là thắng lợi thực sự"*, *"Bản chất sống còn"*).
   - ❌ CẤM các câu dạo đầu rườm rà (*"Trong thế giới công nghệ phát triển như vũ bão hiện nay..."*, *"Hãy cùng đi sâu vào..."*).
-- **Tiêu đề súc tích, tự nhiên:**
-  - ❌ Tránh tiêu đề giật gân, đao to búa lớn kiểu *"Cẩm Nang Thực Chiến Toàn Diện Từ A-Z"*, *"Chìa Khóa Vàng"*.
-  - ✅ Dùng tên trực diện: `Google Ads Cho Traveloka & Trip.com`, `Google Ads Cho Shopee Affiliate`.
+- **Tiêu đề súc tích, ngắn gọn (6 - 10 từ):**
+  - ❌ Tránh tiêu đề giật gân hoặc viết nguyên câu văn rườm rà dài dòng.
+  - ✅ **Công thức đặt tiêu đề chuẩn theo chuyên đề:**
+    - **`sua-loi/` (`SL-xxx`):** `[Lỗi / Hành vi] + [Nguyên nhân / Vị trí]`  
+      *Ví dụ:* `[SL-002] Xử Lý Lỗi Vỡ Layout & Mất Dữ Liệu Web`, `[SL-003] Lỗi Lệch Mốc Ô Do Mất Cache LocalStorage`.
+    - **`hoc-hoi/` (`HH-xxx`):** `[Khái niệm cốt lõi] + [Phạm vi / Ứng dụng]`  
+      *Ví dụ:* `[HH-001] Khái Niệm Cốt Lõi: Chatbot, Agent & LLM`, `[HH-002] Chỉ Số Cốt Lõi Google Ads & Thực Tế`.
+    - **`kinh-nghiem/` (`KN-xxx`):** `[Hành động / Quy trình] + [Đối tượng]`  
+      *Ví dụ:* `[KN-001] Google Ads Cho Traveloka & Trip.com`, `[KN-005] Ma Trận Chỉ Số & Tối Ưu Google Ads`.
 
 ---
 

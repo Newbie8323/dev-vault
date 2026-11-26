@@ -1,4 +1,4 @@
-# Ma Trận Đọc Chỉ Số & Ra Quyết Định Tối Ưu Google Ads
+# [KN-005] Ma Trận Chỉ Số & Tối Ưu Google Ads
 
 > **Mã:** `KN-005`  
 > **Chủ đề:** Google Ads  

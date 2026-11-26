@@ -1,4 +1,4 @@
-# Các Khái Niệm Cốt Lõi Về AI: Phân Biệt Chatbot, AI Agent & Hệ Sinh Thái LLM
+# [HH-001] Khái Niệm Cốt Lõi: Chatbot, Agent & LLM
 
 > **Mã:** `HH-001`  
 > **Chủ đề:** AI  

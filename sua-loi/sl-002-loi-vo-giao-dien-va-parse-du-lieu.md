@@ -1,4 +1,4 @@
-# [SL-002] Xử Lý Các Lỗi Vỡ Giao Diện & Sai Lệch Dữ Liệu Khi Mở Rộng Tính Năng Web
+# [SL-002] Xử Lý Lỗi Vỡ Layout & Mất Dữ Liệu Web
 
 - **Chủ đề:** Kỹ thuật
 - **Ngày ghi:** 2026-11-25
