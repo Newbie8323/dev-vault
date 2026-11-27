@@ -1941,4 +1941,31 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
           selectedId = articles[0].id; // chuẩn bị sẵn
         }
       }
+
+      // Back to Top button & Reading Progress Bar for reading area
+      const previewContainer = document.getElementById('previewContainer');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const readingProgressBar = document.getElementById('readingProgressBar');
+      if (previewContainer) {
+        previewContainer.addEventListener('scroll', () => {
+          if (backToTopBtn) {
+            const show = previewContainer.scrollTop > 300;
+            backToTopBtn.classList.toggle('opacity-0', !show);
+            backToTopBtn.classList.toggle('pointer-events-none', !show);
+            backToTopBtn.classList.toggle('translate-y-2', !show);
+          }
+          if (readingProgressBar) {
+            const maxScroll = previewContainer.scrollHeight - previewContainer.clientHeight;
+            const percent = maxScroll > 0 ? Math.min(100, Math.round((previewContainer.scrollTop / maxScroll) * 100)) : 0;
+            readingProgressBar.style.width = `${percent}%`;
+          }
+        });
+      }
     });
+
+    function scrollToTop() {
+      const previewContainer = document.getElementById('previewContainer');
+      if (previewContainer) {
+        previewContainer.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
