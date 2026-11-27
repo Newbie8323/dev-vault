@@ -5,16 +5,20 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.resolve(__dirname, '..');
 const FOLDERS = [
   { dir: 'kinh-nghiem', category: 'kinh-nghiem', label: 'Kinh nghiệm' },
   { dir: 'sua-loi', category: 'sua-loi', label: 'Sửa lỗi' },
-  { dir: 'hoc-hoi', category: 'hoc-hoi', label: 'Học hỏi' }
+  { dir: 'hoc-hoi', category: 'hoc-hoi', label: 'Học hỏi' },
+  { dir: 'ca-nhan', category: 'ca-nhan', label: 'Cá nhân' }
 ];
 
 console.log('🔄 Đang quét các chuyên đề và tài liệu...');
 
 const articles = [];
+const seenIds = new Map();
+const warnings = [];
+const errors = [];
 
 FOLDERS.forEach(({ dir, category }) => {
   const fullPath = path.join(ROOT_DIR, dir);
@@ -62,7 +66,11 @@ FOLDERS.forEach(({ dir, category }) => {
     // Ngày tạo / cập nhật
     let date = '2026-11-23';
     const dateMatch = content.match(/Ngày ghi:\*\*\s*([0-9-]+)/i) || content.match(/Ngày tìm hiểu:\*\*\s*([0-9-]+)/i);
-    if (dateMatch) date = dateMatch[1].trim();
+    if (dateMatch) {
+      date = dateMatch[1].trim();
+    } else {
+      warnings.push(`[${dir}/${file}] Thiếu "Ngày ghi" hoặc "Ngày tìm hiểu", đang dùng mặc định (${date}).`);
+    }
 
     // Tags
     let tags = [];
@@ -77,6 +85,7 @@ FOLDERS.forEach(({ dir, category }) => {
     }
     if (tags.length === 0) {
       tags = [category];
+      warnings.push(`[${dir}/${file}] Không tìm thấy tags hợp lệ, đang gán mặc định [${category}].`);
     }
 
     // Tóm tắt ngắn
@@ -90,6 +99,12 @@ FOLDERS.forEach(({ dir, category }) => {
       summary = title;
     }
 
+    if (seenIds.has(id)) {
+      errors.push(`Trùng mã ID "${id}" giữa "${seenIds.get(id)}" và "${dir}/${file}".`);
+    } else {
+      seenIds.set(id, `${dir}/${file}`);
+    }
+
     articles.push({
       id,
       category,
@@ -99,10 +114,21 @@ FOLDERS.forEach(({ dir, category }) => {
       tags: Array.from(new Set(tags)).filter(Boolean),
       summary,
       path: `${dir}/${file}`,
-      content
+      content: content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '')
     });
   });
 });
+
+if (warnings.length > 0) {
+  console.warn(`⚠️ Cảnh báo metadata (${warnings.length}):`);
+  warnings.forEach(w => console.warn(`  - ${w}`));
+}
+
+if (errors.length > 0) {
+  console.error(`❌ Lỗi toàn vẹn dữ liệu (${errors.length}):`);
+  errors.forEach(e => console.error(`  - ${e}`));
+  process.exit(1);
+}
 
 // Sắp xếp ưu tiên: KN (Kinh nghiệm) -> SL (Sửa lỗi) -> HH (Học hỏi) theo AGENTS.md
 const getPrefixWeight = (id) => {
@@ -126,5 +152,5 @@ const outputContent = `/**
 window.ARTICLES_DATABASE = ${JSON.stringify(articles, null, 2)};
 `;
 
-fs.writeFileSync(path.join(ROOT_DIR, 'data.js'), outputContent, 'utf8');
+fs.writeFileSync(path.join(__dirname, 'data.js'), outputContent, 'utf8');
 console.log(`✅ Đã đồng bộ thành công ${articles.length} bài viết vào data.js!`);

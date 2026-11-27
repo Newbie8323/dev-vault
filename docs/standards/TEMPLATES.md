@@ -71,7 +71,6 @@ Tài liệu này tổng hợp toàn bộ các khung mẫu (Templates) chuẩn c�
 - **Chủ đề:** [Google Ads | Affiliate | Kỹ thuật | AI...]
 - **Ngày ghi:** YYYY-MM-DD
 - **Tags:** google-ads, search-terms, optimization
-- **Mức độ quan trọng:** ⭐⭐⭐
 
 ---
 
@@ -111,7 +110,6 @@ Tài liệu này tổng hợp toàn bộ các khung mẫu (Templates) chuẩn c�
 - **Chủ đề:** [AI | Google Ads | Kỹ thuật | Affiliate...]
 - **Ngày ghi:** YYYY-MM-DD
 - **Tags:** ai, llm, rag
-- **Mức độ quan trọng:** ⭐⭐⭐
 
 ---
 

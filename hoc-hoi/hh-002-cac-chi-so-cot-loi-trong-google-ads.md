@@ -1,11 +1,10 @@
-# Các Chỉ Số Cốt Lõi Trong Google Ads & Cách Áp Dụng Thực Tế
+# [HH-002] Các Chỉ Số Cốt Lõi Trong Google Ads & Cách Áp Dụng Thực Tế
 
-> **Mã:** `HH-002`  
-> **Chủ đề:** Google Ads  
-> **Áp dụng:** Đọc hiểu bản chất toán học, ý nghĩa vận hành và ranh giới áp dụng của các chỉ số trên Google Ads.  
-> **Mục tiêu:** Nắm vững định nghĩa chuẩn để không nhìn nhầm số liệu và biết chỉ số nào dùng cho mục đích nào.  
-> **Ngày ghi:** 2026-11-25  
-> **Tags:** google-ads, hoc-hoi, metrics, ctr, cpc, cpa, impression-share, roas
+- **Chủ đề:** Google Ads
+- **Ngày ghi:** 2026-11-25
+- **Áp dụng:** Đọc hiểu bản chất toán học, ý nghĩa vận hành và ranh giới áp dụng của các chỉ số trên Google Ads.
+- **Mục tiêu:** Nắm vững định nghĩa chuẩn để không nhìn nhầm số liệu và biết chỉ số nào dùng cho mục đích nào.
+- **Tags:** google-ads, hoc-hoi, metrics, ctr, cpc, cpa, impression-share, roas
 
 ---
 

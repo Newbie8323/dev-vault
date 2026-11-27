@@ -1,11 +1,10 @@
-# Google Ads Cho Shopee Affiliate
+# [KN-002] Google Ads Cho Shopee
 
-> **Mã:** `KN-002`  
-> **Chủ đề:** Google Ads  
-> **Áp dụng:** Tiếp thị liên kết Shopee.  
-> **Tình trạng:** Không sửa được web Shopee, nhưng tải ngược được file đơn hàng vào Google Ads (Offline Conversion Import).  
-> **Ngày ghi:** 2026-11-23  
-> **Tags:** google-ads, shopee-affiliate, offline-conversions, oci
+- **Chủ đề:** Google Ads
+- **Ngày ghi:** 2026-11-23
+- **Áp dụng:** Shopee.
+- **Tình trạng:** Không sửa được web Shopee, nhưng tải ngược được file đơn hàng vào Google Ads (Offline Conversion Import).
+- **Tags:** google-ads, shopee-affiliate, offline-conversions, oci
 
 ---
 

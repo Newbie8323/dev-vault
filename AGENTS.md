@@ -15,7 +15,22 @@ DevVault là kho lưu trữ cá nhân gồm **Sổ tay chuyên đề thực chi�
 Mọi tác vụ được phân định rõ ràng theo 2 nhóm ngữ cảnh:
 
 #### ⚡ Nhóm 1: Khi Có Yêu Cầu Viết Bài Hoặc Cập Nhật Chuyên Đề
-Khi người dùng yêu cầu: *viết bài mới, ghi chú kinh nghiệm, phân tích sự cố, cập nhật kiến thức, chỉnh sửa bài viết...*, AI **BẮT BUỘC ĐỌC VÀ TUÂN THỦ** bộ tài liệu chuẩn hóa trước khi thao tác:
+Khi người dùng yêu cầu: *viết bài mới, ghi chép chuyên đề, tìm hiểu kiến thức mới...*, AI **BẮT BUỘC THỰC HIỆN BƯỚC HỎI XÁC NHẬN CHẾ ĐỘ SOẠN THẢO TRƯỚC TIÊN**:
+
+> [!IMPORTANT]
+> **BƯỚC 1: HỎI XÁC NHẬN PHƯƠNG THỨC VIẾT BÀI (BẮT BUỘC ĐẶT LÊN ĐẦU)**  
+> Ngay khi người dùng đề xuất muốn viết bài/nghiên cứu chủ đề mới, AI **tuyệt đối không tự tiện viết ngay** mà phải hỏi người dùng:  
+> *"Bạn muốn tôi tự viết luôn một bài hoàn chỉnh hay muốn cùng nhau thảo luận (hỏi - đáp từng câu vào file nháp rồi mới tổng hợp)?"*
+> 
+> - **Chế độ 1 - Thảo luận & Hỏi đáp (Co-authoring Q&A):**  
+>   1. Tạo một file nháp tạm `scratch-draft.md`.  
+>   2. Người dùng hỏi $\rightarrow$ AI trả lời ngắn gọn, thực tế $\rightarrow$ Lưu nội dung vào file nháp $\rightarrow$ Cuối câu hỏi: *"Bạn còn câu hỏi nào khác không?"*.  
+>   3. Lặp lại cho đến khi người dùng bảo *"Không"* (hoặc xác nhận xong).  
+>   4. AI tiến hành tổng hợp toàn bộ tri thức từ file nháp thành bài viết chuẩn, xóa file nháp và chạy `build-data.js`.  
+> - **Chế độ 2 - Tự viết nhanh (Direct Drafting):**  
+>   AI chủ động lên dàn ý, viết bài hoàn chỉnh theo chuẩn và lưu file.
+
+Sau khi xác định phương thức, AI **BẮT BUỘC ĐỌC VÀ TUÂN THỦ** bộ tài liệu chuẩn hóa:
 1. 📖 **Quy chuẩn soạn thảo & Cấu trúc:** [`docs/standards/WRITING-GUIDE.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/WRITING-GUIDE.md)
    - Tiêu chuẩn hành văn Anti-AI Slop (tiêu đề súc tích, không quảng cáo, vào thẳng vấn đề).
    - Phân loại chuẩn 3 thư mục: `kinh-nghiem/` (`KN-xxx`), `sua-loi/` (`SL-xxx`), `hoc-hoi/` (`HH-xxx`).

@@ -1,11 +1,10 @@
 # [HH-001] Khái Niệm Cốt Lõi: Chatbot, Agent & LLM
 
-> **Mã:** `HH-001`  
-> **Chủ đề:** AI  
-> **Áp dụng:** Phân biệt và làm chủ các công nghệ AI phổ biến (LLM, Chatbot, AI Agent, RAG, Fine-tuning).  
-> **Mục tiêu:** Nắm vững ranh giới kỹ thuật giữa các khái niệm để chọn đúng công cụ cho bài toán công việc.  
-> **Ngày ghi:** 2026-11-25  
-> **Tags:** ai, hoc-hoi, chatbot, ai-agent, llm, rag, function-calling
+- **Chủ đề:** AI
+- **Ngày ghi:** 2026-11-25
+- **Áp dụng:** Phân biệt và làm chủ các công nghệ AI phổ biến (LLM, Chatbot, AI Agent, RAG, Fine-tuning).
+- **Mục tiêu:** Nắm vững ranh giới kỹ thuật giữa các khái niệm để chọn đúng công cụ cho bài toán công việc.
+- **Tags:** ai, hoc-hoi, chatbot, ai-agent, llm, rag, function-calling
 
 ---
 

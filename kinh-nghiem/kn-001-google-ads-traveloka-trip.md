@@ -1,11 +1,10 @@
-# Google Ads Cho Traveloka & Trip.com
+# [KN-001] Google Ads Cho Traveloka & Trip.com
 
-> **Mã:** `KN-001`  
-> **Chủ đề:** Google Ads  
-> **Áp dụng:** Traveloka, Trip.com, Agoda, Booking.  
-> **Tình trạng:** Web đối tác, không đo được chuyển đổi về Google Ads.  
-> **Ngày ghi:** 2026-11-23  
-> **Tags:** google-ads, traveloka, trip-com, blackbox
+- **Chủ đề:** Google Ads
+- **Ngày ghi:** 2026-11-23
+- **Áp dụng:** Traveloka, Trip.com, Klook.
+- **Tình trạng:** Web đối tác, không đo được chuyển đổi về Google Ads.
+- **Tags:** google-ads, traveloka, trip-com, blackbox
 
 ---
 

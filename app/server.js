@@ -9,21 +9,28 @@ const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
 const { YoutubeTranscript } = require('youtube-transcript');
+const { getEnvApiKey: readEnvApiKey } = require('./lib/env');
+const { extractVideoId, fetchVideoMeta } = require('./lib/youtube');
 
 const PORT = 3000;
-const ROOT = __dirname;
+const APP_DIR = __dirname;
+const ROOT = path.resolve(__dirname, '..');
 
 let sseClients = [];
 function notifyClients(event, data) {
   const payload = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
   sseClients.forEach(client => {
-    try { client.write(payload); } catch (e) {}
+    try {
+      client.write(payload);
+    } catch (err) {
+      console.warn(`[SSE] Không thể gửi sự kiện tới client: ${err.message}`);
+    }
   });
 }
 
 // Watcher tự động chạy build-data.js khi các thư mục markdown thay đổi
 let buildDebounceTimer = null;
-const watchDirs = ['kinh-nghiem', 'sua-loi', 'hoc-hoi'];
+const watchDirs = ['kinh-nghiem', 'sua-loi', 'hoc-hoi', 'ca-nhan'];
 watchDirs.forEach(dirName => {
   const targetDir = path.join(ROOT, dirName);
   if (fs.existsSync(targetDir)) {
@@ -32,29 +39,21 @@ watchDirs.forEach(dirName => {
       clearTimeout(buildDebounceTimer);
       buildDebounceTimer = setTimeout(() => {
         console.log(`[WATCHER] Phát hiện thay đổi trong ${filename}, đang đồng bộ data.js...`);
-        exec('node build-data.js', { cwd: ROOT }, (err) => {
-          if (!err) {
-            console.log('[WATCHER] Đồng bộ thành công, gửi tín hiệu reload tới client.');
-            notifyClients('reload', { file: filename });
+        exec('node app/build-data.js', { cwd: ROOT }, (err, stdout, stderr) => {
+          if (err) {
+            console.error(`[WATCHER] Lỗi đồng bộ data.js: ${err.message}`);
+            if (stderr) console.error(stderr.trim());
+            return;
           }
+          console.log('[WATCHER] Đồng bộ thành công, gửi tín hiệu reload tới client.');
+          notifyClients('reload', { file: filename });
         });
       }, 300);
     });
   }
 });
 
-// Hàm đọc Gemini API Key từ file .env nếu có
-function getEnvApiKey() {
-  const envPath = path.join(ROOT, '.env');
-  if (fs.existsSync(envPath)) {
-    try {
-      const content = fs.readFileSync(envPath, 'utf8');
-      const match = content.match(/^GEMINI_API_KEY=(.+)$/m);
-      if (match) return match[1].trim();
-    } catch (e) {}
-  }
-  return '';
-}
+const getEnvApiKey = () => readEnvApiKey(ROOT);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -62,52 +61,11 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
+  '.ico': 'image/x-icon',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml'
 };
-
-// Trích xuất video ID từ nhiều định dạng URL YouTube
-function extractVideoId(urlOrId) {
-  if (!urlOrId) return null;
-  const str = urlOrId.trim();
-  if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
-  const match = str.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
-  return match ? match[1] : null;
-}
-
-// Lấy thông tin tiêu đề qua oEmbed API chính thức của YouTube (nhẹ, nhanh, không cần API Key)
-function fetchVideoMeta(videoId) {
-  return new Promise((resolve) => {
-    const oembedUrl = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`;
-    https.get(oembedUrl, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        try {
-          const json = JSON.parse(data);
-          resolve({
-            title: json.title || 'YouTube Video',
-            author: json.author_name || 'YouTube Channel',
-            thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
-          });
-        } catch {
-          resolve({
-            title: `YouTube Video (${videoId})`,
-            author: 'YouTube',
-            thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
-          });
-        }
-      });
-    }).on('error', () => {
-      resolve({
-        title: `YouTube Video (${videoId})`,
-        author: 'YouTube',
-        thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
-      });
-    });
-  });
-}
 
 const server = http.createServer(async (req, res) => {
   // Bật CORS để cho phép gọi API ngay cả khi mở file:// trực tiếp
@@ -208,12 +166,58 @@ const server = http.createServer(async (req, res) => {
           return res.end(JSON.stringify({ error: 'Đường link YouTube không hợp lệ.' }));
         }
 
+        const os = require('os');
+        const ytdlpExe = fs.existsSync(path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'WinGet', 'Packages', 'yt-dlp.yt-dlp_Microsoft.Winget.Source_8wekyb3d8bbwe', 'yt-dlp.exe'))
+          ? path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'WinGet', 'Packages', 'yt-dlp.yt-dlp_Microsoft.Winget.Source_8wekyb3d8bbwe', 'yt-dlp.exe')
+          : 'yt-dlp';
+
+        const fetchViaYtDlp = (vid) => new Promise((resolve) => {
+          const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'yt-sub-'));
+          const outTpl = path.join(tmpDir, `${vid}.%(ext)s`);
+          const cmd = `"${ytdlpExe}" --js-runtimes node --skip-download --write-subs --write-auto-subs --sub-langs "vi,en,en-US" --sub-format json3 -o "${outTpl}" "https://www.youtube.com/watch?v=${vid}"`;
+          exec(cmd, { timeout: 20000 }, () => {
+            try {
+              const files = fs.readdirSync(tmpDir).filter(f => f.endsWith('.json3'));
+              const preferred = files.find(f => f.includes('.vi.')) || files.find(f => f.includes('.en')) || files[0];
+              if (!preferred) return resolve([]);
+              const raw = JSON.parse(fs.readFileSync(path.join(tmpDir, preferred), 'utf8'));
+              const items = (raw.events || [])
+                .filter(e => Array.isArray(e.segs) && e.tStartMs != null)
+                .map(e => ({
+                  text: e.segs.map(s => s.utf8 || '').join('').replace(/\n/g, ' ').trim(),
+                  offset: e.tStartMs,
+                  duration: e.dDurationMs || 0
+                }))
+                .filter(e => e.text.length > 0);
+              resolve(items);
+            } catch {
+              resolve([]);
+            } finally {
+              try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+            }
+          });
+        });
+
+        const fetchPreferredTranscript = async (vid) => {
+          const ytdlpItems = await fetchViaYtDlp(vid);
+          if (ytdlpItems.length > 0) return ytdlpItems;
+
+          for (const lang of ['vi', 'en', undefined]) {
+            try {
+              const res = await (lang
+                ? YoutubeTranscript.fetchTranscript(vid, { lang })
+                : YoutubeTranscript.fetchTranscript(vid));
+              if (res && res.length > 0) return res;
+            } catch {
+              // thử ngôn ngữ tiếp theo
+            }
+          }
+          return [];
+        };
+
         const [meta, transcripts] = await Promise.all([
           fetchVideoMeta(videoId),
-          YoutubeTranscript.fetchTranscript(videoId).catch(err => {
-            console.warn(`[WARN] Không thể lấy transcript cho ${videoId}:`, err.message);
-            return [];
-          })
+          fetchPreferredTranscript(videoId)
         ]);
 
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -243,20 +247,27 @@ const server = http.createServer(async (req, res) => {
     req.on('end', () => {
       try {
         const payload = JSON.parse(body || '{}');
-        const { filename, content } = payload;
+        const { filename, content, targetDir } = payload;
         if (!filename || !content) {
           res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
           return res.end(JSON.stringify({ error: 'Thiếu tên file hoặc nội dung bài học.' }));
         }
 
-        // Đảm bảo tên file an toàn trong thư mục hoc-hoi/
+        const allowedSaveDirs = ['hoc-hoi', 'kinh-nghiem', 'sua-loi', 'ca-nhan'];
+        const safeDir = allowedSaveDirs.includes(targetDir) ? targetDir : 'hoc-hoi';
+        const targetFolder = path.join(ROOT, safeDir);
+        if (!fs.existsSync(targetFolder)) {
+          fs.mkdirSync(targetFolder, { recursive: true });
+        }
+
+        // Đảm bảo tên file an toàn trong thư mục đích
         const safeName = path.basename(filename).replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
-        const finalPath = path.join(ROOT, 'hoc-hoi', safeName.endsWith('.md') ? safeName : `${safeName}.md`);
+        const finalPath = path.join(targetFolder, safeName.endsWith('.md') ? safeName : `${safeName}.md`);
 
         fs.writeFileSync(finalPath, content, 'utf8');
 
         // Chạy build-data.js đồng bộ lại database
-        exec('node build-data.js', { cwd: ROOT }, (buildErr) => {
+        exec('node app/build-data.js', { cwd: ROOT }, (buildErr) => {
           if (buildErr) {
             console.error('[ERROR] Lỗi khi chạy build-data.js:', buildErr);
           }
@@ -290,8 +301,8 @@ const server = http.createServer(async (req, res) => {
         const safeRel = path.normalize(relPath).replace(/^(\.\.[\/\\])+/, '');
         const targetPath = path.join(ROOT, safeRel);
 
-        // Kiểm tra an toàn: chỉ cho phép ghi đè các file trong thư mục kin-nghiem, sua-loi, hoc-hoi
-        const allowedDirs = ['kinh-nghiem', 'sua-loi', 'hoc-hoi'];
+        // Kiểm tra an toàn: chỉ cho phép ghi đè các file trong thư mục kinh-nghiem, sua-loi, hoc-hoi, ca-nhan
+        const allowedDirs = ['kinh-nghiem', 'sua-loi', 'hoc-hoi', 'ca-nhan'];
         const isAllowed = allowedDirs.some(dir => targetPath.startsWith(path.join(ROOT, dir)));
         if (!isAllowed) {
           res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -301,7 +312,7 @@ const server = http.createServer(async (req, res) => {
         fs.writeFileSync(targetPath, content, 'utf8');
 
         // Chạy build-data.js đồng bộ lại data.js
-        exec('node build-data.js', { cwd: ROOT }, (buildErr) => {
+        exec('node app/build-data.js', { cwd: ROOT }, (buildErr) => {
           if (buildErr) {
             console.error('[ERROR] Lỗi khi chạy build-data.js:', buildErr);
           }
@@ -390,7 +401,7 @@ const server = http.createServer(async (req, res) => {
         fs.writeFileSync(filePath, initialContent, 'utf8');
 
         // Đồng bộ dữ liệu
-        exec('node build-data.js', { cwd: ROOT }, (buildErr) => {
+        exec('node app/build-data.js', { cwd: ROOT }, (buildErr) => {
           if (buildErr) console.error('[ERROR] Lỗi khi chạy build-data.js:', buildErr);
           res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify({
@@ -408,7 +419,192 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API 5: Server-Sent Events (SSE) để tự động reload/đồng bộ khi markdown thay đổi
+  // API 5: Xóa bài viết và tự động tịnh tiến dời số thứ tự (Renumbering)
+  if (reqPath === '/api/delete-article' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const { relPath } = payload;
+        if (!relPath) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Thiếu đường dẫn file cần xóa.' }));
+        }
+
+        const safeRel = path.normalize(relPath).replace(/^(\.\.[\/\\])+/, '');
+        const targetPath = path.join(ROOT, safeRel);
+
+        const allowedDirs = ['kinh-nghiem', 'sua-loi', 'hoc-hoi'];
+        const matchedDir = allowedDirs.find(dir => targetPath.startsWith(path.join(ROOT, dir)));
+        if (!matchedDir) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'Không được phép xóa file ngoài các thư mục chuyên đề.' }));
+        }
+
+        if (!fs.existsSync(targetPath)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ error: 'File bài viết không tồn tại.' }));
+        }
+
+        // Xóa file mục tiêu
+        fs.unlinkSync(targetPath);
+        console.log(`[DELETE] Đã xóa bài viết: ${safeRel}`);
+
+        // Tự động sắp xếp lại số thứ tự (1, 2, 3...) cho các bài còn lại trong thư mục đó
+        const dirFullPath = path.join(ROOT, matchedDir);
+        const prefixMap = {
+          'kinh-nghiem': 'kn',
+          'sua-loi': 'sl',
+          'hoc-hoi': 'hh'
+        };
+        const prefix = prefixMap[matchedDir] || 'kn';
+        const prefixUpper = prefix.toUpperCase();
+
+        // Đọc tất cả các file markdown trong thư mục
+        const allFiles = fs.readdirSync(dirFullPath).filter(f => f.endsWith('.md') && f.toLowerCase() !== 'template.md');
+        
+        // Trích xuất số thứ tự hiện tại và parse danh sách
+        const fileList = [];
+        const fileRegex = new RegExp(`^${prefix}-(\\d+)-(.*)\\.md$`, 'i');
+
+        allFiles.forEach(f => {
+          const m = f.match(fileRegex);
+          if (m) {
+            fileList.push({
+              oldFileName: f,
+              num: parseInt(m[1], 10),
+              slug: m[2]
+            });
+          }
+        });
+
+        // Sắp xếp tăng dần theo số thứ tự cũ
+        fileList.sort((a, b) => a.num - b.num);
+
+        // Đổi tên file và cập nhật nội dung header Markdown theo số thứ tự liên tục 1, 2, 3...
+        fileList.forEach((item, index) => {
+          const newNumVal = index + 1;
+          const newNumStr = String(newNumVal).padStart(3, '0');
+          const newId = `${prefixUpper}-${newNumStr}`;
+          const newFileName = `${prefix}-${newNumStr}-${item.slug}.md`;
+          
+          const oldFilePath = path.join(dirFullPath, item.oldFileName);
+          const newFilePath = path.join(dirFullPath, newFileName);
+
+          // Cập nhật nội dung bên trong file (Mã ID và Tiêu đề # [MÃ])
+          if (fs.existsSync(oldFilePath)) {
+            let content = fs.readFileSync(oldFilePath, 'utf8');
+            const oldIdRegex = new RegExp(`\\[${prefixUpper}-\\d+\\]`, 'gi');
+            content = content.replace(oldIdRegex, `[${newId}]`);
+
+            const blockquoteCodeRegex = new RegExp(`>\\s*\\*\\*Mã:\\*\\*\\s*\`?${prefixUpper}-\\d+\`?`, 'gi');
+            content = content.replace(blockquoteCodeRegex, `> **Mã:** \`${newId}\``);
+
+            fs.writeFileSync(oldFilePath, content, 'utf8');
+
+            if (item.oldFileName !== newFileName) {
+              fs.renameSync(oldFilePath, newFilePath);
+              console.log(`[RENUMBER] ${item.oldFileName} -> ${newFileName} (ID: ${newId})`);
+            }
+          }
+        });
+
+        // Cập nhật lại README.md nếu có
+        try {
+          const readmePath = path.join(ROOT, 'README.md');
+          if (fs.existsSync(readmePath)) {
+            let readme = fs.readFileSync(readmePath, 'utf8');
+            const deletedBase = path.basename(safeRel);
+            // Xóa dòng chứa file đã xóa trong bảng
+            readme = readme.split('\n').filter(line => !line.includes(deletedBase)).join('\n');
+            fs.writeFileSync(readmePath, readme, 'utf8');
+          }
+        } catch (e) {
+          console.warn('[WARN] Lỗi cập nhật README.md sau khi xóa:', e);
+        }
+
+        // Đồng bộ dữ liệu data.js
+        exec('node app/build-data.js', { cwd: ROOT }, (buildErr) => {
+          if (buildErr) console.error('[ERROR] Lỗi khi chạy build-data.js:', buildErr);
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            success: true,
+            message: 'Đã xóa bài viết và tự động tịnh tiến lại số thứ tự thành công!'
+          }));
+        });
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Lỗi xóa bài viết: ' + err.message }));
+      }
+    });
+    return;
+  }
+
+  // API 6: Lấy lịch sử cập nhật của bài viết từ Git log
+  if (reqPath.startsWith('/api/article-history') && req.method === 'GET') {
+    const urlObj = new URL(req.url, `http://localhost:${PORT}`);
+    const relPath = urlObj.searchParams.get('path');
+    if (!relPath) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ error: 'Thiếu tham số path.' }));
+    }
+
+    const safeRel = path.normalize(relPath).replace(/^(\.\.[\/\\])+/, '');
+    const targetPath = path.join(ROOT, safeRel);
+
+    // Lấy thông tin ngày file hệ thống (mtime, birthtime) làm fallback
+    let stats = null;
+    try {
+      if (fs.existsSync(targetPath)) {
+        stats = fs.statSync(targetPath);
+      }
+    } catch (e) {}
+
+    // Lấy git log của file
+    const gitCmd = `git log --follow --format="%H|%ad|%an|%s" --date=iso "${safeRel.replace(/\\/g, '/')}"`;
+    exec(gitCmd, { cwd: ROOT }, (err, stdout) => {
+      const history = [];
+      if (!err && stdout && stdout.trim()) {
+        const lines = stdout.trim().split('\n');
+        lines.forEach(line => {
+          const parts = line.split('|');
+          if (parts.length >= 4) {
+            history.push({
+              commit: parts[0].slice(0, 7),
+              date: parts[1],
+              author: parts[2],
+              message: parts.slice(3).join('|')
+            });
+          }
+        });
+      }
+
+      // Nếu không có commit git nào cho file (file mới tạo hoặc chưa commit), dùng thời gian file
+      if (history.length === 0 && stats) {
+        history.push({
+          commit: 'local',
+          date: stats.mtime.toISOString(),
+          author: 'DevSpace User',
+          message: 'Tạo / Cập nhật gần nhất trên máy cục bộ'
+        });
+      }
+
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({
+        success: true,
+        path: safeRel,
+        history,
+        fileStats: stats ? {
+          created: stats.birthtime,
+          modified: stats.mtime
+        } : null
+      }));
+    });
+    return;
+  }
+
+  // API 7: Server-Sent Events (SSE) để tự động reload/đồng bộ khi markdown thay đổi
   if (reqPath === '/api/events') {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
@@ -427,7 +623,7 @@ const server = http.createServer(async (req, res) => {
   let staticPath = reqPath;
   if (staticPath === '/') staticPath = '/index.html';
 
-  const filePath = path.join(ROOT, staticPath);
+  const filePath = path.join(APP_DIR, staticPath);
   const ext = path.extname(filePath).toLowerCase();
 
   fs.readFile(filePath, (err, data) => {

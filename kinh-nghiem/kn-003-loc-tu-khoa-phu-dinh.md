@@ -1,11 +1,10 @@
-# Lọc Từ Khóa Phủ Định & N-Gram Search Terms
+# [KN-003] Lọc Từ Khóa Phủ Định & N-Gram Search Terms
 
-> **Mã:** `KN-003`  
-> **Chủ đề:** Google Ads  
-> **Áp dụng:** Chiến dịch Google Ads Tìm kiếm (Search), Dynamic Search Ads (DSA), Smart Bidding.  
-> **Mục tiêu:** Cắt giảm lãng phí ngân sách từ cụm từ tìm kiếm rác, mở rộng phủ định theo cụm N-gram và kiểm soát chất lượng click.  
-> **Ngày ghi:** 2026-11-23  
-> **Tags:** google-ads, search-terms, negative-keywords, n-gram
+- **Chủ đề:** Google Ads
+- **Ngày ghi:** 2026-11-23
+- **Áp dụng:** Chiến dịch Google Ads Tìm kiếm (Search), Dynamic Search Ads (DSA), Smart Bidding.
+- **Mục tiêu:** Cắt giảm lãng phí ngân sách từ cụm từ tìm kiếm rác, mở rộng phủ định theo cụm N-gram và kiểm soát chất lượng click.
+- **Tags:** google-ads, search-terms, negative-keywords, n-gram
 
 ---
 

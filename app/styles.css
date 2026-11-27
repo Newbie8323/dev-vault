@@ -1,0 +1,337 @@
+    /* Slim Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.2); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
+
+    /* Minimal Distraction-free Typography */
+    .doc-content {
+      font-family: 'Archivo', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #334155;
+    }
+    .dark .doc-content {
+      color: #94A3B8;
+    }
+    
+    .doc-content h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-top: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .dark .doc-content h1 {
+      color: #F8FAFC;
+    }
+
+    .doc-content h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0F172A;
+      margin-top: 2.25rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #E2E8F0;
+      letter-spacing: -0.015em;
+      scroll-margin-top: 4rem;
+    }
+    .dark .doc-content h2 {
+      color: #F1F5F9;
+      border-bottom-color: #1E293B;
+    }
+
+    .doc-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1E293B;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      scroll-margin-top: 4rem;
+    }
+    .dark .doc-content h3 {
+      color: #E2E8F0;
+    }
+
+    .doc-content p {
+      margin-bottom: 1.1rem;
+    }
+
+    .doc-content ul {
+      list-style-type: disc;
+      padding-left: 1.4rem;
+      margin-bottom: 1.1rem;
+    }
+    .doc-content ol {
+      list-style-type: decimal;
+      padding-left: 1.4rem;
+      margin-bottom: 1.1rem;
+    }
+    .doc-content li {
+      margin-bottom: 0.4rem;
+    }
+
+    .doc-content code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 0.15rem 0.4rem;
+      background: #F1F5F9;
+      color: #2563EB;
+      border-radius: 0.35rem;
+      border: 1px solid #E2E8F0;
+    }
+    .dark .doc-content code {
+      background: #111827;
+      color: #60A5FA;
+      border-color: #1F2937;
+    }
+
+    .doc-content pre {
+      position: relative;
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      background: #0F172A !important;
+      color: #E2E8F0 !important;
+      overflow-x: auto;
+      border: 1px solid #1E293B;
+    }
+    .doc-content pre code {
+      background: transparent !important;
+      color: inherit !important;
+      border: none !important;
+      padding: 0 !important;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .doc-content blockquote {
+      margin: 1.5rem 0;
+      padding: 0.85rem 1.25rem;
+      border-left: 3px solid #3B82F6;
+      background: #F8FAFC;
+      border-radius: 0 0.5rem 0.5rem 0;
+      font-size: 14px;
+      color: #475569;
+    }
+    .dark .doc-content blockquote {
+      background: #0F172A;
+      color: #94A3B8;
+      border-left-color: #3B82F6;
+    }
+
+    /* Table Styling với container cuộn ngang và độ rộng tối thiểu bảo vệ cột */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.6rem;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    .dark .table-wrapper {
+      border-color: #1F2937;
+      box-shadow: none;
+    }
+    .doc-content table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: collapse;
+      margin: 0;
+      border: none;
+      table-layout: fixed;
+    }
+    .doc-content table th,
+    .doc-content table td {
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    .dark .doc-content table th,
+    .dark .doc-content table td {
+      border-bottom-color: #1F2937;
+    }
+    .doc-content table th {
+      background: #F8FAFC;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .dark .doc-content table th {
+      background: #0F172A;
+      color: #CBD5E1;
+    }
+    .doc-content table tr:last-child td {
+      border-bottom: none;
+    }
+    /* Phân bổ tỷ lệ cột hoàn hảo theo grid cố định: 20% | 18% | 27% | 35% */
+    .doc-content table th:nth-child(1),
+    .doc-content table td:nth-child(1) {
+      width: 22%;
+      font-weight: 600;
+      white-space: normal;
+    }
+    .doc-content table th:nth-child(2),
+    .doc-content table td:nth-child(2) {
+      width: 18%;
+      white-space: normal;
+    }
+    .doc-content table th:nth-child(3),
+    .doc-content table td:nth-child(3) {
+      width: 28%;
+      white-space: normal;
+    }
+    .doc-content table th:nth-child(4),
+    .doc-content table td:nth-child(4) {
+      width: 32%;
+      white-space: normal;
+    }
+    /* Chống rớt dòng cho công thức KaTeX inline */
+    .katex {
+      white-space: nowrap !important;
+    }
+    .doc-content table td .katex-display {
+      margin: 0.25rem 0;
+    }
+
+    /* Interactive Checklist Styling */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin: 0.35rem 0;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.375rem;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .checklist-item:hover {
+      background-color: rgba(59, 130, 246, 0.05);
+    }
+    .dark .checklist-item:hover {
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+    .checklist-checkbox {
+      margin-top: 0.25rem;
+      width: 15px;
+      height: 15px;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      accent-color: #2563EB;
+      flex-shrink: 0;
+    }
+    .checklist-text.checked {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    /* Clickable Tag Badges */
+    .clickable-tag {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.25rem;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(59, 130, 246, 0.08);
+      color: #2563EB;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      transition: all 0.15s ease;
+      margin-right: 0.3rem;
+    }
+    .dark .clickable-tag {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60A5FA;
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+    .clickable-tag:hover {
+      background: #2563EB;
+      color: #FFFFFF !important;
+      border-color: #2563EB;
+      transform: translateY(-1px);
+    }
+    .dark .doc-content table {
+      border-color: #1E293B;
+    }
+    .doc-content th {
+      background: #F8FAFC;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #E2E8F0;
+      color: #0F172A;
+      font-size: 13px;
+    }
+    .dark .doc-content th {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-bottom-color: #1E293B;
+    }
+    .doc-content td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 13.5px;
+    }
+    .dark .doc-content td {
+      border-bottom-color: #1E293B;
+    }
+    .doc-content tr:last-child td {
+      border-bottom: none;
+    }
+    /* Print Optimization for PDF Export */
+    @media print {
+      header, aside, #previewHeader, #tocDrawer, #tocOverlay, #aiAssistantDrawer, #nav-home, #nav-handbook, #nav-youtube, #sidebarToggleBtn, #tocBtn, #aiAssistantBtn, #localhostQuickLink, #quickSearchHint, .copy-btn {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      main, #view-handbook, #previewContainer {
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      #previewContent {
+        max-width: 100% !important;
+        padding-bottom: 0 !important;
+      }
+      .doc-content h1 {
+        margin-top: 0 !important;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #000;
+      }
+      .table-wrapper {
+        box-shadow: none !important;
+        border: 1px solid #333 !important;
+        overflow-x: visible !important;
+      }
+      .doc-content table {
+        min-width: 100% !important;
+        page-break-inside: avoid;
+      }
+      .doc-content pre {
+        border: 1px solid #666 !important;
+        background: #F8FAFC !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+      }
+      .checklist-checkbox {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }

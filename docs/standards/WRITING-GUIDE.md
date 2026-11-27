@@ -4,7 +4,25 @@ Tài liệu này là **kim chỉ nam bắt buộc** mà AI và người dùng ph
 
 ---
 
-## 1. Tiêu Chuẩn Hành Văn (Anti-AI Slop & Humanizer)
+## 1. Quy Trình Khởi Tạo Bài Viết: Xác Nhận Chế Độ (BẮT BUỘC ĐẶT LÊN ĐẦU)
+
+> [!IMPORTANT]
+> Khi người dùng có yêu cầu muốn viết một bài mới hoặc nghiên cứu một chủ đề mới, **AI TUYỆT ĐỐI KHÔNG TỰ ĐỘNG VIẾT NGAY** mà phải hỏi người dùng lựa chọn một trong hai phương thức:
+> 
+> *"Bạn muốn tôi tự viết luôn một bài hoàn chỉnh hay muốn cùng nhau thảo luận (hỏi - đáp từng câu vào file nháp rồi mới tổng hợp)?"*
+
+### 2 Chế Độ Viết Bài:
+
+1. **Chế độ 1: Thảo luận tương tác (Hỏi - Đáp Q&A từng bước):**
+   - **Bước 1 (Tạo nháp):** Tạo ngay một file nháp tạm (ví dụ `scratch-[ma]-draft.md`).
+   - **Bước 2 (Vòng lặp Q&A):** Người dùng đặt câu hỏi $\rightarrow$ AI trả lời ngắn gọn, thực tế, đi thẳng vào bản chất $\rightarrow$ Ghi ngay câu hỏi và câu trả lời vào file nháp $\rightarrow$ Luôn kết thúc bằng: *"Bạn còn câu hỏi nào khác không?"*.
+   - **Bước 3 (Tổng hợp & Hoàn thiện):** Khi người dùng trả lời *"Không"* (hoặc chốt xong nội dung), AI tổng hợp toàn bộ dữ liệu từ file nháp thành bài viết hoàn chỉnh đúng chuẩn DevVault, dọn dẹp file nháp và chạy `node build-data.js`.
+2. **Chế độ 2: Tự động biên soạn nhanh (Direct Drafting):**
+   - AI tự động nghiên cứu, lập dàn ý súc tích và viết bài hoàn chỉnh theo cấu trúc chuẩn.
+
+---
+
+## 2. Tiêu Chuẩn Hành Văn (Anti-AI Slop & Humanizer)
 
 - **Văn phong kỹ sư thực chiến:** Viết như một ghi chép cho chính mình làm việc; đi thẳng vào vấn đề, dữ liệu, bảng số liệu và các bước thao tác thực tế.
 - **Bỏ văn phong quảng cáo / AI cliché:**
@@ -23,7 +41,7 @@ Tài liệu này là **kim chỉ nam bắt buộc** mà AI và người dùng ph
 
 ---
 
-## 2. Tiêu Chí Phân Loại & Phân Định Ranh Giới (3 Thư Mục)
+## 3. Tiêu Chí Phân Loại & Phân Định Ranh Giới (3 Thư Mục)
 
 Mọi bài viết PHẢI nằm đúng một trong 3 thư mục sau:
 
@@ -40,7 +58,7 @@ Mọi bài viết PHẢI nằm đúng một trong 3 thư mục sau:
 
 ---
 
-## 3. Quy Tắc Gom Tri Thức (Topic Consolidation)
+## 4. Quy Tắc Gom Tri Thức (Topic Consolidation)
 
 - **CẤM xé nhỏ kiến thức thành từng mẩu vụn:** Không tạo file cho từng câu hỏi lẻ tẻ trong hội thoại.
 - **Rà soát bài cũ trước khi tạo mới (In-place Update):**
@@ -50,7 +68,7 @@ Mọi bài viết PHẢI nằm đúng một trong 3 thư mục sau:
 
 ---
 
-## 4. Định Danh & Đặt Tên File
+## 5. Định Danh & Đặt Tên File
 
 - **Mã chuyên đề:** Đặt mã rõ ràng theo danh mục (`KN-001`, `SL-001`, `HH-001`).
 - **Tên file ngắn gọn (Kebab-case):** Dùng 2-4 từ khóa cốt lõi, dễ nhớ, dễ gõ tìm kiếm.
@@ -59,27 +77,31 @@ Mọi bài viết PHẢI nằm đúng một trong 3 thư mục sau:
 
 ---
 
-## 5. Quy Chuẩn Metadata Đầu File
+## 6. Quy Chuẩn Metadata Đầu File
 
-Mỗi bài viết markdown bắt buộc có khối thông tin đầu bài:
+> [!WARNING]
+> **Không dùng YAML Frontmatter (`--- ... ---`) và không dùng Blockquote (`> **Mã:** ...`) ở đầu file.** Hãy dùng **danh sách gạch đầu dòng (`-`)** theo đúng khung mẫu trong [TEMPLATES.md](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TEMPLATES.md) để đồng nhất hiển thị trên Web Reader.
+
+Mỗi bài viết markdown bắt buộc có khối thông tin đầu bài theo mẫu chuẩn sau (tùy biến theo từng loại bài trong `TEMPLATES.md`):
 
 ```markdown
 # [MÃ-BÀI] Tên Tiêu Đề Bài Viết Ngắn Gọn
 
-- **Chủ đề:** [Tên chủ đề 1-2 từ]
+- **Chủ đề:** Google Ads
 - **Ngày ghi:** YYYY-MM-DD
-- **Mức độ quan trọng / ảnh hưởng:** ⭐⭐⭐ (hoặc High / Medium)
-> **Tags:** tag-chinh, tag-phu, tag-hanh-dong
+- **Tags:** tag-chinh, tag-phu, tag-hanh-dong
+
+---
 ```
 
-1. **Chủ đề (Topic):** Cực kỳ ngắn gọn (1 - 2 từ), ví dụ: `Google Ads`, `Affiliate`, `Kỹ thuật`, `AI`.
+1. **Chủ đề (Topic):** Cực kỳ ngắn gọn (1 - 2 từ), viết chuẩn định dạng hiển thị hoa/thường (Title Case) có dấu cách hoặc tiếng Anh chuẩn để khớp với bộ gom nhóm trên giao diện, **tuyệt đối không viết kebab-case** (ví dụ: dùng `Google Ads`, `Affiliate`, `Kỹ thuật`, `AI`; **không** dùng `google-ads`, `ky-thuat`).
 2. **Tags:** Bắt buộc đối soát với từ điển [`TAGS-TAXONOMY.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TAGS-TAXONOMY.md):
-   - Chữ thường, `kebab-case`, không dấu.
+   - Chữ thường, `kebab-case`, không dấu (ví dụ: `google-ads`, `search-ads`, `automation`).
    - Gắn từ 2 đến 5 tags theo công thức 3 lớp: *(Lĩnh vực $\rightarrow$ Khái niệm/Kỹ thuật $\rightarrow$ Hành động)*.
 
 ---
 
-## 6. Checklist Kiểm Duyệt Trước Khi Lưu (Pre-commit Checklist)
+## 7. Checklist Kiểm Duyệt Trước Khi Lưu (Pre-commit Checklist)
 
 - [ ] Bài viết đã nằm đúng thư mục (`kinh-nghiem`, `sua-loi`, hoặc `hoc-hoi`).
 - [ ] Đã kiểm tra xem có bài cũ cùng chủ đề để update in-place chưa.
