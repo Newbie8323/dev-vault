@@ -1,4 +1,4 @@
-# [KN-002] Google Ads Cho Shopee
+# [KN-003] Google Ads Cho Shopee
 
 - **Chủ đề:** Google Ads
 - **Ngày ghi:** 2026-11-23

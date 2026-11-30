@@ -1,4 +1,4 @@
-# [KN-005] Thiết Lập Chiến Dịch Google Ads Search
+# [KN-001] Thiết Lập Chiến Dịch Google Ads Search
 
 - **Chủ đề:** Google Ads
 - **Ngày ghi:** 2026-11-26

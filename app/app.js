@@ -427,21 +427,24 @@
     }
 
     // Theme Management
+    function applyColorSchemeMeta(isDark) {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', isDark ? 'dark' : 'light');
+    }
+
     function initTheme() {
       const isDark = localStorage.getItem('theme') === 'dark' || 
         (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-        document.getElementById('themeIcon').className = 'fa-regular fa-sun text-xs text-amber-400';
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.getElementById('themeIcon').className = 'fa-regular fa-moon text-xs text-slate-500';
-      }
+      document.documentElement.classList.toggle('dark', isDark);
+      applyColorSchemeMeta(isDark);
+      document.getElementById('themeIcon').className = isDark
+        ? 'fa-regular fa-sun text-xs text-amber-400'
+        : 'fa-regular fa-moon text-xs text-slate-500';
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      applyColorSchemeMeta(isDark);
       document.getElementById('themeIcon').className = isDark 
         ? 'fa-regular fa-sun text-xs text-amber-400' 
         : 'fa-regular fa-moon text-xs text-slate-500';
@@ -558,14 +561,7 @@
       }
 
       // Gom nhóm bài viết theo Chủ đề (Topic)
-      const groups = {};
-      articles.forEach(item => {
-        const topicName = item.topic || 'Chung';
-        if (!groups[topicName]) {
-          groups[topicName] = [];
-        }
-        groups[topicName].push(item);
-      });
+      const groups = Object.groupBy(articles, item => item.topic || 'Chung');
 
       const topicKeys = Object.keys(groups).sort();
 
@@ -857,13 +853,18 @@
         topicBadgeElem.classList.add('hidden');
       }
 
+      const rawForCount = (item.content || item.summary || '').trim();
+      const wordCount = rawForCount ? rawForCount.split(/\s+/).length : 0;
+      const readMinutes = Math.max(1, Math.ceil(wordCount / 200));
+
       if (item.date) {
-        dateElem.innerText = item.date;
+        dateElem.innerText = `${item.date} · ~${readMinutes} phút đọc`;
         dateElem.classList.remove('hidden');
         dateSep.classList.remove('hidden');
       } else {
-        dateElem.classList.add('hidden');
-        dateSep.classList.add('hidden');
+        dateElem.innerText = `~${readMinutes} phút đọc`;
+        dateElem.classList.remove('hidden');
+        dateSep.classList.remove('hidden');
       }
 
       // Render Multiple Tags
@@ -874,19 +875,35 @@
           ).join('');
           tagsContainer.classList.remove('hidden');
         } else {
-          tagsContainer.innerHTML = '';
+          tagsContainer.replaceChildren();
           tagsContainer.classList.add('hidden');
         }
       }
 
       pathElem.innerText = item.path || '';
 
-      // Render Markdown
+      // Render Markdown an toàn (lọc script/iframe/on* XSS)
+      function renderSafeMarkdown(mdText) {
+        const template = document.createElement('template');
+        template.innerHTML = marked.parse(mdText || '');
+        template.content.querySelectorAll('script, iframe, object, embed').forEach(el => el.remove());
+        template.content.querySelectorAll('*').forEach(el => {
+          for (const attr of Array.from(el.attributes)) {
+            const name = attr.name.toLowerCase();
+            const val = (attr.value || '').trim().toLowerCase();
+            if (name.startsWith('on') || ((name === 'href' || name === 'src') && val.startsWith('javascript:'))) {
+              el.removeAttribute(attr.name);
+            }
+          }
+        });
+        return template.innerHTML;
+      }
+
       let rawText = item.content || item.summary || '';
       if (typeof rawText === 'string') {
         rawText = rawText.replace(/\\n/g, '\n');
       }
-      contentElem.innerHTML = marked.parse(rawText);
+      contentElem.innerHTML = renderSafeMarkdown(rawText);
 
       // Bọc table bằng table-wrapper để cuộn ngang và giữ nguyên bố cục cột
       contentElem.querySelectorAll('table').forEach(tbl => {
@@ -1457,6 +1474,41 @@
       });
     }
 
+    async function translateTranscriptToVietnamese() {
+      if (!currentVideoData || !currentVideoData.items || currentVideoData.items.length === 0) {
+        showToast('Chưa có phụ đề để dịch. Hãy tải video trước.', 'error');
+        return;
+      }
+      const btn = document.getElementById('ytTranslateBtn');
+      const listElem = document.getElementById('ytTranscriptList');
+      const originalHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang dịch...</span>';
+      }
+      try {
+        const translated = await callGemini(
+          'Hãy dịch toàn bộ phụ đề video trên sang tiếng Việt tự nhiên, dễ hiểu. Giữ nguyên mốc thời gian [mm:ss] ở đầu mỗi dòng, không thêm lời mở đầu hay kết luận.'
+        );
+        if (listElem && translated) {
+          const safeLines = translated
+            .split('\n')
+            .filter(line => line.trim())
+            .map(line => `<div class="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200 leading-relaxed">${line.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`)
+            .join('');
+          listElem.innerHTML = safeLines || `<div class="p-2 text-slate-500">${translated}</div>`;
+          showToast('Đã dịch phụ đề sang Tiếng Việt!', 'success');
+        }
+      } catch (err) {
+        showToast(err.message || 'Không thể dịch phụ đề. Hãy đảm bảo đang chạy qua localhost:3000.', 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      }
+    }
+
     // Call Gemini API through Server Proxy
     async function callGemini(promptText) {
       if (!currentVideoData || !currentVideoData.items || currentVideoData.items.length === 0) {
@@ -1969,3 +2021,39 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
         previewContainer.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
+
+    function toggleYtAiExpand() {
+      const panel = document.getElementById('ytRightPanel');
+      const btn = document.getElementById('ytExpandBtn');
+      if (!panel) return;
+      const isExpanded = panel.classList.toggle('lg:w-[55%]');
+      panel.classList.toggle('xl:w-[60%]', isExpanded);
+      panel.classList.toggle('lg:w-80', !isExpanded);
+      panel.classList.toggle('xl:w-96', !isExpanded);
+      if (btn) {
+        btn.innerHTML = isExpanded
+          ? '<i class="fa-solid fa-down-left-and-up-right-to-center text-[10px]"></i>'
+          : '<i class="fa-solid fa-up-right-and-down-left-from-center text-[10px]"></i>';
+      }
+    }
+
+    // Persist & restore Video Hub AI chat per videoId
+    (function setupYtChatPersistence() {
+      const chatArea = document.getElementById('aiChatArea');
+      if (!chatArea) return;
+      const STORAGE_KEY = 'devvault_yt_last_chat';
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && saved.trim()) {
+          chatArea.innerHTML = saved;
+        }
+      } catch (e) {}
+
+      const observer = new MutationObserver(() => {
+        if (chatArea.querySelector('.fa-spinner')) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, chatArea.innerHTML);
+        } catch (e) {}
+      });
+      observer.observe(chatArea, { childList: true, subtree: true });
+    })();

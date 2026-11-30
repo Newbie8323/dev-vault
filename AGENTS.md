@@ -1,61 +1,37 @@
 # AGENT RULES & OPERATIONAL PRINCIPLES (DevVault)
 
-> [!CAUTION]
-> ## QUY TẮC TỐI THƯỢNG (PRIORITY #0)
-> **NẾU KHÔNG HIỂU RÕ HOẶC THIẾU NGỮ CẢNH: TUYỆT ĐỐI KHÔNG ĐOÁN MÒ, PHẢI DỪNG LẠI VÀ HỎI LẠI CHO CHẮC CHẮN!**
-> 
-> - Khi nhận yêu cầu tạo chuyên đề, sửa lỗi hay cập nhật tài liệu nhưng chưa rõ phạm vi, mã chủ đề hoặc ngữ cảnh: DỪNG LẠI HỎI NGAY, không tự ý đoán mò rồi tạo file sai vị trí.
+### 1. Tối Ưu Token & Cấm Chạy Mù (`ponytail` & `TokenEconomizer`)
+- **Dừng & hỏi:** Gặp lỗi chưa rõ nguyên nhân, thiếu file/log F12, chưa rõ phạm vi, hoặc sửa cùng một lỗi thất bại **2 lần liên tiếp** -> **DỪNG**, báo nguyên nhân và hỏi người dùng. Cấm đoán mò.
+- **Đọc có chọn lọc:** Tìm vị trí hàm/dòng trước rồi đọc đúng vùng cần sửa (`StartLine`/`EndLine`).
+- **Code tối giản:** Viết đúng phần cần thiết, tránh boilerplate; không cắt giảm validation, xử lý lỗi hay bảo mật.
 
----
+### 2. Định Tuyến Tác Vụ (Task Routing)
+- **Nhóm 1 (Viết bài / Cập nhật chuyên đề):** Bắt buộc hỏi trước: *"Bạn muốn tôi tự viết luôn một bài hoàn chỉnh hay muốn cùng nhau thảo luận (hỏi - đáp từng câu vào file nháp rồi mới tổng hợp)?"*
+  - *Co-authoring Q&A:* Tạo `scratch-draft.md` -> hỏi/đáp ngắn gọn, lưu nháp, cuối câu hỏi *"Bạn còn câu hỏi nào khác không?"* -> xong thì tổng hợp thành bài chuẩn, xóa nháp, chạy `node build-data.js`.
+  - *Direct Drafting:* Tự lên dàn ý, viết bài hoàn chỉnh và lưu file.
+  - *Tài liệu chuẩn bắt buộc đọc:* [`WRITING-GUIDE.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/WRITING-GUIDE.md), [`TEMPLATES.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TEMPLATES.md), [`TAGS-TAXONOMY.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TAGS-TAXONOMY.md) (2–5 tags, không tạo tag đồng nghĩa/viết hoa/có dấu).
+- **Nhóm 2 (Web Reader, Script, Bugfix, Git):** Tập trung hiệu năng, chính xác, UI/UX hiện đại (Dark mode `#0b0f19`, responsive).
 
-### 1. Bản Chất Dự Án & Định Tuyến Tác Vụ (Task Routing Protocol)
+### 3. Đồng Bộ Hệ Thống & Bảo Mật
+- **Đồng bộ sau khi sửa bài:** Cập nhật [`README.md`](file:///E:/DevSpace/Main_Projects/DevVault/README.md) -> chạy `node build-data.js` (cấm sửa tay [`data.js`](file:///E:/DevSpace/Main_Projects/DevVault/data.js)) -> xem trước qua `run-app.vbs` hoặc `node server.js` (`http://localhost:3000`).
+- **Zero Secret Leakage:** Cấm hardcode mật khẩu, token, API/Private key, link nội bộ nhạy cảm vào file Git track. Luôn chạy `git diff` trước khi commit.
 
-DevVault là kho lưu trữ cá nhân gồm **Sổ tay chuyên đề thực chiến, Phân tích sự cố (Post-mortems), và Nghiên cứu công nghệ (TIL/R&D)** kèm Web Reader nội bộ.
+### 4. Kỷ Luật Code, Kiểm Thử & Sửa Lỗi
+- **Edit & Shell:** Target edit kèm 3–5 dòng ngữ cảnh; ưu tiên tool file, tránh inline shell chứa `${...}` / backtick (Windows PowerShell UTF-8).
+- **Modern Web (`modern-web-guidance`):** Dùng `el.replaceChildren()`, `structuredClone()`, `toSorted()`/`toReversed()`. Khi nâng cấp UI/JS chạy `cmd /c "npx --yes modern-web-guidance@latest legacy-scan ."`.
+- **Kiểm tra & Commit:** Chạy `node -c <file>` ngay sau khi sửa JS. Soát `git diff` theo `open-code-review`, đặt commit theo Conventional Commits (`fix:`, `feat:`, `refactor:`, `style:`, `docs:`).
+- **Sửa lỗi:** *Fast-track* (CSS, text, icon, tài liệu rõ ràng) -> làm ngay. *Strict Protocol* (lỗi runtime/logic) -> 1. Thiếu chứng cứ thì hỏi ngay; 2. Nêu Root Cause; 3. Chỉ sửa khi được đồng ý.
 
-Mọi tác vụ được phân định rõ ràng theo 2 nhóm ngữ cảnh:
+### 5. Tra Cứu Tri Thức Ngoài (`E:\DevSpace\Repo Github\`)
+> Chỉ mục: [`REPOS_REGISTRY.json`](file:///E:/DevSpace/Repo%20Github/REPOS_REGISTRY.json). **KHÔNG copy repo vào dự án.** **BẮT BUỘC** đọc đúng file hướng dẫn dưới đây trước khi thiết kế, viết code, làm UI/UX hoặc review/audit:
 
-#### ⚡ Nhóm 1: Khi Có Yêu Cầu Viết Bài Hoặc Cập Nhật Chuyên Đề
-Khi người dùng yêu cầu: *viết bài mới, ghi chép chuyên đề, tìm hiểu kiến thức mới...*, AI **BẮT BUỘC THỰC HIỆN BƯỚC HỎI XÁC NHẬN CHẾ ĐỘ SOẠN THẢO TRƯỚC TIÊN**:
-
-> [!IMPORTANT]
-> **BƯỚC 1: HỎI XÁC NHẬN PHƯƠNG THỨC VIẾT BÀI (BẮT BUỘC ĐẶT LÊN ĐẦU)**  
-> Ngay khi người dùng đề xuất muốn viết bài/nghiên cứu chủ đề mới, AI **tuyệt đối không tự tiện viết ngay** mà phải hỏi người dùng:  
-> *"Bạn muốn tôi tự viết luôn một bài hoàn chỉnh hay muốn cùng nhau thảo luận (hỏi - đáp từng câu vào file nháp rồi mới tổng hợp)?"*
-> 
-> - **Chế độ 1 - Thảo luận & Hỏi đáp (Co-authoring Q&A):**  
->   1. Tạo một file nháp tạm `scratch-draft.md`.  
->   2. Người dùng hỏi $\rightarrow$ AI trả lời ngắn gọn, thực tế $\rightarrow$ Lưu nội dung vào file nháp $\rightarrow$ Cuối câu hỏi: *"Bạn còn câu hỏi nào khác không?"*.  
->   3. Lặp lại cho đến khi người dùng bảo *"Không"* (hoặc xác nhận xong).  
->   4. AI tiến hành tổng hợp toàn bộ tri thức từ file nháp thành bài viết chuẩn, xóa file nháp và chạy `build-data.js`.  
-> - **Chế độ 2 - Tự viết nhanh (Direct Drafting):**  
->   AI chủ động lên dàn ý, viết bài hoàn chỉnh theo chuẩn và lưu file.
-
-Sau khi xác định phương thức, AI **BẮT BUỘC ĐỌC VÀ TUÂN THỦ** bộ tài liệu chuẩn hóa:
-1. 📖 **Quy chuẩn soạn thảo & Cấu trúc:** [`docs/standards/WRITING-GUIDE.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/WRITING-GUIDE.md)
-   - Tiêu chuẩn hành văn Anti-AI Slop (tiêu đề súc tích, không quảng cáo, vào thẳng vấn đề).
-   - Phân loại chuẩn 3 thư mục: `kinh-nghiem/` (`KN-xxx`), `sua-loi/` (`SL-xxx`), `hoc-hoi/` (`HH-xxx`).
-   - Nguyên tắc gom bài (Topic Consolidation) - update in-place thay vì tạo vụn vặt.
-2. 📋 **Khung mẫu bài viết chuẩn (Templates):** [`docs/standards/TEMPLATES.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TEMPLATES.md)
-3. 🏷️ **Từ điển phân loại Tags chuẩn:** [`docs/standards/TAGS-TAXONOMY.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TAGS-TAXONOMY.md)
-   - Bắt buộc đối soát bảng từ điển, gắn 2 - 5 tags theo công thức 3 lớp.
-   - Cấm tạo tag đồng nghĩa, tag tự do, tag viết hoa hay có dấu.
-
-#### 🛠️ Nhóm 2: Khi Làm Việc Khác (Phát Triển Web, Script, Bugfix, Git...)
-- Tập trung vào tính chính xác, hiệu năng và trải nghiệm người dùng theo tiêu chuẩn UI/UX hiện đại (Dark mode `#0b0f19`, typography mạch lạc, responsive).
-- Không bị ràng buộc bởi các quy tắc viết văn ở Nhóm 1.
-
----
-
-### 2. Quy Trình Đồng Bộ Hệ Thống (System Synchronization Protocol)
-Mỗi khi có cập nhật hoặc tạo mới chuyên đề/tài liệu:
-1. **Mục lục tra cứu:** Cập nhật bảng tổng hợp trong [`README.md`](file:///E:/DevSpace/Main_Projects/DevVault/README.md).
-2. **Đồng bộ tự động:** Chạy lệnh `node build-data.js` để tự động quét toàn bộ markdown sang [`data.js`](file:///E:/DevSpace/Main_Projects/DevVault/data.js) (tuyệt đối không sửa tay `data.js`).
-3. **Khởi chạy xem trước:** Mở web reader qua `run-app.vbs` (chạy ngầm không cửa sổ đen) hoặc `node server.js` (`http://localhost:3000`).
-4. **Lưu vết Git:** Commit thay đổi với thông điệp rõ ràng theo chuẩn Conventional Commits.
-
----
-
-### 3. Kỷ Luật Thao Tác & An Toàn Dữ Liệu
-- **Độ chính xác khi Edit:** Chuỗi target edit bắt buộc kèm 3-5 dòng ngữ cảnh bao quanh; tránh target mơ hồ làm mất dữ liệu.
-- **An toàn Shell:** Môi trường Windows PowerShell (UTF-8). Ưu tiên tool file; không chạy inline shell chèn chuỗi phức tạp tránh nuốt biến.
-- **Tuyệt đối bảo mật (Zero Secret Leakage):** CẤM ghi thông tin đăng nhập, token, mật khẩu, link tài liệu nội bộ nhạy cảm, API Key vào tài liệu hoặc file được Git track. Luôn kiểm tra `git diff` trước khi commit.
+| Khi nào phải đọc | Repo | File hướng dẫn (`E:\DevSpace\Repo Github\...`) |
+| :--- | :--- | :--- |
+| Logic phức tạp, debug, TDD, thiết kế module | `mattpocock-skills` | `E:\DevSpace\Repo Github\mattpocock-skills\REPO_OVERVIEW.md`, `tdd\SKILL.md`, `diagnosing-bugs\SKILL.md`, `codebase-design\SKILL.md` |
+| Dashboard, Data Table, UI/UX & responsive | `ui-ux-repo` | `E:\DevSpace\Repo Github\ui-ux-repo\REPO_OVERVIEW.md`, `skill\SKILL.md` |
+| Giao diện, theme, audit thẩm mỹ | `hallmark`, `impeccable-repo` | `E:\DevSpace\Repo Github\hallmark\REPO_OVERVIEW.md`, `skills\hallmark\SKILL.md`, `E:\DevSpace\Repo Github\impeccable-repo\REPO_OVERVIEW.md` |
+| Tối ưu CSS, Web APIs, hiệu năng trình duyệt | `modern-web-guidance` | `E:\DevSpace\Repo Github\modern-web-guidance\README.md` |
+| Review code, git diff, chất lượng codebase | `open-code-review` | `E:\DevSpace\Repo Github\open-code-review\README.md`, `plugins\open-code-review\README.md` |
+| Kiểm toán bảo mật (XSS, secrets, auth) | `security-audit-skill` | `E:\DevSpace\Repo Github\security-audit-skill\skills\security-audit\SKILL.md`, `VALIDATION-AND-REPORTING.md` |
+| Viết bài, văn phong tự nhiên (chống AI slop) | `humanizer` | `E:\DevSpace\Repo Github\humanizer\REPO_OVERVIEW.md`, `SKILL.md` |
+| Tối ưu độ gọn code, kiểm soát token | `ponytail`, `TokenEconomizer` | `E:\DevSpace\Repo Github\ponytail\README.md`, `E:\DevSpace\Repo Github\TokenEconomizer\README.md` |

@@ -1,4 +1,4 @@
-# [KN-001] Google Ads Cho Traveloka & Trip.com
+# [KN-004] Google Ads Cho Traveloka & Trip.com
 
 - **Chủ đề:** Google Ads
 - **Ngày ghi:** 2026-11-23

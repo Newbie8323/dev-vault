@@ -8,11 +8,11 @@ Sổ tay hướng dẫn thực chiến, tra cứu nhanh và ghi chép xử lý l
 
 | Mã | Tên tài liệu | Phân loại | Chủ đề | Tags |
 | :---: | :--- | :---: | :---: | :--- |
-| **KN-001** | [Google Ads Cho Traveloka & Trip.com](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-001-google-ads-traveloka-trip.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `traveloka`, `trip-com`, `blackbox` |
-| **KN-002** | [Google Ads Cho Shopee Affiliate](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-002-google-ads-shopee-oci.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `shopee-affiliate`, `offline-conversions`, `oci` |
-| **KN-003** | [Lọc Từ Khóa Phủ Định & N-Gram Search Terms](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-003-loc-tu-khoa-phu-dinh.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `search-terms`, `negative-keywords`, `n-gram` |
-| **KN-004** | [Cài Đặt Agent Khi Làm Việc Với AI](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-004-cai-dat-agent-khi-lam-viec-voi-ai.md) | Kinh nghiệm | `AI` | `ai`, `ai-agent`, `kiem-soat-agent`, `sop` |
-| **KN-005** | [Thiết Lập Chiến Dịch Google Ads Search Thực Chiến](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-005-google-ads-search-setup.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `optimization`, `metrics`, `cpc` |
+| **KN-001** | [Thiết Lập Chiến Dịch Google Ads Search Thực Chiến](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-001-google-ads-search-setup.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `optimization`, `metrics`, `cpc` |
+| **KN-002** | [Lọc Từ Khóa Phủ Định & N-Gram Search Terms](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-002-loc-tu-khoa-phu-dinh.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `search-terms`, `negative-keywords`, `n-gram` |
+| **KN-003** | [Google Ads Cho Shopee Affiliate](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-003-google-ads-shopee-oci.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `shopee-affiliate`, `offline-conversions`, `oci` |
+| **KN-004** | [Google Ads Cho Traveloka & Trip.com](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-004-google-ads-traveloka-trip.md) | Kinh nghiệm | `Google Ads` | `google-ads`, `traveloka`, `trip-com`, `blackbox` |
+| **KN-005** | [Cách Sử Dụng Google Antigravity Hiệu Quả](file:///E:/DevSpace/Main_Projects/DevVault/kinh-nghiem/kn-005-cach-su-dung-antigravity.md) | Kinh nghiệm | `AI` | `ai`, `ai-agent`, `prompt-thuc-te`, `kiem-soat-agent` |
 | **SL-001** | [Lỗi Render Markdown & KaTeX Trên Web](file:///E:/DevSpace/Main_Projects/DevVault/sua-loi/sl-001-render-markdown-katex.md) | Sửa lỗi | `Kỹ thuật` | `ui`, `markdown-render`, `katex`, `cors` |
 | **SL-002** | [Xử Lý Lỗi Vỡ Giao Diện & Parse Dữ Liệu](file:///E:/DevSpace/Main_Projects/DevVault/sua-loi/sl-002-loi-vo-giao-dien-va-parse-du-lieu.md) | Sửa lỗi | `Kỹ thuật` | `ui`, `bug-fix`, `flexbox`, `text-wrap`, `regex`, `parser` |
 | **SL-003** | [Lệch Mốc Ô Bắt Đầu Do Mất Cache LocalStorage](file:///E:/DevSpace/Main_Projects/DevVault/sua-loi/sl-003-lech-moc-o-bat-dau-localstorage.md) | Sửa lỗi | `Kỹ thuật` | `localstorage`, `cache-desync`, `form-autofill`, `google-sheets` |

@@ -1,4 +1,4 @@
-# [KN-003] Lọc Từ Khóa Phủ Định & N-Gram Search Terms
+# [KN-002] Lọc Từ Khóa Phủ Định & N-Gram Search Terms
 
 - **Chủ đề:** Google Ads
 - **Ngày ghi:** 2026-11-23
