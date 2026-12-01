@@ -341,6 +341,18 @@
           `).join('');
         }
       }
+
+      // 5. Spaced Repetition Widget
+      let srWidget = document.getElementById('homeSpacedRepetitionWidget');
+      if (!srWidget && tagsContainer?.parentElement?.parentElement) {
+        srWidget = document.createElement('div');
+        srWidget.id = 'homeSpacedRepetitionWidget';
+        srWidget.className = 'mt-4';
+        tagsContainer.parentElement.parentElement.appendChild(srWidget);
+      }
+      if (srWidget && typeof renderSpacedRepetitionWidget === 'function') {
+        renderSpacedRepetitionWidget(srWidget);
+      }
     }
 
     // Direct navigations from Home
@@ -424,47 +436,6 @@
         drawer.classList.add('translate-x-full');
         if (!isTOCOpen) overlay.classList.add('hidden');
       }
-    }
-
-    // Theme Management
-    function applyColorSchemeMeta(isDark) {
-      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', isDark ? 'dark' : 'light');
-    }
-
-    function initTheme() {
-      const isDark = localStorage.getItem('theme') === 'dark' || 
-        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.classList.toggle('dark', isDark);
-      applyColorSchemeMeta(isDark);
-      document.getElementById('themeIcon').className = isDark
-        ? 'fa-regular fa-sun text-xs text-amber-400'
-        : 'fa-regular fa-moon text-xs text-slate-500';
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      applyColorSchemeMeta(isDark);
-      document.getElementById('themeIcon').className = isDark 
-        ? 'fa-regular fa-sun text-xs text-amber-400' 
-        : 'fa-regular fa-moon text-xs text-slate-500';
-    }
-
-    // Call Gemini AI an toàn thông qua Backend Proxy (Zero Secret Leakage)
-    async function callGeminiApiProxy(contents, model = 'gemini-3.5-flash-lite') {
-      const apiUrl = window.location.protocol === 'file:' ? 'http://localhost:3000/api/ai/chat' : '/api/ai/chat';
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents, model })
-      });
-      const resData = await res.json();
-      if (!res.ok || resData.error) {
-        throw new Error(resData.error?.message || resData.error || 'Lỗi gọi API AI qua máy chủ');
-      }
-      const text = resData.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('Không nhận được câu trả lời từ AI.');
-      return text;
     }
 
     // Set Filter Category
@@ -882,28 +853,19 @@
 
       pathElem.innerText = item.path || '';
 
-      // Render Markdown an toàn (lọc script/iframe/on* XSS)
-      function renderSafeMarkdown(mdText) {
-        const template = document.createElement('template');
-        template.innerHTML = marked.parse(mdText || '');
-        template.content.querySelectorAll('script, iframe, object, embed').forEach(el => el.remove());
-        template.content.querySelectorAll('*').forEach(el => {
-          for (const attr of Array.from(el.attributes)) {
-            const name = attr.name.toLowerCase();
-            const val = (attr.value || '').trim().toLowerCase();
-            if (name.startsWith('on') || ((name === 'href' || name === 'src') && val.startsWith('javascript:'))) {
-              el.removeAttribute(attr.name);
-            }
-          }
-        });
-        return template.innerHTML;
-      }
-
       let rawText = item.content || item.summary || '';
       if (typeof rawText === 'string') {
         rawText = rawText.replace(/\\n/g, '\n');
       }
       contentElem.innerHTML = renderSafeMarkdown(rawText);
+
+      if (!item.content && window.DevVault && window.DevVault.loadArticleContent) {
+        window.DevVault.loadArticleContent(item).then(loaded => {
+          if (loaded && contentElem) {
+            contentElem.innerHTML = renderSafeMarkdown(loaded.replace(/\\n/g, '\n'));
+          }
+        });
+      }
 
       // Bọc table bằng table-wrapper để cuộn ngang và giữ nguyên bố cục cột
       contentElem.querySelectorAll('table').forEach(tbl => {
@@ -951,6 +913,39 @@
         }
       }
 
+      // Knowledge Graph: Backlinks, Related Articles & Spaced Repetition
+      const backlinks = Array.isArray(item.backlinks) ? item.backlinks : [];
+      const related = Array.isArray(item.related) ? item.related : [];
+      const inReview = typeof isArticleInReviewQueue === 'function' && isArticleInReviewQueue(item.id);
+      const graphFooter = document.createElement('div');
+      graphFooter.className = 'mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4 not-prose';
+      graphFooter.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Knowledge Graph & Ôn tập</span>
+          <button type="button" id="toggleSrBtn" onclick="const active = toggleReviewQueue('${item.id}'); this.innerHTML = active ? '<i class=\\'fa-solid fa-brain\\'></i> Đang trong lịch ôn tập' : '<i class=\\'fa-regular fa-bell\\'></i> Thêm vào lịch ôn tập';"
+            class="px-2.5 py-1 rounded-md text-xs font-medium border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 flex items-center gap-1.5">
+            ${inReview ? '<i class="fa-solid fa-brain"></i> Đang trong lịch ôn tập' : '<i class="fa-regular fa-bell"></i> Thêm vào lịch ôn tập'}
+          </button>
+        </div>
+        ${backlinks.length > 0 ? `
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Được nhắc tới tại (${backlinks.length})</div>
+            <div class="flex flex-wrap gap-2">
+              ${backlinks.map(b => `<button type="button" onclick="selectArticle('${b.id}')" class="px-2.5 py-1 rounded-md text-xs bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">[${escapeHtml(b.id)}] ${escapeHtml(b.title)}</button>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+        ${related.length > 0 ? `
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Bài viết liên quan</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${related.map(r => `<button type="button" onclick="selectArticle('${r.id}')" class="text-left p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 hover:bg-blue-50 dark:hover:bg-blue-950/30 border border-slate-200 dark:border-slate-800 transition-colors"><div class="text-[10px] font-mono text-blue-500">${escapeHtml(r.id)}</div><div class="text-xs font-medium text-slate-800 dark:text-slate-100 line-clamp-2">${escapeHtml(r.title)}</div></button>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+      contentElem.appendChild(graphFooter);
+
       // Scroll top
       document.getElementById('previewContainer').scrollTop = 0;
 
@@ -991,6 +986,7 @@
         if (typeof raw === 'string') raw = raw.replace(/\\n/g, '\n');
         textarea.value = raw;
         updateEditorPreview();
+        if (typeof initEditorEnhancements === 'function') initEditorEnhancements();
         textarea.focus();
       } else {
         editorContainer.classList.add('hidden');
@@ -1008,19 +1004,8 @@
       const textarea = document.getElementById('rawArticleInput');
       const livePreview = document.getElementById('editorLivePreview');
       if (!textarea || !livePreview) return;
-      livePreview.innerHTML = marked.parse(textarea.value || '');
-      
-      if (window.renderMathInElement) {
-        try {
-          renderMathInElement(livePreview, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false }
-            ],
-            throwOnError: false
-          });
-        } catch (e) {}
-      }
+      livePreview.innerHTML = renderSafeMarkdown(textarea.value || '');
+      renderMathSafely(livePreview);
     }
 
     async function saveCurrentArticleEdit() {
@@ -1028,7 +1013,7 @@
       const articles = (window.ARTICLES_DATABASE || []);
       const item = articles.find(a => a.id === selectedId);
       if (!item || !item.path) {
-        alert('Không tìm thấy đường dẫn file bài viết để lưu.');
+        showToast('Không tìm thấy đường dẫn file bài viết để lưu.', 'error');
         return;
       }
 
@@ -1051,6 +1036,7 @@
           })
         });
 
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const resData = await res.json();
         if (resData.success) {
           // Cập nhật lại nội dung trong memory
@@ -1352,6 +1338,7 @@
           body: JSON.stringify({ url: val }),
           signal: ytFetchController.signal
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
         if (data.error) {
@@ -1402,40 +1389,6 @@
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-play"></i><span>Phát video</span>';
       }
-    }
-
-    function escapeHtml(str) {
-      if (str == null) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function showToast(message, type = 'info') {
-      let container = document.getElementById('toastContainer');
-      if (!container) {
-        container = document.createElement('div');
-        container.id = 'toastContainer';
-        container.className = 'fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 max-w-sm pointer-events-none';
-        document.body.appendChild(container);
-      }
-      const colors = {
-        success: 'bg-emerald-600 text-white border-emerald-500',
-        error: 'bg-rose-600 text-white border-rose-500',
-        warning: 'bg-amber-600 text-white border-amber-500',
-        info: 'bg-slate-800 text-white border-slate-700'
-      };
-      const toast = document.createElement('div');
-      toast.className = `px-3.5 py-2.5 rounded-lg shadow-lg border text-xs font-medium pointer-events-auto transition-all duration-200 ${colors[type] || colors.info}`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 200);
-      }, 3200);
     }
 
     function filterTranscript() {
@@ -1605,16 +1558,8 @@ Nguyên tắc viết theo Humanizer (Anti-AI Slop):
         currentAiSummary = answer;
         if (typeof currentAiHistory === 'undefined') window.currentAiHistory = [];
         currentAiHistory.push({ prompt: promptText, answer });
-        aiBox.innerHTML = marked.parse(answer);
-        if (window.renderMathInElement) {
-          renderMathInElement(aiBox, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false }
-            ],
-            throwOnError: false
-          });
-        }
+        aiBox.innerHTML = renderSafeMarkdown(answer);
+        renderMathSafely(aiBox);
         addCopyButtons(aiBox);
 
         // Hiển thị nút Lưu vào Video & Lưu Cẩm Nang
@@ -1717,6 +1662,7 @@ ${synthesizedBody}
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ filename, content: markdownPayload, targetDir })
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const resData = await res.json();
         if (resData.success) {
           showToast(`Đã lưu bài học [${nextId}] vào hoc-hoi/${filename}`, 'success');
@@ -1724,7 +1670,7 @@ ${synthesizedBody}
           showToast('Lỗi lưu bài học: ' + (resData.error || 'Không xác định'), 'error');
         }
       } catch (e) {
-        alert('Lỗi máy chủ khi lưu: ' + e.message);
+        showToast('Lỗi máy chủ khi lưu: ' + e.message, 'error');
       }
     }
 
@@ -1773,7 +1719,7 @@ ${synthesizedBody}
       // 1. User Message
       const userBox = document.createElement('div');
       userBox.className = 'p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 border border-blue-200/50 dark:border-blue-900/50 text-xs';
-      userBox.innerHTML = `<strong>Bạn:</strong> ${question}`;
+      userBox.innerHTML = `<strong>Bạn:</strong> ${escapeHtml(question)}`;
       chatArea.appendChild(userBox);
 
       // 2. AI Loading Box
@@ -1784,9 +1730,12 @@ ${synthesizedBody}
       chatArea.scrollTop = chatArea.scrollHeight;
 
       try {
-        // 3. Prepare Knowledge Base Context (RAG)
+        // 3. Prepare Knowledge Base Context (Local BM25 RAG - Top 5 bài liên quan)
         const articles = window.ARTICLES_DATABASE || [];
-        const knowledgeBaseText = articles.map(a => {
+        const topArticles = typeof searchVaultBM25 === 'function'
+          ? searchVaultBM25(question, 5)
+          : articles.slice(0, 5);
+        const knowledgeBaseText = topArticles.map(a => {
           return `--- TÀI LIỆU [${a.id}] : ${a.title} ---\nChủ đề: ${a.category} | Tags: ${(a.tags || []).join(', ')}\nNội dung tóm tắt & chi tiết:\n${(a.content || a.summary || '').slice(0, 3000)}`;
         }).join('\n\n');
 
@@ -1812,21 +1761,9 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
 
         const text = await callGeminiApiProxy(contents);
 
-        aiBox.innerHTML = marked.parse(text);
+        aiBox.innerHTML = renderSafeMarkdown(text);
         addCopyButtons(aiBox);
-
-        // KaTeX Math
-        if (window.renderMathInElement) {
-          try {
-            renderMathInElement(aiBox, {
-              delimiters: [
-                { left: '$$', right: '$$', display: true },
-                { left: '$', right: '$', display: false }
-              ],
-              throwOnError: false
-            });
-          } catch (e) {}
-        }
+        renderMathSafely(aiBox);
 
       } catch (err) {
         aiBox.innerHTML = `<span class="text-rose-500 font-mono"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${err.message}</span>`;
@@ -1874,9 +1811,10 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
           body: JSON.stringify({ category, title })
         });
 
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (data.error) {
-          alert('Không thể tạo bài viết: ' + data.error);
+          showToast('Không thể tạo bài viết: ' + data.error, 'error');
           return;
         }
 
@@ -1903,7 +1841,7 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
         toggleArticleEdit(true);
 
       } catch (err) {
-        alert('Lỗi kết nối máy chủ: ' + err.message);
+        showToast('Lỗi kết nối máy chủ: ' + err.message, 'error');
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-arrow-right text-xs"></i><span>Tạo & Mở Soạn Thảo</span>';
@@ -2045,15 +1983,23 @@ Nguyên tắc xử lý theo Chế độ Kép (Hybrid Knowledge Mode):
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved && saved.trim()) {
-          chatArea.innerHTML = saved;
+          chatArea.innerHTML = sanitizeHtmlFragment(saved);
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('[ChatPersistence] Không thể khôi phục lịch sử chat:', e);
+      }
 
+      let saveTimer = null;
       const observer = new MutationObserver(() => {
         if (chatArea.querySelector('.fa-spinner')) return;
-        try {
-          localStorage.setItem(STORAGE_KEY, chatArea.innerHTML);
-        } catch (e) {}
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(STORAGE_KEY, sanitizeHtmlFragment(chatArea.innerHTML));
+          } catch (e) {
+            console.warn('[ChatPersistence] Không thể lưu lịch sử chat:', e);
+          }
+        }, 300);
       });
       observer.observe(chatArea, { childList: true, subtree: true });
     })();

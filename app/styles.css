@@ -13,7 +13,7 @@
       color: #334155;
     }
     .dark .doc-content {
-      color: #94A3B8;
+      color: #CBD5E1;
     }
     
     .doc-content h1 {
@@ -143,11 +143,11 @@
     }
     .doc-content table {
       width: 100%;
-      min-width: 920px;
+      min-width: 100%;
       border-collapse: collapse;
       margin: 0;
       border: none;
-      table-layout: fixed;
+      table-layout: auto;
     }
     .doc-content table th,
     .doc-content table td {
@@ -175,26 +175,13 @@
     .doc-content table tr:last-child td {
       border-bottom: none;
     }
-    /* Phân bổ tỷ lệ cột hoàn hảo theo grid cố định: 20% | 18% | 27% | 35% */
     .doc-content table th:nth-child(1),
     .doc-content table td:nth-child(1) {
-      width: 22%;
       font-weight: 600;
       white-space: normal;
     }
-    .doc-content table th:nth-child(2),
-    .doc-content table td:nth-child(2) {
-      width: 18%;
-      white-space: normal;
-    }
-    .doc-content table th:nth-child(3),
-    .doc-content table td:nth-child(3) {
-      width: 28%;
-      white-space: normal;
-    }
-    .doc-content table th:nth-child(4),
-    .doc-content table td:nth-child(4) {
-      width: 32%;
+    .doc-content table th,
+    .doc-content table td {
       white-space: normal;
     }
     /* Chống rớt dòng cho công thức KaTeX inline */

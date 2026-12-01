@@ -82,27 +82,27 @@
       <!-- App Title -->
       <div class="flex items-center gap-2.5">
         <img src="logo.png" alt="Logo" class="w-8 h-8 object-contain shrink-0 drop-shadow-sm hover:scale-105 transition-transform">
-        <span class="font-heading font-bold text-sm tracking-tight text-slate-900 dark:text-white">Cẩm Nang Làm Việc</span>
-        <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 hidden sm:inline">/ handbook</span>
+        <span class="font-heading font-bold text-sm tracking-tight text-slate-900 dark:text-white hidden sm:inline">Cẩm Nang Làm Việc</span>
+        <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 hidden md:inline">/ handbook</span>
       </div>
 
       <!-- Main Navigation Tabs -->
-      <div class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-lg ml-2 sm:ml-4 text-xs font-medium">
-        <button onclick="switchView('home')" id="nav-home" class="px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5">
+      <div class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-lg ml-1 sm:ml-4 text-xs font-medium">
+        <button onclick="switchView('home')" id="nav-home" class="px-2 sm:px-3 py-1 rounded-md transition-all bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs flex items-center gap-1.5">
           <i class="fa-solid fa-house text-[11px]"></i>
-          <span>Tổng quan</span>
+          <span class="hidden sm:inline">Tổng quan</span>
         </button>
-        <button onclick="switchView('handbook')" id="nav-handbook" class="px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
+        <button onclick="switchView('handbook')" id="nav-handbook" class="px-2 sm:px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
           <i class="fa-solid fa-book-bookmark text-[11px]"></i>
-          <span>Cẩm nang</span>
+          <span class="hidden sm:inline">Cẩm nang</span>
         </button>
-        <button onclick="switchView('personal')" id="nav-personal" class="px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
+        <button onclick="switchView('personal')" id="nav-personal" class="px-2 sm:px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
           <i class="fa-solid fa-user text-[11px]"></i>
-          <span>Cá nhân</span>
+          <span class="hidden sm:inline">Cá nhân</span>
         </button>
-        <button onclick="switchView('youtube')" id="nav-youtube" class="px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
+        <button onclick="switchView('youtube')" id="nav-youtube" class="px-2 sm:px-3 py-1 rounded-md transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1.5">
           <i class="fa-brands fa-youtube text-red-500 text-xs"></i>
-          <span>Video Hub</span>
+          <span class="hidden sm:inline">Video Hub</span>
         </button>
       </div>
     </div>
@@ -935,7 +935,22 @@
 
   <!-- Data Script -->
   <script src="data.js"></script>
+  <script src="js/article-loader.js"></script>
+  <script src="js/markdown-utils.js"></script>
+  <script src="js/ui-utils.js"></script>
+  <script src="js/theme-utils.js"></script>
+  <script src="js/ai-client.js"></script>
+  <script src="js/command-palette.js"></script>
+  <script src="js/rag-search.js"></script>
+  <script src="js/spaced-repetition.js"></script>
+  <script src="js/workspace-sync.js"></script>
+  <script src="js/editor-enhancements.js"></script>
 
   <script src='app.js'></script>
+  <script>
+    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
 </body>
 </html>
