@@ -145,12 +145,71 @@ articles.sort((a, b) => {
   return a.id.localeCompare(b.id);
 });
 
+// Trích xuất headings, backlinks [[ID]] và bài viết liên quan (Knowledge Graph tĩnh)
+const backlinkMap = new Map();
+articles.forEach(a => backlinkMap.set(a.id, []));
+
+articles.forEach(a => {
+  const cleanMd = (a.content || '').replace(/```[\s\S]*?```/g, '');
+  const headings = [];
+  for (const line of cleanMd.split(/\r?\n/)) {
+    const m = line.match(/^(#{1,3})\s+(.+)$/);
+    if (m) headings.push({ level: m[1].length, text: m[2].trim() });
+  }
+  a.headings = headings;
+
+  const refs = new Set();
+  const refRegex = /\[\[([A-Za-z0-9_-]+)\]\]/g;
+  let match;
+  while ((match = refRegex.exec(cleanMd)) !== null) {
+    const targetId = match[1].toUpperCase();
+    if (targetId !== a.id && backlinkMap.has(targetId)) {
+      refs.add(targetId);
+    }
+  }
+  refs.forEach(targetId => {
+    backlinkMap.get(targetId).push({ id: a.id, title: a.title });
+  });
+});
+
+articles.forEach(a => {
+  a.backlinks = backlinkMap.get(a.id) || [];
+  const tagSet = new Set(a.tags || []);
+  a.related = articles
+    .filter(other => other.id !== a.id)
+    .map(other => {
+      const sharedTags = (other.tags || []).filter(t => tagSet.has(t)).length;
+      const sameTopic = a.topic && other.topic === a.topic ? 1 : 0;
+      const score = sharedTags * 2 + sameTopic;
+      return { id: other.id, title: other.title, category: other.category, score };
+    })
+    .filter(x => x.score > 0)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, 3)
+    .map(({ id, title, category }) => ({ id, title, category }));
+});
+
+const articlesDir = path.join(__dirname, 'articles');
+if (!fs.existsSync(articlesDir)) {
+  fs.mkdirSync(articlesDir, { recursive: true });
+}
+
+const indexArticles = articles.map(({ content, ...meta }) => {
+  fs.writeFileSync(
+    path.join(articlesDir, `${meta.id}.json`),
+    JSON.stringify({ id: meta.id, content }),
+    'utf8'
+  );
+  return meta;
+});
+
 const outputContent = `/**
  * CƠ SỞ DỮ LIỆU GHI CHÉP (Tự động sinh bởi build-data.js)
+ * Chỉ chứa metadata để tải nhanh; nội dung chi tiết nằm ở app/articles/<ID>.json
  * Cập nhật lúc: ${new Date().toISOString()}
  */
-window.ARTICLES_DATABASE = ${JSON.stringify(articles, null, 2)};
+window.ARTICLES_DATABASE = ${JSON.stringify(indexArticles, null, 2)};
 `;
 
 fs.writeFileSync(path.join(__dirname, 'data.js'), outputContent, 'utf8');
-console.log(`✅ Đã đồng bộ thành công ${articles.length} bài viết vào data.js!`);
+console.log(`✅ Đã đồng bộ thành công ${indexArticles.length} bài viết vào data.js và app/articles/!`);

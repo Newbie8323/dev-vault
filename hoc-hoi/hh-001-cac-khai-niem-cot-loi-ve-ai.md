@@ -14,9 +14,9 @@ Rất nhiều người nhầm lẫn mọi công cụ AI đều là "Chatbot". V�
 
 | Tiêu chí | Chatbot (Trợ lý trò chuyện) | AI Agent (Đặc vụ hành động) |
 | :--- | :--- | :--- |
-| **Bản chất** | Chỉ sinh văn bản (Text in $\rightarrow$ Text out). | Suy luận và thực thi tác vụ (Text in $\rightarrow$ Plan $\rightarrow$ Action $\rightarrow$ Output). |
+| **Bản chất** | Chỉ sinh văn bản (Text in → Text out). | Suy luận và thực thi tác vụ (Text in → Plan → Action → Output). |
 | **Quyền can thiệp** | Không thể chạm vào máy tính hay thế giới thực. | Được cấp công cụ (Tools): Đọc/viết file, chạy lệnh terminal, gọi API, duyệt web. |
-| **Quy trình làm việc** | Hỏi một câu $\rightarrow$ Trả lời một câu (1 bước). | Tự chia nhỏ bài toán thành nhiều bước, tự kiểm tra kết quả và tự sửa sai theo vòng lặp. |
+| **Quy trình làm việc** | Hỏi một câu → Trả lời một câu (1 bước). | Tự chia nhỏ bài toán thành nhiều bước, tự kiểm tra kết quả và tự sửa sai theo vòng lặp. |
 | **Ví dụ thực tế** | Bản ChatGPT/Gemini miễn phí chỉ chat văn bản thông thường. | Cursor, GitHub Copilot Workspace, Antigravity Agent, Claude Computer Use. |
 
 ```
@@ -45,7 +45,7 @@ Rất nhiều người nhầm lẫn mọi công cụ AI đều là "Chatbot". V�
 
 ### 2.3. RAG (Retrieval-Augmented Generation - Tìm kiếm bổ trợ)
 - **Vấn đề:** Dữ liệu huấn luyện của LLM luôn có ngày hết hạn (Knowledge Cutoff) và không biết dữ liệu mật nội bộ công ty bạn.
-- **Giải pháp RAG:** Khi bạn hỏi, hệ thống sẽ tự động tìm các tài liệu nội bộ liên quan nhất $\rightarrow$ Dán các tài liệu đó vào câu hỏi của bạn $\rightarrow$ Gửi cho LLM trả lời.
+- **Giải pháp RAG:** Khi bạn hỏi, hệ thống sẽ tự động tìm các tài liệu nội bộ liên quan nhất → Dán các tài liệu đó vào câu hỏi của bạn → Gửi cho LLM trả lời.
 - **Ứng dụng:** Trợ lý ảo tra cứu tài liệu luật, cẩm nang nội bộ công ty, bot chăm sóc khách hàng dựa trên file PDF quy định.
 
 ### 2.4. Fine-tuning (Tinh chỉnh mô hình)

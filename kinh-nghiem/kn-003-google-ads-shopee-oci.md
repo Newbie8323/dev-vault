@@ -12,9 +12,9 @@
 
 Khác với Traveloka, Shopee cho phép lấy báo cáo đơn hàng có mã click (GCLID):
 
-1. Khách bấm quảng cáo $\rightarrow$ Google Ads tạo mã GCLID và gửi sang link Shopee.
-2. Khách mua hàng $\rightarrow$ Shopee lưu lại mã GCLID vào đơn.
-3. Bạn xuất file đơn từ Shopee $\rightarrow$ Tải lên mục *Công cụ > Lượt chuyển đổi > Tệp tải lên* trên Google Ads.
+1. Khách bấm quảng cáo → Google Ads tạo mã GCLID và gửi sang link Shopee.
+2. Khách mua hàng → Shopee lưu lại mã GCLID vào đơn.
+3. Bạn xuất file đơn từ Shopee → Tải lên mục *Công cụ > Lượt chuyển đổi > Tệp tải lên* trên Google Ads.
 4. Google Ads nhận diện được từ khóa nào ra đơn và tính chính xác chi phí trên mỗi đơn (CPA).
 
 ---
@@ -77,5 +77,5 @@ Tạo nhóm cột đặt tên `Shopee-OCI` gồm:
 ## 6. Việc Cần Làm Mỗi Ngày
 
 1. Xuất file đơn từ Shopee và tải lên Google Ads (2-3 ngày một lần hoặc hàng ngày).
-2. Kiểm tra cột CPA: Nếu nhóm nào chi phí/đơn cao hơn hoa hồng nhận được $\rightarrow$ Hạ Max CPC hoặc phủ định từ khóa không liên quan.
-3. Nếu nhóm nào ra đơn lãi đều và cột *Mất do ngân sách* cao $\rightarrow$ Tăng thêm ngân sách để lấy thêm đơn.
+2. Kiểm tra cột CPA: Nếu nhóm nào chi phí/đơn cao hơn hoa hồng nhận được → Hạ Max CPC hoặc phủ định từ khóa không liên quan.
+3. Nếu nhóm nào ra đơn lãi đều và cột *Mất do ngân sách* cao → Tăng thêm ngân sách để lấy thêm đơn.

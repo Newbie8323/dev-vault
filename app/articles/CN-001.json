@@ -1,0 +1,1 @@
+{"id":"CN-001","content":"# Ghi chú cá nhân\n\nĐây là không gian lưu trữ các ghi chú, ý tưởng và tài liệu cá nhân của bạn trong DevVault.\n\n- Bạn có thể tạo thêm file `.md` mới trong thư mục `ca-nhan/` với mã `CN-xxx`.\n- Sau khi thêm hoặc sửa bài, chạy `node app/build-data.js` để đồng bộ lên Web Reader.\n"}

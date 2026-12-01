@@ -50,12 +50,12 @@ Tạo nhóm cột đặt tên `Traveloka/Trip` gồm:
 
 ## 4. Công Thức Tính Giá Click Tối Đa (Max CPC)
 
-$$\text{Max CPC} = \text{Hoa hồng 1 đơn} \times \text{Tỷ lệ chốt đơn (CVR)}$$
+`Max CPC = Hoa hồng 1 đơn × Tỷ lệ chốt đơn (CVR)`
 
 *Ví dụ:* 
 - Hoa hồng 1 vé Traveloka: 50.000đ.
 - Cứ 100 click thì có 2 người mua (CVR = 2%).
-- $\text{Max CPC} = 50.000 \times 2\% = 1.000đ$.
+- `Max CPC = 50.000 × 2% = 1.000đ`.
 - Đặt trần giá thầu trên Google Ads không quá **1.000đ/click**. Nếu CPC thực tế vọt lên 1.500đ thì chắc chắn lỗ.
 
 ---

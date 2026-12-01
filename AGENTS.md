@@ -7,13 +7,13 @@
 
 ### 2. Định Tuyến Tác Vụ (Task Routing)
 - **Nhóm 1 (Viết bài / Cập nhật chuyên đề):** Bắt buộc hỏi trước: *"Bạn muốn tôi tự viết luôn một bài hoàn chỉnh hay muốn cùng nhau thảo luận (hỏi - đáp từng câu vào file nháp rồi mới tổng hợp)?"*
-  - *Co-authoring Q&A:* Tạo `scratch-draft.md` -> hỏi/đáp ngắn gọn, lưu nháp, cuối câu hỏi *"Bạn còn câu hỏi nào khác không?"* -> xong thì tổng hợp thành bài chuẩn, xóa nháp, chạy `node build-data.js`.
+  - *Co-authoring Q&A:* Tạo `scratch-draft.md` -> hỏi/đáp ngắn gọn, lưu nháp, cuối câu hỏi *"Bạn còn câu hỏi nào khác không?"* -> xong thì tổng hợp thành bài chuẩn, xóa nháp, chạy `node app/build-data.js`.
   - *Direct Drafting:* Tự lên dàn ý, viết bài hoàn chỉnh và lưu file.
   - *Tài liệu chuẩn bắt buộc đọc:* [`WRITING-GUIDE.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/WRITING-GUIDE.md), [`TEMPLATES.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TEMPLATES.md), [`TAGS-TAXONOMY.md`](file:///E:/DevSpace/Main_Projects/DevVault/docs/standards/TAGS-TAXONOMY.md) (2–5 tags, không tạo tag đồng nghĩa/viết hoa/có dấu).
 - **Nhóm 2 (Web Reader, Script, Bugfix, Git):** Tập trung hiệu năng, chính xác, UI/UX hiện đại (Dark mode `#0b0f19`, responsive).
 
 ### 3. Đồng Bộ Hệ Thống & Bảo Mật
-- **Đồng bộ sau khi sửa bài:** Cập nhật [`README.md`](file:///E:/DevSpace/Main_Projects/DevVault/README.md) -> chạy `node build-data.js` (cấm sửa tay [`data.js`](file:///E:/DevSpace/Main_Projects/DevVault/data.js)) -> xem trước qua `run-app.vbs` hoặc `node server.js` (`http://localhost:3000`).
+- **Đồng bộ sau khi sửa bài:** Cập nhật [`README.md`](file:///E:/DevSpace/Main_Projects/DevVault/README.md) -> chạy `node app/build-data.js` (cấm sửa tay [`data.js`](file:///E:/DevSpace/Main_Projects/DevVault/app/data.js)) -> xem trước qua `run-app.vbs` hoặc `node app/server.js` (`http://localhost:3000`). Chạy test bằng `node --test tests/*.test.js` (hoặc `cmd /c npm test` trên Windows PowerShell).
 - **Zero Secret Leakage:** Cấm hardcode mật khẩu, token, API/Private key, link nội bộ nhạy cảm vào file Git track. Luôn chạy `git diff` trước khi commit.
 
 ### 4. Kỷ Luật Code, Kiểm Thử & Sửa Lỗi

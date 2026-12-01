@@ -15,3 +15,4 @@
 - `sua-loi/` — Ghi chép nguyên nhân và cách khắc phục các lỗi kỹ thuật.
 - `hoc-hoi/` — Tài liệu tổng hợp kiến thức nền tảng.
 - `docs/standards/` — Quy chuẩn viết bài, template và hệ thống tags.
+

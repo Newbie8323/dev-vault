@@ -49,7 +49,7 @@ Hiểu đúng vị trí của AI Max so với 2 định dạng tìm kiếm bạn
 👉 **Hoàn toàn được, và RSA chính là đối tượng phục vụ số 1 của AI Max!**
 - **Không làm mất nội dung cũ:** 15 dòng tiêu đề và 4 mô tả bạn tự viết tay vẫn được giữ nguyên và ưu tiên phân phối.
 - **Cơ chế lai ghép thông minh (Hybrid):** Khi khách gõ những truy vấn dài hoặc lạ mà 15 tiêu đề viết tay chưa bao quát hết, AI sẽ tự động trích xuất nội dung từ trang web để tạo thêm tiêu đề mới lấp vào khoảng trống.
-- **Hiệu quả:** Tăng điểm liên quan của quảng cáo (Ad Relevance) $\rightarrow$ Tăng CTR và kéo giảm giá thầu CPC.
+- **Hiệu quả:** Tăng điểm liên quan của quảng cáo (Ad Relevance) → Tăng CTR và kéo giảm giá thầu CPC.
 
 ### 2.2. Đối với DSA (Dynamic Search Ads) - AI Max khác gì DSA cũ?
 Thực chất, **AI Max chính là bước tiến hóa thế hệ mới của DSA**.
@@ -74,7 +74,7 @@ Khi áp dụng mở rộng URL, có 2 nguyên tắc kỹ thuật bất biến c�
    - Google **TUYỆT ĐỐI KHÔNG THỂ** tự ý nhảy sang trang chủ (`domain.com/`), trang tin tức (`/tin-tuc/`) hay các trang nằm ngoài danh mục đã chỉ định.
 2. **Kịch bản chạy "All Page" (Toàn bộ website):**
    - **Chỉ nên chạy All Page khi:** Toàn bộ các URL con trên website của bạn **đều đã gắn mã tracking affiliate** (dù khách rớt vào bài nào thì khi họ mua hàng bạn vẫn nhận được hoa hồng).
-   - **Không chạy All Page khi:** Website có lẫn lộn giữa bài bán hàng (có tracking) và bài tin tức/chính sách (không có tracking) $\rightarrow$ Khách rớt vào bài không tracking sẽ gây thất thoát hoa hồng và lãng phí ngân sách click.
+   - **Không chạy All Page khi:** Website có lẫn lộn giữa bài bán hàng (có tracking) và bài tin tức/chính sách (không có tracking) → Khách rớt vào bài không tracking sẽ gây thất thoát hoa hồng và lãng phí ngân sách click.
 
 ---
 
@@ -84,13 +84,13 @@ Trong mô hình Affiliate Shopee hoặc các sản phẩm có nhãn hàng độc
 
 ### 4.1. Rủi ro tự "cắn trộm" Brand từ Intent Matching
 - **Cơ chế:** AI không nhìn mặt chữ mà phân tích ý định (Intent).
-- **Thực tế:** Bạn chỉ cắm từ khóa chung `nồi chiên không dầu`, nhưng khách gõ: *"nồi chiên lock lock shopee sale"*. Vì AI thấy người này có nhu cầu mua rất cao $\rightarrow$ **Nó lập tức kích hoạt quảng cáo!**
-- **Hậu quả:** Search Terms bị dính đầy từ khóa Brand của sàn và hãng $\rightarrow$ Vừa cắn click giá cao, vừa vi phạm quy định của sàn.
+- **Thực tế:** Bạn chỉ cắm từ khóa chung `nồi chiên không dầu`, nhưng khách gõ: *"nồi chiên lock lock shopee sale"*. Vì AI thấy người này có nhu cầu mua rất cao → **Nó lập tức kích hoạt quảng cáo!**
+- **Hậu quả:** Search Terms bị dính đầy từ khóa Brand của sàn và hãng → Vừa cắn click giá cao, vừa vi phạm quy định của sàn.
 
 ### 4.2. Rủi ro mạo danh thương hiệu từ Automatically Created Assets
 - **Kinh nghiệm từ DSA cũ:** Ở DSA truyền thống, khi bạn chỉ nhập mô tả và để Google tự sinh tiêu đề từ trang web, bot kiểm duyệt của Google thường duyệt rất nới tay vì xem đó là phản ánh trung thực trang đích (tự gõ brand vào mô tả thì chết, nhưng tiêu đề DSA tự sinh thì chạy bình thường).
 - **Khác biệt nguy hiểm của AI Max:** AI Max dùng LLM để tự xào nấu câu chữ. Nếu trên trang pre-landing có nút *"Mua tại Shopee"*, AI có thể tự chế ra tiêu đề: *"Mua Ngay Tại Shopee Giảm 50%"* hoặc *"Chính Hãng Shopee Mall"*.
-- **Rủi ro lớn nhất:** Không phải từ Google, mà từ **đội ngũ kiểm toán của Shopee Affiliate**. Họ quét thủ công bằng mắt thường, thấy mẫu quảng cáo có chữ Shopee trên tiêu đề hoặc kéo traffic từ brand sàn $\rightarrow$ **Hủy toàn bộ hoa hồng của kỳ đối soát.**
+- **Rủi ro lớn nhất:** Không phải từ Google, mà từ **đội ngũ kiểm toán của Shopee Affiliate**. Họ quét thủ công bằng mắt thường, thấy mẫu quảng cáo có chữ Shopee trên tiêu đề hoặc kéo traffic từ brand sàn → **Hủy toàn bộ hoa hồng của kỳ đối soát.**
 
 ---
 
