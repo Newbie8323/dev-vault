@@ -24,13 +24,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run syntax check and tests
+        run: npm run check
+
+      - name: Build data.js
+        run: npm run build
+
+      - name: Prepare static artifact
+        run: |
+          mkdir -p _site
+          cp app/index.html app/styles.css app/app.js app/data.js app/sw.js app/manifest.json app/favicon.ico app/logo.png _site/
+          cp -r app/js app/articles _site/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "app"
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -1,7 +1,7 @@
 /**
  * CƠ SỞ DỮ LIỆU GHI CHÉP (Tự động sinh bởi build-data.js)
  * Chỉ chứa metadata để tải nhanh; nội dung chi tiết nằm ở app/articles/<ID>.json
- * Cập nhật lúc: 2026-12-01T08:44:29.052Z
+ * Cập nhật lúc: 2026-12-01T09:21:31.852Z
  */
 window.ARTICLES_DATABASE = [
   {

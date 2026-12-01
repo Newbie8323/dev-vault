@@ -83,3 +83,14 @@ test('spaced-repetition: toggleReviewQueue and markArticleReviewed update queue 
   assert.equal(ctx.toggleReviewQueue('kn-001'), false);
   assert.equal(ctx.isArticleInReviewQueue('kn-001'), false);
 });
+
+test('rag-search: handles empty database and unmatched queries gracefully', () => {
+  const ctxEmpty = loadBrowserScript('app/js/rag-search.js', { window: {} });
+  assert.deepEqual(Array.from(ctxEmpty.searchVaultBM25('google ads')), []);
+  assert.deepEqual(Array.from(ctxEmpty.tokenizeText('   !@#$%   ')), []);
+
+  const ctxWithData = loadBrowserScript('app/js/rag-search.js', {
+    window: { ARTICLES_DATABASE: [{ id: 'a1', title: 'Test', tags: [] }] }
+  });
+  assert.deepEqual(Array.from(ctxWithData.searchVaultBM25('khong-ton-tai-xyz')), []);
+});

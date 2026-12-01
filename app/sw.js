@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devvault-v1';
+const CACHE_NAME = 'devvault-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,10 @@ const CORE_ASSETS = [
   './js/rag-search.js',
   './js/spaced-repetition.js',
   './js/workspace-sync.js',
-  './js/editor-enhancements.js'
+  './js/editor-enhancements.js',
+  './js/home-dashboard.js',
+  './js/article-editor.js',
+  './js/video-hub.js'
 ];
 
 self.addEventListener('install', (event) => {
